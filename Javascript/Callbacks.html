@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Callbacks - Documentación JavaScript</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<div class="sidebar">
+  <h3>Índice</h3>
+  <ul>
+    <li><a href="#inicio-callbacks">Inicio Callbacks</a></li>
+    <li><a href="#callbacks-en-acción-settimeout">Callbacks en Acción: setTimeout</a></li>
+    <li><a href="#con-función-flecha">Con Función Flecha</a></li>
+    <li><a href="#callbacks-con-parámetros">Callbacks con parámetros</a></li>
+    <li><a href="#setinterval-callbacks-repetitivos">setInterval: Callbacks Repetitivos</a></li>
+  </ul>
+</div>
+
+<div class="content">
+
+<h2 id="inicio-callbacks">Callbacks</h2>
+
+<p>Un callback es simplemente una función que se pasa como parámetro a otra función, para que sea ejecutada en un momento específico (normalmente cuando algo termina de ejecutarse).</p>
+
+<p>A esta función le pasamos dos parámetros: el nombre del usuario y la función callback. La función callback se ejecuta cuando el usuario se ha procesado.</p>
+
+<pre><code>function saludar(nombre) {
+  console.log('¡Hola, ' + nombre + '!')
+}
+
+function despedir(nombre) {
+  console.log('¡Adiós, ' + nombre + '!')
+}
+
+function procesarUsuario(nombre, callback) {
+  console.log('Procesando usuario...')
+  callback(nombre) // Ejecutamos el callback
+}
+
+// Usamos diferentes callbacks
+procesarUsuario('Ana', saludar)
+// Procesando usuario...
+// ¡Hola, Ana!
+
+procesarUsuario('Luis', despedir) 
+// Procesando usuario...
+// ¡Adiós, Luis!
+</code></pre>
+
+<p>En este ejemplo:</p>
+
+<ul class="ul">
+<li>saludar y despedir son callbacks</li>
+<li>procesarUsuario recibe un callback y lo ejecuta después de procesar el usuario</li>
+<li>Podemos cambiar el comportamiento pasando diferentes callbacks</li>
+</ul>
+
+<h2 id="callbacks-en-acción-settimeout">Callbacks en Acción: setTimeout</h2>
+
+<p>ejecuta una función después de un tiempo determinado en milisegundos.
+De esta forma vemos que el setTimeout es una función que recibe como parámetro una función callback y se ejecuta después de un tiempo determinado. Pero el resto de nuestro código se sigue ejecutando y no espera a que termine el setTimeout.</p>
+
+<pre><code>function miFuncion() {
+  console.log('¡Han pasado 2 segundos!')
+}
+
+console.log('Inicio')
+setTimeout(miFuncion, 2000) // 2000ms = 2 segundos
+console.log('Fin?')
+
+// Salida:
+// "Inicio"
+// "Fin?"
+// (2 segundos después) "¡Han pasado 2 segundos!"
+</code></pre>
+
+<p>hemos visto primero "Inicio" y luego "Fin?". Esto es porque el setTimeout es una función asíncrona y no bloquea la ejecución del resto del código. Eso sí, cuando pasan los 2 segundos, se ejecuta la función callback y se imprime "¡Han pasado 2 segundos!".</p>
+
+<h3 id="con-función-flecha">Con Función Flecha</h3>
+
+<p>También podemos usar funciones flecha para simplificar el código. Así no tenemos que escribir la función callback de forma explícita y la creamos directamente en el parámetro del setTimeout.</p>
+
+<pre><code>console.log('Inicio del programa')
+
+setTimeout(() =&gt; {
+  console.log('Han pasado 3 segundos')
+}, 3000)
+
+console.log('El programa continúa...')
+</code></pre>
+
+<h2 id="callbacks-con-parámetros">Callbacks con parámetros</h2>
+
+<p>Los callbacks pueden recibir parámetros. Por ejemplo, si queremos hacer algo después de 1 segundo, podemos pasarle un parámetro a la función callback.</p>
+
+<pre><code>function esperarUnSegundo(callback) {
+  setTimeout(() =&gt; {
+    const mensaje = "¡Ya pasó 1 segundo!";
+    callback(mensaje); // Le pasamos un parámetro al callback
+  }, 1000);
+}
+
+function mostrarMensaje(texto) {
+  console.log(texto);
+}
+
+// Aquí llamamos a la función y le pasamos el callback
+esperarUnSegundo(mostrarMensaje);
+</code></pre>
+
+<h2 id="setinterval-callbacks-repetitivos">setInterval: Callbacks Repetitivos</h2>
+
+<p>setInterval() ejecuta un callback repetidamente cada cierto tiempo. Imagina que quieres contar cuántos segundos han pasado hasta que llegamos a 5 segundos:</p>
+
+<pre><code>let segundos = 0
+
+const intervalo = setInterval(() =&gt; {
+  segundos++
+  console.log('Han pasado', segundos, 'segundos')
+  
+  if (segundos &gt;= 5) {
+    clearInterval(intervalo) // Detenemos el intervalo
+    console.log('¡Tiempo terminado!')
+  }
+}, 1000) // Cada 1 segundo (1000ms)
+</code></pre>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Operadores de comparación - Documentación JavaScript</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<div class="sidebar">
+  <h3>Índice</h3>
+  <ul>
+    <li><a href="#inicio-operadores-de-comparación">Inicio Operadores de comparación</a></li>
+    <li><a href="#operadores-de-asignacion">Operadores de asignacion</a></li>
+    <li><a href="#operadores-de-comparacion">Operadores de comparacion</a></li>
+  </ul>
+</div>
+
+<div class="content">
+
+<h2 id="inicio-operadores-de-comparación">Operadores de comparación</h2>
+
+<h3 id="operadores-de-asignacion">Operadores de asignacion</h3>
+
+<p>si quieres simplemente agregar una nueva cadena de texto a una existente y devolver el resultado, puedes hacer esto</p>
+
+<pre><code>let a = 5;
+a = a + 5;
+
+//tambien se puede usar para unir cadenas de texto esto se llama "concatenación"
+let s = "my" + "string";
+alert(s); // mystring
+
+a += 5
+a -= 5
+a *= 5
+a /= 5
+a %= 5
+a **= 5
+</code></pre>
+
+<h3 id="operadores-de-comparacion">Operadores de comparacion</h3>
+
+<pre><code>let a = 10;
+console.log(a &gt; 10);
+console.log(a &gt;= 10);
+console.log(a &lt; 10);
+console.log(a &lt; 10);
+
+console.log(a = 10); //es igual
+console.log(a != 10); //es distinto de
+console.log(a == '10'); //solo pregunta si los valores son iguales, no el tipo de dato
+console.log(a === '10'); //tiene el mismo valor y tipo de dato
+console.log(a !== '10'); //tiene distinto valor y distinto tipo de dato
+</code></pre>
+
+</div>
+
+</body>
+</html>

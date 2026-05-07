@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Bucles - Documentación JavaScript</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<div class="sidebar">
+  <h3>Índice</h3>
+  <ul>
+    <li><a href="#inicio-bucles">Inicio Bucles</a></li>
+    <li><a href="#bucle-white">Bucle white</a></li>
+    <li><a href="#saliendo-de-un-bucle-con-break">Saliendo de un bucle con break</a></li>
+    <li><a href="#saltando-una-iteración-con-continue">Saltando una iteración con continue</a></li>
+    <li><a href="#bucles-con-do-while">Bucles con do while</a></li>
+    <li><a href="#usando-do-while">Usando do while</a></li>
+    <li><a href="#confirm">confirm</a></li>
+    <li><a href="#bucle-for">Bucle for</a></li>
+  </ul>
+</div>
+
+<div class="content">
+
+<h2 id="inicio-bucles">Bucles</h2>
+
+<p>Un bucle es una estructura de control que permite repetir un bloque de instrucciones. Vamos, repetir una tarea tantas veces como queramos.</p>
+
+<h2 id="bucle-white">Bucle white</h2>
+
+<p>La sintaxis del bucle while es similar a la de un condicional if. La única diferencia es que, en lugar de ejecutar el código una sola vez, se ejecuta mientras se cumpla la condición.</p>
+
+<pre><code>let numero = 0;
+
+while (numero &lt;= 6) {
+    numero++;
+    document.write(numero)  // muestra 0, luego 1, luego 2
+}
+</code></pre>
+
+<p>comienza evaluando la condición dentro de los paréntesis. Si la condición es true, se ejecuta el código dentro de las llaves. Después de ejecutar el código, la condición se evalúa de nuevo, y si sigue siendo verdadera, el código dentro de las llaves se ejecuta de nuevo. Este proceso se repite hasta que la condición se evalúa como falsa.</p>
+
+<h2 id="saliendo-de-un-bucle-con-break">Saliendo de un bucle con break</h2>
+
+<p>cuándo queremos salir de un bucle utilizando la palabra reservada break. Cuando el intérprete de JavaScript encuentra la palabra break, sale del bucle y continúa ejecutando el código que haya después.</p>
+
+<pre><code>let cuentaAtras = 10
+
+while (cuentaAtras &gt; 0) {
+  console.log(cuentaAtras)
+  cuentaAtras = cuentaAtras - 1
+
+  // si la cuenta atrás es 5, salimos del bucle
+  if (cuentaAtras === 5) {
+    break // &lt;---- salimos del bucle
+  }
+}
+</code></pre>
+
+<p>Usar break puede ser útil en bucles si queremos salir de ellos por alguna condición en concreto o para evitar justamente los bucles infinitos.</p>
+
+<h2 id="saltando-una-iteración-con-continue">Saltando una iteración con continue</h2>
+
+<p>podemos saltarnos una iteración con continue. Cuando el intérprete de JavaScript encuentra la palabra continue, salta a la siguiente iteración del bucle</p>
+
+<pre><code>let cuentaAtras = 10
+
+while (cuentaAtras &gt; 0) {
+  cuentaAtras = cuentaAtras - 1
+
+  // si la cuenta atrás es un número par...
+  if (cuentaAtras % 2 === 0) {
+    continue // &lt;---- saltamos a la siguiente iteración
+  }
+
+  console.log(cuentaAtras)
+}
+</code></pre>
+
+<h2 id="bucles-con-do-while">Bucles con do while</h2>
+
+<p>un bucle que se ejecuta al menos una vez, y luego se repite mientras se cumpla una condición. Este bucle se llama do while</p>
+
+<pre><code>let i = 0;
+do {
+  alert( i );
+  i++;
+} while (i &lt; 3);
+//Primero ejecuta el codigo y luego evalua si se cumple la condicion
+</code></pre>
+
+<h4 id="usando-do-while">Usando do while</h4>
+
+<pre><code>let respuesta
+
+do {
+  respuesta = confirm('¿Te gusta JavaScript?')
+} while (respuesta)
+</code></pre>
+
+<h2 id="confirm">confirm</h2>
+
+<p>muestra un cuadro de diálogo con dos botones: "Aceptar" y "Cancelar". Si el usuario pulsa "Aceptar", la función devuelve true. Si pulsa "Cancelar", devuelve false.</p>
+
+<pre><code>let respuesta = confirm('¿Te gusta JavaScript?')
+console.log(respuesta) // -&gt; true o false
+</code></pre>
+
+<h2 id="bucle-for">Bucle for</h2>
+
+<p>Es muy útil para ejecutar una serie de instrucciones un número determinado de veces. Usa un contador que se incrementa en cada iteración hasta que se cumple una condición.</p>
+
+<pre><code>for (inicialización; condición; actualización) {
+  // código a ejecutar
+}
+</code></pre>
+
+<p>for tiene tres partes separadas por ;:</p>
+
+<ul class="ul">
+<li>La inicialización se realiza antes de que se inicie el bucle y se utiliza para declarar variables y asignar valores iniciales.</li>
+<li>La condición es una expresión booleana que se evalúa antes de cada iteración del bucle. Si la expresión se evalúa como true, se ejecuta el bloque de código dentro del bucle. Si la expresión se evalúa como false, el bucle termina.</li>
+<li>La actualización se utiliza para actualizar el valor de la variable de control del bucle después de cada iteración. Normalmente, se incrementa o decrementa el valor de la variable de control del bucle.</li>
+</ul>
+
+<pre><code>for (let number = 1; number &lt;= 10; number++) {
+  console.log(number)
+}
+</code></pre>
+
+<p>Cada uno de estos métodos tiene sus propios casos de uso. for y while son más generales y te permiten controlar el índice manualmente, lo que es útil si necesitas saltar a índices específicos, cambiar el orden de iteración o salir del bucle antes de que se complete.</p>
+
+</div>
+
+</body>
+</html>

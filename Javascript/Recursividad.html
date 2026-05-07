@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Recursividad - Documentación JavaScript</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<div class="sidebar">
+  <h3>Índice</h3>
+  <ul>
+    <li><a href="#inicio-recursividad">Inicio Recursividad</a></li>
+  </ul>
+</div>
+
+<div class="content">
+
+  <h2 id="inicio-recursividad">Recursividad</h2>
+
+<h4>La recursividad es una técnica de programación que consiste en que una función se llame a sí misma.</h4>
+
+<p>Pero claro, si una función se llama a sí misma, ¿cuándo termina? ¿cómo se evita que se llame infinitamente? Con una condición base.</p>
+
+<pre><code>function cuentaAtras(numero) {
+  // Condición base: Si el número que recibe es
+  // menor de 0 entonces salimos de la función
+  if (numero &lt; 0) {
+    return
+  }
+
+  // Si el número era mayor o igual a 0, lo mostramos
+  console.log(numero)
+
+  // Y llamamos a la función con el número anterior
+  cuentaAtras(numero - 1)
+}
+
+cuentaAtras(3)
+// -&gt; 3
+// -&gt; 2
+// -&gt; 1
+// -&gt; 0
+</code></pre>
+
+</div>
+
+</body>
+</html>

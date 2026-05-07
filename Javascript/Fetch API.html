@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Fetch API - Documentación JavaScript</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<div class="sidebar">
+  <h3>Índice</h3>
+  <ul>
+    <li><a href="#inicio-fetch-api">Inicio Fetch API</a></li>
+    <li><a href="#qué-está-pasando-en-esta-sintaxis">¿Qué está pasando en esta sintaxis?</a></li>
+    <li><a href="#el-objeto-response-tu-inspector-de-paquetes">El Objeto Response: Tu Inspector de Paquetes</a></li>
+    <li><a href="#métodos-del-objeto-response-las-diferentes-formas-de-abrir-el-paquete">Métodos del Objeto Response: Las Diferentes Formas de "Abrir el Paquete"</a></li>
+    <li><a href="#tipos-de-peticiones-http">Tipos de Peticiones HTTP</a></li>
+    <li><a href="#get---obtener-datos">GET - Obtener Datos</a></li>
+    <li><a href="#el-segundo-parámetro-de-fetch-configurar-la-petición">El segundo parámetro de fetch: Configurar la petición</a></li>
+    <li><a href="#post---enviar-datos">POST - Enviar Datos</a></li>
+    <li><a href="#put---actualizar-completamente">PUT - Actualizar Completamente</a></li>
+    <li><a href="#patch---actualización-parcial">PATCH - Actualización parcial</a></li>
+    <li><a href="#delete---eliminar-el-recurso">DELETE - Eliminar el recurso</a></li>
+    <li><a href="#verificación-de-estados-http-tu-sistema-de-alarma">Verificación de Estados HTTP: Tu Sistema de Alarmas</a></li>
+  </ul>
+</div>
+
+<div class="content">
+
+  <h2 id="inicio-fetch-api">Fetch API</h2>
+
+<pre><code>fetch(url, opciones)
+  .then(response =&gt; response.json())
+  .then(data =&gt; console.log(data))
+  .catch(error =&gt; console.error('Error:', error))
+</code></pre>
+
+<h2 id="qué-está-pasando-en-esta-sintaxis">¿Qué está pasando en esta sintaxis?</h2>
+
+<ul class="ul">
+<li>fetch(url) - Le decimos al mensajero: "Ve a esta dirección"</li>
+<li>.then(response =&gt;...) - "Cuando vuelvas, dame lo que encontraste"</li>
+<li>.json() - "Y por favor, tradúcelo a un formato que pueda entender"</li>
+<li>.then(data =&gt;...) - "Cuando esté traducido, úsalo"</li>
+<li>.catch(error =&gt;...) - "Si algo sale mal, avísame"</li>
+</ul>
+
+<pre><code>Una API es un servidor que te permite hacer peticiones HTTP y obtener datos. API significa "Application Programming Interface", es decir, una interfaz de programación de aplicaciones.
+</code></pre>
+
+<h2 id="el-objeto-response-tu-inspector-de-paquetes">El Objeto Response: Tu Inspector de Paquetes</h2>
+
+<p>uando fetch recibe una respuesta del servidor, no te da directamente los datos. En su lugar, te da un objeto Response con toda la información de la respuesta.</p>
+
+<h2 id="métodos-del-objeto-response-las-diferentes-formas-de-abrir-el-paquete">Métodos del Objeto Response: Las Diferentes Formas de "Abrir el Paquete"</h2>
+
+<p>Dependiendo de qué tipo de contenido esperes, tienes diferentes "herramientas" para abrir tu paquete:</p>
+
+<p><img src="formasdeabrirelpaquete.PNG" alt="formasdeabrirelpaquete.PNG"></p>
+
+<h2 id="tipos-de-peticiones-http">Tipos de Peticiones HTTP</h2>
+
+<p>Imagina que HTTP es como un idioma universal de internet, y cada tipo de petición es como una frase con un propósito específico. Es como tener diferentes formas de hablar con un camarero en un restaurante:</p>
+
+<ul class="ul">
+<li>GET - obtener datos</li>
+<li>POST - crear recursos</li>
+<li>PUT - actualizar completo</li>
+<li>PATCH - actualizar parcial</li>
+<li>DELETE - eliminar recursos</li>
+</ul>
+
+<h2 id="get---obtener-datos">GET - Obtener Datos</h2>
+
+<p>GET es el método más común. Es como asomarse por la ventana sin tocar nada. Solo observa y trae información, nunca modifica nada en el servidor.</p>
+
+<pre><code>// Obtener lista de usuarios
+fetch('https://jsonplaceholder.typicode.com/users')
+  .then(response =&gt; {
+    if (!response.ok) {
+      throw new Error(`Error: ${response.status}`)
+    }
+    return response.json()
+  })
+  .then(usuarios =&gt; {
+    console.log('👥 Usuarios obtenidos:', usuarios.length)
+    usuarios.slice(0, 3).forEach(user =&gt; {
+      console.log(`- ${user.name} (${user.email})`)
+    })
+  })
+  .catch(error =&gt; {
+    console.log('❌ Error obteniendo usuarios:', error.message)
+  })
+</code></pre>
+
+<h3 id="el-segundo-parámetro-de-fetch-configurar-la-petición">El segundo parámetro de fetch: Configurar la petición</h3>
+
+<p>Antes de continuar con POST, tenemos que aprender sobre el segundo parámetro de fetch, que es el que nos permite configurar la petición.</p>
+
+<p>En él podremos cambiar el método de la petición (que por defecto es GET), enviar cabeceras personalizadas o enviar datos en el cuerpo de la petición para ser procesados por el servidor.</p>
+
+<pre><code>fetch('https://jsonplaceholder.typicode.com/posts', {
+  method: 'POST',
+  headers: {
+    'Content-Type': 'application/json',
+    'Accept': 'application/json',
+  },
+  body: JSON.stringify({
+    title: 'Mi primer post con Fetch',
+    body: 'Este es el contenido de mi post creado con JavaScript',
+    userId: 1
+  })
+})
+</code></pre>
+
+<h2 id="post---enviar-datos">POST - Enviar Datos</h2>
+
+<p>POST es el método para crear recursos nuevos en el servidor. Es perfecto para:</p>
+
+<ul class="ul">
+<li>✅ Crear nuevos usuarios</li>
+<li>✅ Publicar nuevos posts</li>
+<li>✅ Enviar formularios</li>
+<li>✅ Subir archivos</li>
+</ul>
+
+<pre><code>// Crear un nuevo post
+function crearPost() {
+  const nuevoPost = {
+    title: 'Mi primer post con Fetch',
+    body: 'Este es el contenido de mi post creado con JavaScript',
+    userId: 1
+  }
+
+  return fetch('https://jsonplaceholder.typicode.com/posts', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(nuevoPost)
+  })
+  .then(response =&gt; {
+    if (!response.ok) {
+      throw new Error(`Error: ${response.status}`)
+    }
+    return response.json()
+  })
+  .then(postCreado =&gt; {
+    console.log('✅ Post creado exitosamente:')
+    console.log('ID:', postCreado.id)
+    console.log('Título:', postCreado.title)
+  })
+  .catch(error =&gt; {
+    console.log('❌ Error creando post:', error.message)
+  })
+}
+
+crearPost()
+</code></pre>
+
+<h2 id="put---actualizar-completamente">PUT - Actualizar Completamente</h2>
+
+<p>PUT es el método para reemplazar completamente un recurso existente en el servidor. Es como reformar una casa: derrumbas todo y construyes desde cero.</p>
+
+<pre><code>// Actualizar un post completo
+function actualizarPost(id) {
+  const postActualizado = {
+    id: id,
+    title: 'Post actualizado con PUT',
+    body: 'Este contenido ha sido completamente reemplazado',
+    userId: 1
+  }
+  
+  return fetch(`https://jsonplaceholder.typicode.com/posts/${id}`, {
+    method: 'PUT',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(postActualizado)
+  })
+  .then(response =&gt; {
+    if (!response.ok) {
+      throw new Error(`Error: ${response.status}`)
+    }
+    return response.json()
+  })
+  .then(postActualizado =&gt; {
+    console.log('🔄 Post actualizado:', postActualizado.title)
+  })
+  .catch(error =&gt; {
+    console.log('❌ Error actualizando:', error.message)
+  })
+}
+
+actualizarPost(1)
+</code></pre>
+
+<h2 id="patch---actualización-parcial">PATCH - Actualización parcial</h2>
+
+<p>PATCH es el método "editor selectivo". Es como ser un cirujano que opera solo la parte que necesita arreglo, sin tocar el resto del cuerpo.</p>
+
+<p>PATCH es súper eficiente porque solo envías los datos que quieres cambiar:</p>
+
+<pre><code>// Actualizar solo el título
+function actualizarTitulo(id, nuevoTitulo) {
+  return fetch(`https://jsonplaceholder.typicode.com/posts/${id}`, {
+    method: 'PATCH',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      title: nuevoTitulo
+    })
+  })
+  .then(response =&gt; {
+    if (!response.ok) {
+      throw new Error(`Error: ${response.status}`)
+    }
+    return response.json()
+  })
+  .then(resultado =&gt; {
+    console.log('📝 Título actualizado:', resultado.title)
+    return resultado
+  })
+  .catch(error =&gt; {
+    console.log('❌ Error:', error.message)
+  })
+}
+
+actualizarTitulo(1, 'Nuevo título con PATCH')
+</code></pre>
+
+<h2 id="delete---eliminar-el-recurso">DELETE - Eliminar el recurso</h2>
+
+<p>DELETE es el método para eliminar un recurso existente en el servidor.</p>
+
+<pre><code>// Eliminar un post
+function eliminarPost(id) {
+  return fetch(`https://jsonplaceholder.typicode.com/posts/${id}`, {
+    method: 'DELETE'
+  }).then(response =&gt; {
+    if (!response.ok) {
+      throw new Error(`Error: ${response.status}`)
+    }
+    
+    // DELETE generalmente no devuelve contenido útil
+    if (response.status === 200) {
+      console.log(`🗑️ Post ${id} eliminado exitosamente`)
+    }
+    
+    return response
+  })
+  .catch(error =&gt; {
+    console.log('❌ Error:', error.message)
+  })
+}
+
+eliminarPost(1)
+</code></pre>
+
+<h2 id="verificación-de-estados-http-tu-sistema-de-alarma">Verificación de Estados HTTP: Tu Sistema de Alarmas</h2>
+
+<p>Los códigos de estado HTTP son como semáforos de internet:</p>
+
+<ul class="ul">
+<li>2xx (200-299): 🟢 "¡Todo perfecto!"</li>
+<li>3xx (300-399): 🟡 "Te redirigí a otro lugar"</li>
+<li>4xx (400-499): 🔴 "Tú hiciste algo mal"</li>
+<li>5xx (500-599): 💥 "Yo (el servidor) hice algo mal"</li>
+</ul>
+
+<pre><code>function peticionConManejorDeErrores(url) {
+  return fetch(url)
+    .then(response =&gt; {
+      // Fetch NO rechaza la promesa para códigos 4xx o 5xx
+      // Pero si puedes verificar si todo salió bien con response.ok
+      if (!response.ok) {
+        // Manejar diferentes tipos de error
+        switch (response.status) {
+          case 404:
+            throw new Error('🔍 Recurso no encontrado')
+          case 401:
+            throw new Error('🔐 No autorizado')
+          case 403:
+            throw new Error('🚫 Acceso prohibido')
+          case 500:
+            throw new Error('💥 Error interno del servidor')
+          default:
+            throw new Error(`❌ Error HTTP: ${response.status}`)
+        }
+      }
+      
+      return response.json()
+    })
+    .then(data =&gt; {
+      console.log('✅ Datos obtenidos:', data)
+      return data
+    })
+    .catch(error =&gt; {
+      if (error.name === 'TypeError') {
+        console.log('🌐 Error de conexión:', error.message)
+      } else {
+        console.log('Error:', error.message)
+      }
+    })
+}
+
+// Probar con URL que no existe
+peticionConManejorDeErrores('https://jsonplaceholder.typicode.com/posts/999999')
+</code></pre>
+
+<pre><code>¿Quieres conocer más sobre los códigos de estado HTTP? Aquí puedes encontrar todos los códigos de estado HTTP explicado con gatitos. Que eso siempre ayuda.
+
+https://http.cat/
+</code></pre>
+
+</div>
+
+</body>
+</html>

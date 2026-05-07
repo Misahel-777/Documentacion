@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Condiciones con Switch - Documentación JavaScript</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<div class="sidebar">
+  <h3>Índice</h3>
+  <ul>
+    <li><a href="#inicio-condiciones-con-switch">Inicio Condiciones con Switch</a></li>
+    <li><a href="#agrupando-cases">Agrupando cases</a></li>
+  </ul>
+</div>
+
+<div class="content">
+
+<h2 id="inicio-condiciones-con-switch">Condiciones con Switch</h2>
+
+<p>es una estructura de control que nos permite ejecutar diferentes bloques de código dependiendo del valor de una expresión. Esta estructura es útil cuando queremos realizar diferentes acciones basadas en una única variable.</p>
+
+<p>evalúa una expresión, comparando el valor con los diferentes casos que le hemos definido. Si hay coincidencia ejecuta el bloque de código asociado. Para ello, se utiliza la sentencia break para separar cada caso y evitar que se sigan evaluando el resto de casos</p>
+
+<pre><code>let opcion = prompt(
+  "Elige una opción:\n" +
+  "1. Saludar\n" +
+  "2. Ver la fecha actual\n" +
+  "3. Salir"
+);
+
+// al promt le decimos 1 o 2, etc, para que nos de el resultado
+switch (opcion) {
+  case "1":
+    alert("¡Hola! Espero que tengas un buen día 😊");
+    break;
+  case "2":
+    let fecha = new Date(); // Obtener fecha actual
+    alert("La fecha actual es: " + fecha.toLocaleString());
+    break;
+  case "3":
+    alert("Saliendo del programa...");
+    break;
+  default:
+    alert("Opción no válida. Por favor, elige 1, 2 o 3.");
+}
+</code></pre>
+
+<p>La condición de default es opcional. No es obligatorio que la uses si no la necesitas. Es como el else de las condiciones if.</p>
+
+<h3 id="agrupando-cases">Agrupando cases</h3>
+
+<pre><code>const dia = new Date().getDay()
+
+switch (dia) {
+  case 0:
+  case 6:
+    console.log('¡Hoy es fin de semana! 🥳')
+    break
+  case 1:
+  case 2:
+  case 3:
+  case 4:
+    console.log('¡Nooo, a trabajar! 😢')
+    break
+  case 5:
+    console.log('¡Hoy es viernes! 🤓')
+    break
+}
+</code></pre>
+
+</div>
+
+</body>
+</html>

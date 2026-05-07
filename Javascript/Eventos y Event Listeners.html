@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Eventos y Event Listeners - Documentación JavaScript</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<div class="sidebar">
+  <h3>Índice</h3>
+  <ul>
+    <li><a href="#inicio-eventos-y-event-listeners">Inicio Eventos y Event Listeners</a></li>
+    <li><a href="#event-listeners-con-addeventlistener">Event Listeners con addEventListener()</a></li>
+    <li><a href="#removeeventlistener">removeEventListener</a></li>
+    <li><a href="#eventtarget">event.target</a></li>
+    <li><a href="#change">change</a></li>
+    <li><a href="#tipos-de-eventos-comunes">Tipos de eventos comunes</a></li>
+    <li><a href="#eventos-de-mouse">Eventos de Mouse</a></li>
+    <li><a href="#dblclick---doble-click">dblclick - Doble click</a></li>
+    <li><a href="#mouseenter-y-mouseleave---entrar-y-salir-con-el-mouse">mouseenter y mouseleave - Entrar y salir con el mouse</a></li>
+    <li><a href="#eventos-de-formulario">Eventos de Formulario</a></li>
+    <li><a href="#submit---envío-de-formulario">submit - Envío de formulario</a></li>
+    <li><a href="#input---cambio-en-input-en-tiempo-real">input - Cambio en input (en tiempo real)</a></li>
+    <li><a href="#change-1---cambio-en-input-cuando-pierde-el-foco">change - Cambio en input (cuando pierde el foco)</a></li>
+    <li><a href="#eventos-de-ventana">Eventos de Ventana</a></li>
+    <li><a href="#load---cuando-la-página-termina-de-cargar">load - Cuando la página termina de cargar</a></li>
+    <li><a href="#resumen">Resumen</a></li>
+  </ul>
+</div>
+
+<div class="content">
+
+<h2 id="inicio-eventos-y-event-listeners">Eventos y Event Listeners</h2>
+
+<p>Los eventos son las acciones que puede realizar el usuario (o el navegador) como hacer click, escribir, mover el mouse, etc. Los Event Listeners son las "orejas" que ponemos en JavaScript para escuchar estos eventos y reaccionar a ellos.</p>
+
+<h2 id="event-listeners-con-addeventlistener">Event Listeners con addEventListener()</h2>
+
+<pre><code>&lt;button id="mi-boton"&gt;¡Haz click!&lt;/button&gt;
+const boton = document.querySelector('#mi-boton')
+
+// Escuchar el evento 'click'
+boton.addEventListener('click', function() {
+  console.log('¡Botón clickeado!')
+})
+
+// Con arrow function (más común)
+boton.addEventListener('click', () =&gt; {
+  console.log('¡Botón clickeado!')
+})
+</code></pre>
+
+<pre><code>clase seleccionada por (getElementsById o querySelector)  
+clase?.addEventListener("click",(e)=&gt;{
+    e.preventDefault();
+    alert("hola")
+})
+
+//Sirve para aplicar una funcion a la hora de hacer click, preventDefault evita que se recargue la página
+
+// el ? optiminal chaining, en si es una pregunta que te dice si es null, quiere saber si hay una lista o no
+</code></pre>
+
+<h3 id="removeeventlistener">.removeEventListener</h3>
+
+<p>Le estamos diciendo cual va hacer el evento click y su funcion saludar</p>
+
+<pre><code>function saludar(){
+    alert("hola");
+    button.removeEventListener("click",()=&gt;{
+        saludar() //despues de ejecutar la accion a la hora de recargar la pagina ya no volvera a ejecutar el alert
+    })
+}
+</code></pre>
+
+<h2 id="eventtarget">event.target</h2>
+
+<p>se utiliza para identificar que elemento ha recibido el click (como un clic, cambio o pulsación de tecla) dentro de una lista o elemento, tambien se puede ver en la consola</p>
+
+<pre><code>const element = event-target
+</code></pre>
+
+<h2 id="change">change</h2>
+
+<pre><code>const inputElement = document.querySelector('input');
+inputElement.addEventListener('change', (event) =&gt; {
+    console.log('Value changed to:', event.target.value);
+});
+
+//se activa cuando un usuario modifica el valor de un elemento &lt;input&gt;, &lt;select&gt;, o &lt;textarea&gt;y confirma ese cambio, nos dice que ha cambiado
+</code></pre>
+
+<h2 id="tipos-de-eventos-comunes">Tipos de eventos comunes</h2>
+
+<h3 id="eventos-de-mouse">Eventos de Mouse</h3>
+
+<pre><code>click - Click del mouse
+const boton = document.querySelector('#boton')
+
+boton.addEventListener('click', () =&gt; {
+  console.log('Click en el botón')
+})
+</code></pre>
+
+<h3 id="dblclick---doble-click">dblclick - Doble click</h3>
+
+<pre><code>const imagen = document.querySelector('#imagen')
+
+imagen.addEventListener('dblclick', () =&gt; {
+  console.log('Doble click en la imagen')
+})
+</code></pre>
+
+<h3 id="mouseenter-y-mouseleave---entrar-y-salir-con-el-mouse">mouseenter y mouseleave - Entrar y salir con el mouse</h3>
+
+<pre><code>const caja = document.querySelector('#caja')
+
+caja.addEventListener('mouseenter', () =&gt; {
+  caja.style.backgroundColor = 'lightblue'
+  console.log('Mouse entró en la caja')
+})
+
+caja.addEventListener('mouseleave', () =&gt; {
+  caja.style.backgroundColor = 'white'
+  console.log('Mouse salió de la caja')
+})
+</code></pre>
+
+<h2 id="eventos-de-formulario">Eventos de Formulario</h2>
+
+<h3 id="submit---envío-de-formulario">submit - Envío de formulario</h3>
+
+<pre><code>const formulario = document.querySelector('#mi-formulario')
+
+formulario.addEventListener('submit', (evento) =&gt; {
+  evento.preventDefault() // Evita que se recargue la página
+  
+  console.log('Formulario enviado')
+  // Aquí puedes procesar los datos del formulario
+})
+</code></pre>
+
+<h3 id="input---cambio-en-input-en-tiempo-real">input - Cambio en input (en tiempo real)</h3>
+
+<pre><code>const input = document.querySelector('#busqueda')
+
+input.addEventListener('input', () =&gt; {
+  console.log('Usuario escribiendo:', input.value)
+  // Ideal para búsquedas en tiempo real
+})
+</code></pre>
+
+<h3 id="change-1---cambio-en-input-cuando-pierde-el-foco">change - Cambio en input (cuando pierde el foco)</h3>
+
+<pre><code>const select = document.querySelector('#pais')
+
+select.addEventListener('change', () =&gt; {
+  console.log('País seleccionado:', select.value)
+})
+</code></pre>
+
+<h2 id="eventos-de-ventana">Eventos de Ventana</h2>
+
+<h3 id="load---cuando-la-página-termina-de-cargar">load - Cuando la página termina de cargar</h3>
+
+<pre><code>window.addEventListener('load', () =&gt; {
+  console.log('Página completamente cargada')
+})
+// nos dara un aviso si un objeto a cargado
+</code></pre>
+
+<h1 id="resumen">Resumen</h1>
+
+<ul class="ul">
+<li>Eventos: Acciones que ocurren en la página (click, keydown, submit, etc.)</li>
+<li>addEventListener(): Método moderno para escuchar eventos</li>
+<li>Objeto Event: Contiene información útil sobre el evento</li>
+<li>preventDefault(): Previene el comportamiento por defecto</li>
+<li>Event Delegation: Técnica eficiente para elementos dinámicos</li>
+<li>Los eventos son la clave para crear páginas interactivas y dinámicas</li>
+</ul>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Modulos - Documentación JavaScript</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<div class="sidebar">
+  <h3>Índice</h3>
+  <ul>
+    <li><a href="#inicio-modulos">Inicio Modulos</a></li>
+    <li><a href="#cómo-usar-es-modules-en-el-navegador">Cómo usar ES Modules en el navegador</a></li>
+    <li><a href="#cómo-usar-es-modules-en-nodejs">Cómo usar ES Modules en Node.js</a></li>
+    <li><a href="#export-e-import">Export e Import</a></li>
+    <li><a href="#export-compartiendo-código">Export: compartiendo código</a></li>
+    <li><a href="#named-exports-exportaciones-nombradas">Named Exports (exportaciones nombradas)</a></li>
+    <li><a href="#export-default-exportación-por-defecto">Export Default (exportación por defecto)</a></li>
+    <li><a href="#import-usando-código-de-otros-módulos">Import: usando código de otros módulos</a></li>
+    <li><a href="#importar-named-exports">Importar Named Exports</a></li>
+    <li><a href="#importar-un-default-export">Importar un Default Export</a></li>
+    <li><a href="#renombrar-con-as">Renombrar con as</a></li>
+    <li><a href="#renombrar-al-importar">Renombrar al importar</a></li>
+    <li><a href="#renombrar-al-exportar">Renombrar al exportar</a></li>
+    <li><a href="#importar-todo-con-">Importar todo con *</a></li>
+    <li><a href="#re-exportar-desde-otro-módulo">Re-exportar desde otro módulo</a></li>
+  </ul>
+</div>
+
+<div class="content">
+
+<h2 id="inicio-modulos">Modulos</h2>
+
+<h2 id="cómo-usar-es-modules-en-el-navegador">Cómo usar ES Modules en el navegador</h2>
+
+<p>Para usar módulos en HTML, solo necesitas añadir type="module" al script:</p>
+
+<pre><code>&lt;script type="module" src="app.js"&gt;&lt;/script&gt;
+</code></pre>
+
+<p>Con type="module", el archivo app.js se comporta como un módulo:</p>
+
+<ul class="ul">
+<li>Tiene su propio scope (las variables no son globales).</li>
+<li>Puede usar import y export.</li>
+<li>Se carga de forma asíncrona (como si tuviera defer).</li>
+<li>Se ejecuta en modo estricto ('use strict') automáticamente.</li>
+</ul>
+
+<h2 id="cómo-usar-es-modules-en-nodejs">Cómo usar ES Modules en Node.js</h2>
+
+<p>En Node.js, tienes dos opciones para usar ES Modules:</p>
+
+<p>Opción 1: Usa la extensión .mjs:</p>
+
+<pre><code>// utils.mjs
+export function formatear(texto) {
+  return texto.toUpperCase()
+}
+</code></pre>
+
+<p>Opción 2: Añade "type": "module" en tu package.json:</p>
+
+<pre><code>{
+  "name": "mi-proyecto",
+  "type": "module"
+}
+</code></pre>
+
+<p>Con la Opción 2, todos los archivos .js del proyecto se tratan como módulos ES.</p>
+
+<h1 id="export-e-import">Export e Import</h1>
+
+<p>Las dos palabras clave fundamentales son export (para compartir código) e import (para usar código de otro módulo).</p>
+
+<h2 id="export-compartiendo-código">Export: compartiendo código</h2>
+
+<p>Cuando creas un módulo, por defecto nada es accesible desde fuera. Necesitas marcar explícitamente lo que quieres compartir con la palabra clave export.</p>
+
+<h3 id="named-exports-exportaciones-nombradas">Named Exports (exportaciones nombradas)</h3>
+
+<p>La forma más común de exportar es usando named exports. Puedes exportar cualquier cosa: variables, funciones, clases...</p>
+
+<pre><code>// operaciones.js
+export function sumar(a, b) {
+  return a + b
+}
+
+export function restar(a, b) {
+  return a - b
+}
+
+export const PI = 3.14159
+</code></pre>
+
+<p>También puedes exportar todo al final del archivo</p>
+
+<pre><code>// operaciones.js
+function sumar(a, b) {
+  return a + b
+}
+
+function restar(a, b) {
+  return a - b
+}
+
+const PI = 3.14159
+
+export { sumar, restar, PI }
+</code></pre>
+
+<h3 id="export-default-exportación-por-defecto">Export Default (exportación por defecto)</h3>
+
+<p>Cada módulo puede tener una sola exportación por defecto. Se usa cuando el módulo tiene un elemento principal que quieres exportar:</p>
+
+<pre><code>// Usuario.js
+export default class Usuario {
+  constructor(nombre) {
+    this.nombre = nombre
+  }
+
+  saludar() {
+    return `Hola, soy ${this.nombre}`
+  }
+}
+// Solo puede haber un export default por módulo. Si intentas poner más de uno, tendrás un error.
+</code></pre>
+
+<h2 id="import-usando-código-de-otros-módulos">Import: usando código de otros módulos</h2>
+
+<p>Para usar lo que otro módulo exporta, usas la palabra clave import.</p>
+
+<h3 id="importar-named-exports">Importar Named Exports</h3>
+
+<p>Para importar named exports, usas llaves {} con el nombre exacto de lo que quieres importar:</p>
+
+<pre><code>// app.js
+import { sumar, restar, PI } from './operaciones.js'
+
+console.log(sumar(2, 3))  // 5
+console.log(restar(10, 4)) // 6
+console.log(PI)            // 3.14159
+
+// Los nombres deben coincidir exactamente con los de la exportación
+</code></pre>
+
+<h3 id="importar-un-default-export">Importar un Default Export</h3>
+
+<p>Para importar un default export, no uses llaves y puedes ponerle el nombre que quieras:</p>
+
+<pre><code>// app.js
+import Usuario from './Usuario.js'
+// o podrías llamarlo como quieras:
+// import Persona from './Usuario.js'
+
+const user = new Usuario('Ana')
+console.log(user.saludar()) // 'Hola, soy Ana'
+</code></pre>
+
+<h3 id="renombrar-con-as">Renombrar con as</h3>
+
+<h4 id="renombrar-al-importar">Renombrar al importar</h4>
+
+<pre><code>// Tenemos dos módulos con función 'formatear'
+import { formatear as formatearTexto } from './texto.js'
+import { formatear as formatearNumero } from './numero.js'
+
+formatearTexto('hola mundo')  // usa la función de texto.js
+formatearNumero(1234.5)        // usa la función de numero.js
+</code></pre>
+
+<h4 id="renombrar-al-exportar">Renombrar al exportar</h4>
+
+<pre><code>// texto.js
+function formatearInterno(texto) {
+  return texto.toUpperCase()
+}
+
+export { formatearInterno as formatear }
+</code></pre>
+
+<h3 id="importar-todo-con-">Importar todo con *</h3>
+
+<p>Si quieres importar todo lo que exporta un módulo, puedes usar * as:</p>
+
+<pre><code>// app.js
+import * as Operaciones from './operaciones.js'
+
+console.log(Operaciones.sumar(2, 3))  // 5
+console.log(Operaciones.restar(10, 4)) // 6
+console.log(Operaciones.PI)            // 3.14159
+</code></pre>
+
+<p>Esto crea un objeto con todas las exportaciones como propiedades. Es útil cuando un módulo exporta muchas cosas y no quieres listar todas.</p>
+
+<h3 id="re-exportar-desde-otro-módulo">Re-exportar desde otro módulo</h3>
+
+<p>Puedes re-exportar lo que otro módulo exporta. Esto es útil para crear archivos índice que agrupan varias exportaciones:</p>
+
+<pre><code>// operaciones/sumar.js
+export function sumar(a, b) {
+  return a + b
+}
+
+// operaciones/restar.js
+export function restar(a, b) {
+  return a - b
+}
+
+// operaciones/index.js — Re-exporta todo
+export { sumar } from './sumar.js'
+export { restar } from './restar.js'
+</code></pre>
+
+<p>Ahora puedes importar desde un solo punto:</p>
+
+<pre><code>// app.js
+import { sumar, restar } from './operaciones/index.js'
+También puedes re-exportar todo de un módulo:
+
+// operaciones/index.js
+export * from './sumar.js'
+export * from './restar.js'
+</code></pre>
+
+</div>
+
+</body>
+</html>

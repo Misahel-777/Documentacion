@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Operadores lógicos - Documentación JavaScript</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<div class="sidebar">
+  <h3>Índice</h3>
+  <ul>
+    <li><a href="#inicio-operadores-lógicos">Inicio Operadores lógicos</a></li>
+    <li><a href="#operador-lógico-and">Operador lógico AND &amp;&amp;</a></li>
+    <li><a href="#operador-lógico-or">Operador lógico OR ||</a></li>
+    <li><a href="#operador">Operador ??</a></li>
+    <li><a href="#operador-lógico-not">Operador lógico NOT !</a></li>
+  </ul>
+</div>
+
+<div class="content">
+
+<h2 id="inicio-operadores-lógicos">Operadores lógicos</h2>
+
+<h2 id="operador-lógico-and">Operador lógico AND &amp;&amp;</h2>
+
+<pre><code>//Si todos los valores son verdaderos, devuelve true. Si cualquiera de los dos es false el resultado sera false.
+
+true &amp;&amp; true // → true
+true &amp;&amp; false // → false
+false &amp;&amp; false // → false
+</code></pre>
+
+<h2 id="operador-lógico-or">Operador lógico OR ||</h2>
+
+<pre><code>//Va a devolver true si almenos uno es true, la unica forma de que devulva false es que los dos sean false.
+
+true || true // → true
+true || false // → true
+false || false // → false
+</code></pre>
+
+<h2 id="operador">Operador ??</h2>
+
+<pre><code>//el operador a ?? b devuelve b sólo cuando es undefined o null, sino de vuelve a
+
+console.log('nullish coalescing', a ?? b);
+</code></pre>
+
+<h2 id="operador-lógico-not">Operador lógico NOT !</h2>
+
+<pre><code>//Invertira el valor de false a true o de true a false
+
+!true // → false
+!false // → true
+</code></pre>
+
+</div>
+
+</body>
+</html>

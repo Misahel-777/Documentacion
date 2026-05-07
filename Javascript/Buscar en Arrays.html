@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Buscar en Arrays - Documentación JavaScript</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<div class="sidebar">
+  <h3>Índice</h3>
+  <ul>
+    <li><a href="#inicio-buscar-en-arrays">Inicio Buscar en Arrays</a></li>
+    <li><a href="#indexof-en-qué-posición-está-el-elemento">indexOf: ¿En qué posición está el elemento?</a></li>
+    <li><a href="#includes-el-elemento-existe-en-el-array">includes: ¿El elemento existe en el Array?</a></li>
+    <li><a href="#some-alguno-de-los-elementos-cumple-con-la-condición">some: ¿Alguno de los elementos cumple con la condición?</a></li>
+    <li><a href="#every-todos-los-elementos-cumplen-con-la-condición">every: ¿Todos los elementos cumplen con la condición?</a></li>
+    <li><a href="#find-devuelve-el-primer-elemento-que-cumple-con-la-condición">find: Devuelve el primer elemento que cumple con la condición</a></li>
+    <li><a href="#findindex-devuelve-el-índice-del-primer-elemento-que-cumple-con-la-condición">findIndex: Devuelve el índice del primer elemento que cumple con la condición</a></li>
+    <li><a href="#string">String</a></li>
+    <li><a href="#métodos-de-búsqueda">Métodos de búsqueda</a></li>
+    <li><a href="#métodos-de-extracción">Métodos de extracción</a></li>
+    <li><a href="#métodos-de-transformación">Métodos de transformación</a></li>
+    <li><a href="#métodos-de-división-y-unión">Métodos de división y unión</a></li>
+    <li><a href="#métodos-de-verificación">Métodos de verificación</a></li>
+    <li><a href="#caracteres-de-escape">Caracteres de escape</a></li>
+    <li><a href="#tabuladores-y-nuevas-líneas">Tabuladores y nuevas líneas</a></li>
+    <li><a href="#number">Number</a></li>
+    <li><a href="#métodos-de-parsing">Métodos de parsing</a></li>
+  </ul>
+</div>
+
+<div class="content">
+
+<h2 id="inicio-buscar-en-arrays">Buscar en array</h2>
+
+<p>Existen varios métodos en JavaScript que te permiten, específicamente, buscar dentro de un Array. Estos métodos incluyen indexOf, some, every, find, findIndex e includes.</p>
+
+<h2 id="indexof-en-qué-posición-está-el-elemento">indexOf: ¿En qué posición está el elemento?</h2>
+
+<p>El método indexOf te permite encontrar la posición de un elemento dentro de un Array. Si el elemento no existe, entonces retorna -1.</p>
+
+<pre><code>const emojis = ['✨', '🥑', '😍']
+
+const posicionCorazon = emojis.indexOf('😍')
+
+console.log(posicionCorazon) // -&gt; 2
+
+// lastIndexOf - encuentra la última ocurrencia
+</code></pre>
+
+<h2 id="includes-el-elemento-existe-en-el-array">includes: ¿El elemento existe en el Array?</h2>
+
+<p>El método includes determina si un Array incluye un determinado elemento, devolviendo true o false según corresponda.</p>
+
+<pre><code>const emojis = ['✨', '🥑', '😍']
+
+const tieneCorazon = emojis.includes('😍')
+
+console.log(tieneCorazon) // -&gt; true
+</code></pre>
+
+<h2 id="some-alguno-de-los-elementos-cumple-con-la-condición">some: ¿Alguno de los elementos cumple con la condición?</h2>
+
+<p>El método some te permite verificar si al menos uno de los elementos de un Array cumple con una condición.
+Si al menos uno de los elementos retorna true, entonces el método some retorna true. Si ninguno de los elementos retorna true, entonces el método some retorna false.</p>
+
+<pre><code>const emojis = ['✨', '🥑', '😍']
+
+const tieneCorazon = emojis.some(emoji =&gt; emoji === '😍')
+console.log(tieneCorazon) // -&gt; true
+</code></pre>
+
+<p>el método some deja de iterar sobre el Array en cuanto encuentra un elemento que cumple con la condición</p>
+
+<pre><code>const numbers = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+
+const tieneNumeroMayorA5 = numbers.some(number =&gt; {
+  console.log(`Estoy iterando sobre el número ${number}`) // -&gt; Imprime hasta el número 6
+  return number &gt; 5
+})
+
+console.log(tieneNumeroMayorA5) // -&gt; true
+</code></pre>
+
+<h2 id="every-todos-los-elementos-cumplen-con-la-condición">every: ¿Todos los elementos cumplen con la condición?</h2>
+
+<p>El método every te permite verificar si todos los elementos de un Array cumplen con una condición. Es similar a some, pero en lugar de verificar si al menos uno de los elementos cumple con la condición, los verifica todos.
+Si todos los elementos retornan true, entonces el método every retorna true. Si al menos uno de los elementos retorna false, entonces el método every retorna false.</p>
+
+<pre><code>// ¿Todos los emojis son felices?
+const emojis = ['😀', '😂', '😍', '😭', '🥺', '😎']
+const todosSonFelices = emojis.every(emoji =&gt; emoji === '😀')
+console.log(todosSonFelices) // -&gt; false
+
+// ¿Todos los números son pares?
+const numbers = [2, 4, 7, 10, 12]
+const todosSonPares = numbers.every(number =&gt; number % 2 === 0)
+console.log(todosSonPares) // -&gt; false
+
+// ¿Todos los strings son mayores a 3 caracteres?
+const names = ['Miguel', 'Juan', 'Itziar', 'Isabel']
+const todosLosNombresSonLargos = names.every(name =&gt; name.length &gt; 3)
+console.log(todosLosNombresSonLargos) // -&gt; true
+</code></pre>
+
+<p>Al igual que some, el método every deja de iterar sobre el Array en cuanto encuentra un elemento que no cumple con la condición.</p>
+
+<h2 id="find-devuelve-el-primer-elemento-que-cumple-con-la-condición">find: Devuelve el primer elemento que cumple con la condición</h2>
+
+<p>El método find te permite encontrar el primer elemento que cumple con una condición. Lo interesante es que este método te devuelve el elemento en sí, no un valor booleano como some y every. Aunque el funcionamiento es igual: hay que pasarle una función como argumento que retorne un valor booleano.</p>
+
+<pre><code>const numbers = [13, 27, 44, -10, 81]
+// encuentra el primer número negativo
+const firstNegativeNumber = numbers.find(number =&gt; number &lt; 0)
+
+console.log(firstNegativeNumber) // -&gt; -10
+</code></pre>
+
+<p>De nuevo, igual que some y every, el método find deja de iterar sobre el Array en cuanto encuentra un elemento que cumple con la condición.</p>
+
+<h2 id="findindex-devuelve-el-índice-del-primer-elemento-que-cumple-con-la-condición">findIndex: Devuelve el índice del primer elemento que cumple con la condición</h2>
+
+<p>El método findIndex es similar a find, pero en lugar de devolver el elemento que cumple con la condición, devuelve el índice de ese elemento.</p>
+
+<pre><code>const numbers = [13, 27, 44, -10, 81]
+
+// encuentra el índice del primer número negativo
+const firstNegativeNumberIndex = numbers.findIndex(number =&gt; number &lt; 0)
+
+console.log(firstNegativeNumberIndex) // -&gt; 3
+
+// ahora puedes usar el índice para acceder al elemento
+console.log(numbers[firstNegativeNumberIndex]) // -&gt; -10
+</code></pre>
+
+<h1 id="string">String</h1>
+
+<h2 id="métodos-de-búsqueda">Métodos de búsqueda</h2>
+
+<p>Una de las cosas más importantes que haremos con nuestras cadenas de texto es buscar dentro de ellas.</p>
+
+<pre><code>const frase = 'JavaScript es genial y JavaScript es potente'
+
+// startsWith y endsWith
+console.log(frase.startsWith('JavaScript')) // true
+console.log(frase.endsWith('potente')) // true
+
+console.log(frase.startsWith('Python')) // false
+// -&gt; significa que la cadena de texto NO comienza con 'Python'b
+</code></pre>
+
+<h2 id="métodos-de-extracción">Métodos de extracción</h2>
+
+<p>Otra operación muy común es extraer una parte de la cadena de texto. Para ello, tenemos varios métodos que nos permiten hacerlo.</p>
+
+<pre><code>const texto = 'JavaScript Programming'
+
+// slice - extrae una porción
+console.log(texto.slice(0, 10)) // "JavaScript"
+console.log(texto.slice(11)) // "Programming"
+console.log(texto.slice(-11)) // "Programming" (desde el final)
+
+// substring - similar a slice pero no acepta índices negativos
+console.log(texto.substring(0, 10)) // "JavaScript"
+
+// substr - extrae desde un índice con una longitud específica
+console.log(texto.substr(11, 7)) // "Program"
+</code></pre>
+
+<h2 id="métodos-de-transformación">Métodos de transformación</h2>
+
+<pre><code>let texto = '  JavaScript Programming  '
+
+// Cambio de caso
+console.log(texto.toLowerCase()) // "  javascript programming  "
+console.log(texto.toUpperCase()) // "  JAVASCRIPT PROGRAMMING  "
+
+// Eliminación de espacios
+console.log(texto.trim()) // "JavaScript Programming"
+console.log(texto.trimStart()) // "JavaScript Programming  "
+console.log(texto.trimEnd()) // "  JavaScript Programming"
+
+// Reemplazo
+let frase = 'Me gusta Python y Python es genial'
+console.log(frase.replace('Python', 'JavaScript'))
+// "Me gusta JavaScript y Python es genial"
+
+// replaceAll - reemplaza todas las ocurrencias
+console.log(frase.replaceAll('Python', 'JavaScript'))
+// "Me gusta JavaScript y JavaScript es genial"
+</code></pre>
+
+<h2 id="métodos-de-división-y-unión">Métodos de división y unión</h2>
+
+<pre><code>// split - convierte string en array
+let lenguajes = 'JavaScript,Python,Java,C++'
+let arrayLenguajes = lenguajes.split(',')
+console.log(arrayLenguajes) // ["JavaScript", "Python", "Java", "C++"]
+
+let frase = 'Hola mundo JavaScript'
+let palabras = frase.split(' ')
+console.log(palabras) // ["Hola", "mundo", "JavaScript"]
+
+// repeat - repite el string
+let risa = 'ja'
+console.log(risa.repeat(3)) // "jajaja"
+
+// padStart y padEnd - rellena el string
+let numero = '5'
+console.log(numero.padStart(3, '0')) // "005" lo rellena para que tenga 3 caracteres
+console.log(numero.padEnd(3, '0')) // "500"
+</code></pre>
+
+<h2 id="métodos-de-verificación">Métodos de verificación</h2>
+
+<pre><code>let codigo = 'ABC123'
+
+// charAt - obtiene el carácter en una posición
+console.log(codigo.charAt(0)) // "A"
+console.log(codigo.charAt(3)) // "1"
+
+// charCodeAt - obtiene el código Unicode
+console.log(codigo.charCodeAt(0)) // 65 (código de 'A')
+
+// match - busca coincidencias con expresiones regulares
+let email = 'usuario@example.com'
+let resultado = email.match(/@(.+)\./)
+console.log(resultado[1]) // "example"
+</code></pre>
+
+<h2 id="caracteres-de-escape">Caracteres de escape</h2>
+
+<p>Existe otra forma de usar comillas dentro de cadenas de texto y es usando el carácter de escape \:</p>
+
+<pre><code>// Caracteres de escape
+let comillas = "Él dijo: \"Hola mundo\""
+let comillasSimples = 'It\'s a beautiful day'
+
+console.log(comillas) // "Él dijo: "Hola mundo""
+console.log(comillasSimples) // "It's a beautiful day"
+</code></pre>
+
+<h2 id="tabuladores-y-nuevas-líneas">Tabuladores y nuevas líneas</h2>
+
+<pre><code>// Tabuladores y nuevas líneas
+const tabulador = "Hola\t\tMundo"
+const nuevaLinea = 'Hola\nMundo'
+
+console.log(tabulador)
+// 'Hola		Mundo'
+
+console.log(nuevaLinea)
+// 'Hola
+// Mundo'
+
+
+const mensaje = `Hola
+Mundo`
+
+console.log(mensaje)
+// 'Hola
+// Mundo'
+</code></pre>
+
+<h1 id="number">Number</h1>
+
+<h2 id="métodos-de-parsing">Métodos de parsing</h2>
+
+<pre><code>// parseInt - convierte a entero
+console.log(Number.parseInt('42')) // 42
+console.log(Number.parseInt('42.7')) // 42
+console.log(Number.parseInt('42px')) // 42
+console.log(Number.parseInt('px42')) // NaN
+
+// Con base específica
+console.log(Number.parseInt('FF', 16)) // 255
+console.log(Number.parseInt('1010', 2)) // 10
+
+// parseFloat - convierte a decimal
+console.log(Number.parseFloat('42.7')) // 42.7
+console.log(Number.parseFloat('42.7px')) // 42.7
+console.log(Number.parseFloat('px42.7')) // NaN
+</code></pre>
+
+</div>
+
+</body>
+</html>

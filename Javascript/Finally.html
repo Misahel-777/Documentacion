@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Finally - Documentación JavaScript</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<div class="sidebar">
+  <h3>Índice</h3>
+  <ul>
+    <li><a href="#inicio-finally">Inicio Finally</a></li>
+    <li><a href="#tryfinally-sin-catch">Try/finally sin catch</a></li>
+    <li><a href="#los-puntos-clave-de-finally">Los puntos clave de finally</a></li>
+  </ul>
+</div>
+
+<div class="content">
+
+<h2 id="inicio-finally">Finally</h2>
+
+<p>Finally es un bloque opcional que se puede añadir después de try/catch. Su código siempre se ejecuta, independientemente de si:</p>
+
+<ul class="ul">
+<li>El código en try se ejecuta correctamente</li>
+<li>Ocurre un error y se ejecuta catch</li>
+<li>Se usa return dentro de try o catch</li>
+</ul>
+
+<pre><code>try {
+  // Código que puede fallar
+  console.log("Ejecutando código...")
+} catch (error) {
+  // Manejo de errores
+  console.log("Error:", error.message)
+} finally {
+  // ✅ Este código SIEMPRE se ejecuta
+  console.log("Limpieza completada")
+}
+
+// Puedes usar try/finally sin catch, pero no puedes usar finally sin try.
+</code></pre>
+
+<h2 id="tryfinally-sin-catch">Try/finally sin catch</h2>
+
+<p>Puedes usar finally sin catch cuando solo necesites ejecutar código de limpieza:</p>
+
+<pre><code>function soloFinally() {
+  try {
+    console.log("Ejecutando operación...")
+    operacionRiesgosa()
+  } finally {
+    console.log("Limpieza ejecutada")
+  }
+}
+
+// Si ocurre un error, finally se ejecuta pero el error se propaga
+</code></pre>
+
+<h2 id="los-puntos-clave-de-finally">Los puntos clave de finally</h2>
+
+<ul class="ul">
+<li>finally siempre se ejecuta, sin importar si hay errores o returns</li>
+<li>Es perfecto para código de limpieza y liberación de recursos</li>
+<li>Se puede usar con o sin catch</li>
+<li>Ten cuidado con los returns dentro de finally</li>
+<li>Mantén el código de finally simple y enfocado en limpieza</li>
+</ul>
+
+</div>
+
+</body>
+</html>

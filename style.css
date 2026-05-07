@@ -1,0 +1,174 @@
+    :root {
+      --bg: #1e1e1e;
+      --text: #d4d4d4;
+      --comment: #6a9955;
+      --sidebar-bg: #252526;
+      --sidebar-border: #3c3c4f;
+      --link: #9cdcfe;
+      --link-hover: #ffffff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', 'Fira Code', 'Cascadia Code', monospace;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-right: 300px; /* espacio para la barra lateral */
+    }
+
+    /* Barra lateral derecha */
+    .sidebar {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 280px;
+      height: 100vh;
+      background-color: var(--sidebar-bg);
+      border-left: 1px solid var(--sidebar-border);
+      overflow-y: auto;
+      padding: 20px 15px;
+      font-size: 14px;
+      scrollbar-width: thin;
+      scrollbar-color: #3c3c4f transparent;
+    }
+
+    .sidebar::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .sidebar::-webkit-scrollbar-thumb {
+      background-color: #3c3c4f;
+      border-radius: 3px;
+    }
+
+    .sidebar h3 {
+      color: #d4d4d4;
+      font-size: 16px;
+      margin-bottom: 12px;
+      font-weight: normal;
+    }
+
+    .sidebar ul {
+      list-style: none;
+    }
+
+    .sidebar li {
+      margin-bottom: 6px;
+    }
+
+    .sidebar a {
+      color: var(--link);
+      text-decoration: none;
+      display: block;
+      padding: 4px 6px;
+      border-radius: 3px;
+      transition: background-color 0.2s;
+    }
+
+    .sidebar a:hover {
+      color: var(--link-hover);
+      background-color: #2d2d2d;
+            color: #ffffff;
+            text-decoration: underline;
+            padding-left: 0.8rem;
+    }
+
+    /* Contenido principal */
+    .content {
+      padding: 20px;
+    }
+
+    h1, h2, h3, h4 {
+      margin-top: 24px;
+      margin-bottom: 16px;
+      color: #ffffff;
+    }
+
+    h2 {
+      font-size: 2.5em;
+      border-bottom: 1px solid #3c3c4f;
+      padding-bottom: 4px;
+    }
+
+    h3 {
+      font-size: 1.3em;
+    }
+
+    /* Bloques de código */
+    pre {
+    color: var(--text);
+    border-radius: 4px;
+    font-size: 14px;
+    white-space: pre-wrap;
+    padding: 1rem;
+    overflow-x: auto;
+    margin: 1.2rem 0;
+    border-left: 4px solid #569cd6;
+    background-color: #252526;
+    color: #d4d4d4;
+    }
+
+    code {
+      color: var(--text);
+      padding: 2px 4px;
+      border-radius: 2px;
+      font-size: 14px;
+    }
+
+    /* Comentarios HTML */
+    pre code {
+      color: var(--text);
+    }
+
+    pre code::before,
+    pre code::after {
+      content: "";
+    }
+
+    /* Estilo para comentarios dentro de <pre> */
+    pre {
+      position: relative;
+    }
+
+    pre::before {
+      /* No usamos pseudo-elementos para comentarios; mejor detectamos <!-- --> manualmente */
+    }
+
+    /* Resaltado de comentarios en bloques de código */
+    .comment {
+      color: var(--comment);
+    }
+
+    /* Enlaces internos */
+    a {
+      color: var(--link);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+      color: var(--link-hover);
+    }
+
+    /* Imágenes (sin estilos especiales, solo para evitar layout issues) */
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    /* Aseguramos que los IDs coincidan con los enlaces del sidebar */
+    [id] {
+      scroll-margin-top: 60px;
+    }
+
+    .ul {
+        list-style: disc;
+        margin-left: 1.5rem;
+        margin-bottom: 1rem;
+    }

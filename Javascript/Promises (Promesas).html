@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Promises - Documentación JavaScript</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<div class="sidebar">
+  <h3>Índice</h3>
+  <ul>
+    <li><a href="#inicio-promises">Inicio Promises</a></li>
+    <li><a href="#los-tres-estados-de-una-promise">Los tres estados de una Promise</a></li>
+    <li><a href="#creando-tu-primera-promesa">Creando tu primera promesa</a></li>
+    <li><a href="#consumiendo-promises-then-y-catch">Consumiendo Promises: .then() y .catch()</a></li>
+    <li><a href="#encadenamiento-de-promises">Encadenamiento de Promises</a></li>
+    <li><a href="#promise-resolve-y-promise-reject">Promise.resolve() y Promise.reject()</a></li>
+    <li><a href="#métodos-útiles-de-promise">Métodos Útiles de Promise</a></li>
+    <li><a href="#promiseall-todas-o-nada">Promise.all(): Todas o nada</a></li>
+    <li><a href="#promiserace-la-primera-que-termine">Promise.race(): La Primera que Termine</a></li>
+    <li><a href="#promiseallsettled-todas-sin-importar-el-resultado">Promise.allSettled(): Todas, sin importar el resultado</a></li>
+    <li><a href="#manejo-de-errores-avanzado">Manejo de Errores Avanzado</a></li>
+    <li><a href="#múltiples-catch-manejo-granular-de-errores">Múltiples .catch(): Manejo granular de errores</a></li>
+    <li><a href="#herramientas-que-ahora-dominas">Herramientas que ahora dominas</a></li>
+    <li><a href="#mejores-prácticas-profesionales">Mejores prácticas profesionales</a></li>
+  </ul>
+</div>
+
+<div class="content">
+
+  <h2 id="inicio-promises">Promises</h2>
+
+<h4>Una Promise es un objeto que representa la eventual finalización (o falla) de una operación asíncrona y su valor resultante. Es un objeto que representa un valor futuro que aún no conocemos, pero que eventualmente estará disponible.</h4>
+
+<h2 id="los-tres-estados-de-una-promise">Los tres estados de una Promise</h2>
+
+<p>Una Promise siempre está en uno de estos tres estados:</p>
+
+<ul class="ul">
+<li>⏳ Pending (Pendiente): Estado inicial, la operación aún no ha terminado</li>
+<li>✅ Fulfilled (Cumplida): La operación se completó exitosamente</li>
+<li>❌ Rejected (Rechazada): La operación falló</li>
+</ul>
+
+<h2 id="creando-tu-primera-promesa">Creando tu primera promesa</h2>
+
+<p>usaremos el constructor de Promises de JavaScript. Dentro de este constructor, pasaremos una función que será el ejecutor de la Promise. Esta función recibirá dos parámetros: resolve y reject con las que indicaremos si la Promise se resuelve o rechaza.</p>
+
+<pre><code>const miPromesa = new Promise((resolve, reject) =&gt; {
+  // Simulamos una operación que toma tiempo
+  console.log('🔄 La Promise está pendiente...')
+  
+  setTimeout(() =&gt; {
+    const exito = true // Cambia esto a false para ver el rechazo
+    
+    if (exito) {
+      console.log('✅ Resolviendo la Promise...')
+      resolve('¡Operación exitosa!') // Cumplimos la promesa
+    } else {
+      console.log('❌ Rechazando la Promise...')
+      reject('Algo salió mal') // Rechazamos la promesa
+    }
+  }, 2000) //se ejecutara despues de 2 segundos
+})
+
+console.log('Promise creada:', miPromesa)
+
+// Consumir la Promise
+miPromesa
+  .then(resultado =&gt; console.log('Resultado:', resultado))
+  .catch(error =&gt; console.log('Error:', error))
+</code></pre>
+
+<p><strong>hay que recalcar que setTimeout estotalmente idempendiente de las promesas</strong></p>
+
+<p>¿Qué está pasando aquí?</p>
+
+<ul class="ul">
+<li>new Promise() crea un nuevo objeto Promise</li>
+<li>El ejecutor (la función que pasamos) se ejecuta inmediatamente</li>
+<li>resolve y reject son funciones que JavaScript nos proporciona</li>
+<li>Llamar a resolve(valor) cambia el estado a fulfilled con ese valor</li>
+<li>Llamar a reject(error) cambia el estado a rejected con ese error</li>
+</ul>
+
+<h2 id="consumiendo-promises-then-y-catch">Consumiendo Promises: .then() y .catch()</h2>
+
+<p>Una vez que tienes una Promise, necesitas consumirla para obtener su valor. Para esto usamos dos métodos fundamentales:</p>
+
+<ul class="ul">
+<li>.then(): Se ejecuta cuando la Promise se resuelve exitosamente</li>
+<li>.catch(): Se ejecuta cuando la Promise se rechaza con un error</li>
+</ul>
+
+<pre><code>function crearPromesa(exito) {
+  return new Promise((resolve, reject) =&gt; {
+    console.log('⏳ Procesando...')
+    
+    setTimeout(() =&gt; {
+      if (exito) {
+        resolve('¡Todo salió bien! 🎉')
+      } else {
+        reject('UNA CALAMIDAD 💥')
+      }
+    }, 1000)
+  })
+}
+
+// Consumiendo la promesa exitosa
+crearPromesa(true)
+  .then((resultado) =&gt; {
+    console.log('✅ Éxito:', resultado)
+    return resultado.toUpperCase() // Puedes transformar el valor
+  })
+  .then((resultadoMayusculas) =&gt; {
+    console.log('📝 Transformado:', resultadoMayusculas)
+    // -&gt; 📝 Transformado: ¡TODO SALIÓ BIEN! 🎉
+  })
+  .catch((error) =&gt; {
+    // Esto nunca se ejecutará porque la promesa se resuelve exitosamente
+    console.log('❌ Error:', error)
+  })
+
+// Probando con error (después de 2 segundos)
+crearPromesa(false)
+  .then((resultado) =&gt; {
+    console.log('✅ Éxito:', resultado)
+  })
+  .catch((error) =&gt; {
+    console.log('❌ Error capturado:', error)
+    // -&gt; 🔴 Error capturado: UNA CALAMIDAD 💥
+  })
+</code></pre>
+
+<h2 id="encadenamiento-de-promises">Encadenamiento de Promises</h2>
+
+<p>Una de las superpoderes de las Promises es el encadenamiento. Cada .then() devuelve una nueva Promise, lo que te permite crear pipelines de transformación de datos.</p>
+
+<p>Cada paso transforma el resultado del anterior. Las Promises funcionan igual:</p>
+
+<pre><code>// Encadenamiento elegante - línea de producción de papas fritas
+agarrarPapaCruda() // devuelve una promesa con la papa cruda
+  .then(papaCruda =&gt; pelarYCortar(papaCruda)) // pela y corta la papa
+  .then(papaCortada =&gt; freir(papaCortada)) // fríe las papas cortadas
+  .then(papasFritas =&gt; añadirSal(papasFritas)) // añade sal a las papas fritas
+  .then(papasConSal =&gt; empaquetar(papasConSal)) // empaqueta el producto final
+  .then(productoFinal =&gt; {
+    console.log('🎉 ¡Papas fritas listas!:', productoFinal)
+    // -&gt; 🎉 ¡Papas fritas listas!: "📦 Papas fritas empaquetadas"
+  })
+  .catch(error =&gt; {
+    console.log('❌ Error en la línea de producción:', error)
+    // Si cualquier paso falla, se ejecuta este catch
+  })
+</code></pre>
+
+<h3 id="podemos-pasar-las-funciones-como-parámetros">podemos pasar las funciones como parámetros</h3>
+
+<p>podemos pasar directamente las funciones que queremos ejecutar en cada paso. Y recibirán el resultado del paso anterior, sin necesidad de anidar las funciones.</p>
+
+<pre><code>agarrarPapaCruda() // devuelve una promesa con la papa cruda
+  .then(pelarYCortar) // pela y corta la papa
+  .then(freir) // fríe las papas cortadas
+  .then(añadirSal) // añade sal a las papas fritas
+  .then(empaquetar) // empaqueta el producto final
+  .then(productoFinal =&gt; {
+    console.log('🎉 ¡Papas fritas listas!:', productoFinal)
+    // -&gt; 🎉 ¡Papas fritas listas!: "📦 Papas fritas empaquetadas"
+  })
+  .catch(error =&gt; {
+    console.log('❌ Error en la línea de producción:', error)
+    // Si cualquier paso falla, se ejecuta este catch
+  })
+</code></pre>
+
+<h2 id="promise-resolve-y-promise-reject">Promise.resolve() y Promise.reject()</h2>
+
+<p>Estas son funciones de conveniencia para crear Promises que se resuelven o rechazan inmediatamente. Son muy útiles cuando necesitas convertir valores normales en Promises o crear Promises para testing.</p>
+
+<pre><code>// Promise que se resuelve inmediatamente
+const promesaExitosa = Promise.resolve('¡Éxito inmediato!')
+
+promesaExitosa.then(resultado =&gt; {
+  console.log(resultado) // "¡Éxito inmediato!"
+})
+
+// Promise que se rechaza inmediatamente
+const promesaFallida = Promise.reject('Error inmediato')
+
+promesaFallida.catch(error =&gt; {
+  console.log('Error:', error) // "Error: Error inmediato"
+})
+
+// Útil para normalizar valores
+function procesarDatos(datos) {
+  // Si ya tienes los datos, los conviertes en Promise
+  if (datos) {
+    return Promise.resolve(datos)
+  }
+  
+  // Si no, haces una llamada asíncrona
+  return fetch('/api/datos').then(response =&gt; response.json())
+}
+</code></pre>
+
+<h2 id="métodos-útiles-de-promise">Métodos Útiles de Promise</h2>
+
+<p>JavaScript nos proporciona varios métodos estáticos súper útiles para trabajar con múltiples Promises. Son como herramientas especializadas para diferentes situaciones.</p>
+
+<h2 id="promiseall-todas-o-nada">Promise.all(): Todas o nada</h2>
+
+<p>Cuando necesitas que TODAS las operaciones se completen exitosamente. Es como organizar una cena: necesitas que lleguen TODOS los invitados para empezar.</p>
+
+<p>Características:</p>
+
+<ul class="ul">
+<li>✅ Espera a que todas las Promises se resuelvan</li>
+<li>❌ Si una sola falla, toda la operación falla</li>
+<li>🚀 Las ejecuta en paralelo (no secuencial)</li>
+<li>📦 Devuelve un array con todos los resultados en el mismo orden</li>
+</ul>
+
+<pre><code>function descargarArchivo(nombre, tiempo) {
+  return new Promise((resolve) =&gt; {
+    setTimeout(() =&gt; {
+      console.log(`📁 ${nombre} descargado`)
+      resolve(`Contenido de ${nombre}`)
+    }, tiempo)
+  })
+}
+
+const promesas = [
+  descargarArchivo('imagen1.jpg', 1000),
+  descargarArchivo('imagen2.jpg', 1500),
+  descargarArchivo('imagen3.jpg', 800)
+]
+
+Promise.all(promesas)
+  .then((resultados) =&gt; {
+    console.log('🎉 Todas las descargas completadas:')
+    console.log(resultados)
+    // ['Contenido de imagen1.jpg', 'Contenido de imagen2.jpg', 'Contenido de imagen3.jpg']
+  })
+  .catch((error) =&gt; {
+    console.log('❌ Alguna descarga falló:', error)
+  })
+</code></pre>
+
+<h2 id="promiserace-la-primera-que-termine">Promise.race(): La Primera que Termine</h2>
+
+<p>Cuando solo necesitas el resultado más rápido. Es como una carrera: el primero que cruza la meta gana, no importan los demás.</p>
+
+<p>Características:</p>
+
+<ul class="ul">
+<li>🏃 Se resuelve con la primera Promise que termine (exitosa o fallida)</li>
+<li>⚡ Útil para timeouts y límites de tiempo</li>
+<li>🎯 Perfecto para redundancia (múltiples servidores)</li>
+<li>⏱️ Los demás resultados se ignoran (pero las Promises siguen ejecutándose)</li>
+</ul>
+
+<pre><code>function servidor(nombre, tiempo) {
+  return new Promise((resolve) =&gt; {
+    setTimeout(() =&gt; {
+      resolve(`Respuesta del ${nombre}`)
+    }, tiempo)
+  })
+}
+
+const servidores = [
+  servidor('Servidor A', 2000),
+  servidor('Servidor B', 1000), // Este será el más rápido
+  servidor('Servidor C', 3000)
+]
+
+Promise.race(servidores)
+  .then((respuesta) =&gt; {
+    console.log('🏆 Primer servidor en responder:', respuesta)
+    // "Respuesta del Servidor B" (después de 1 segundo)
+  })
+
+// Ejemplo práctico: Timeout
+function operacionConTimeout(promesa, tiempoLimite) {
+  const timeout = new Promise((_, reject) =&gt; {
+    setTimeout(() =&gt; {
+      reject('⏰ Operación expirada')
+    }, tiempoLimite)
+  })
+  
+  return Promise.race([promesa, timeout])
+}
+</code></pre>
+
+<h2 id="promiseallsettled-todas-sin-importar-el-resultado">Promise.allSettled(): Todas, sin importar el resultado</h2>
+
+<p>Cuando quieres todos los resultados, sin importar si algunos fallan. Es como hacer un reporte de estado: necesitas saber qué funcionó y qué no.</p>
+
+<p>Características:</p>
+
+<ul class="ul">
+<li>✅ Espera a que todas terminen (exitosas o fallidas)</li>
+<li>📊 Nunca se rechaza - siempre obtienes todos los resultados</li>
+<li>📋 Devuelve un array con objetos {status, value/reason}</li>
+<li>🎯 Perfecto para operaciones independientes donde algunos fallos son aceptables</li>
+</ul>
+
+<pre><code>function operacion(nombre, exito, tiempo) {
+  return new Promise((resolve, reject) =&gt; {
+    setTimeout(() =&gt; {
+      if (exito) {
+        resolve(`${nombre} exitoso`)
+      } else {
+        reject(`${nombre} falló`)
+      }
+    }, tiempo)
+  })
+}
+
+const operaciones = [
+  operacion('Operación A', true, 1000),
+  operacion('Operación B', false, 800),  // Esta falla
+  operacion('Operación C', true, 1200)
+]
+
+Promise.allSettled(operaciones)
+  .then((resultados) =&gt; {
+    console.log('📊 Resultados de todas las operaciones:')
+    resultados.forEach((resultado, indice) =&gt; {
+      if (resultado.status === 'fulfilled') {
+        console.log(`✅ ${indice + 1}: ${resultado.value}`)
+      } else {
+        console.log(`❌ ${indice + 1}: ${resultado.reason}`)
+      }
+    })
+    // ✅ 1: Operación A exitoso
+    // ❌ 2: Operación B falló  
+    // ✅ 3: Operación C exitoso
+  })
+</code></pre>
+
+<h2 id="manejo-de-errores-avanzado">Manejo de Errores Avanzado</h2>
+
+<h3 id="finally-siempre-se-ejecuta">.finally(): Siempre se ejecuta</h3>
+
+<p>Para código de limpieza que debe ejecutarse sin importar el resultado. Es como el finally de try/catch, pero para Promises.
+Características:</p>
+
+<ul class="ul">
+<li>🔄 Se ejecuta siempre, haya éxito o error</li>
+<li>🧹 Perfecto para limpiar recursos (cerrar conexiones, ocultar loaders)</li>
+<li>➡️ No recibe argumentos y no puede cambiar el valor de la Promise</li>
+<li>🔗 Permite continuar la cadena después</li>
+</ul>
+
+<pre><code>function operacionImportante(exito) {
+  return new Promise((resolve, reject) =&gt; {
+    console.log('🔄 Iniciando operación...')
+    
+    setTimeout(() =&gt; {
+      if (exito) {
+        resolve('Operación completada')
+      } else {
+        reject('Operación falló')
+      }
+    }, 2000)
+  })
+}
+
+// Ejemplo práctico: Mostrar/ocultar loader
+function mostrarLoader() {
+  console.log('⏳ Mostrando loader...')
+}
+
+function ocultarLoader() {
+  console.log('✅ Ocultando loader...')
+}
+
+mostrarLoader()
+
+operacionImportante(true) // Cambia a false para probar el error
+  .then((resultado) =&gt; {
+    console.log('✅ Éxito:', resultado)
+  })
+  .catch((error) =&gt; {
+    console.log('❌ Error:', error)
+  })
+  .finally(() =&gt; {
+    ocultarLoader() // Siempre se ejecuta
+    console.log('🏁 Operación terminada')
+  })
+</code></pre>
+
+<h2 id="múltiples-catch-manejo-granular-de-errores">Múltiples .catch(): Manejo granular de errores</h2>
+
+<p>Puedes usar múltiples .catch() para manejar diferentes tipos de errores en diferentes puntos de la cadena:</p>
+
+<pre><code>function paso1() {
+  return Promise.reject('Error específico del paso 1')
+}
+
+function paso2() {
+  return Promise.resolve('Paso 2 OK')
+}
+
+paso1()
+  .catch((error) =&gt; {
+    console.log('🔧 Recuperándose del error:', error)
+    return 'Valor de recuperación' // Continuamos la cadena
+  })
+  .then((resultado) =&gt; {
+    console.log('➡️ Continuando con:', resultado)
+    return paso2()
+  })
+  .then((resultado) =&gt; {
+    console.log('🎉 Final exitoso:', resultado)
+  })
+  .catch((error) =&gt; {
+    console.log('💥 Error no recuperable:', error)
+  })
+</code></pre>
+
+<h1 id="herramientas-que-ahora-dominas">Herramientas que ahora dominas</h1>
+
+<p>Métodos de instancia:</p>
+
+<ul class="ul">
+<li>.then() → Maneja el éxito y transforma valores</li>
+<li>.catch() → Captura errores en cualquier punto</li>
+<li>.finally() → Limpieza y código que siempre se ejecuta</li>
+</ul>
+
+<h2 id="métodos-estáticos">Métodos estáticos:</h2>
+
+<ul class="ul">
+<li>Promise.all() → Todas deben completarse (paralelo)</li>
+<li>Promise.race() → La más rápida gana</li>
+<li>Promise.allSettled() → Reporte completo de todas</li>
+<li>Promise.resolve() → Crear Promise resuelta instantáneamente</li>
+<li>Promise.reject() → Crear Promise rechazada instantáneamente</li>
+</ul>
+
+<h2 id="mejores-prácticas-profesionales">Mejores prácticas profesionales</h2>
+
+<ul class="ul">
+<li>Siempre retorna en los .then() para mantener la cadena</li>
+<li>Un solo .catch() al final para errores no manejados</li>
+<li>Usa Promise.all() para operaciones paralelas independientes</li>
+<li>.finally() para limpieza de recursos (cerrar conexiones, ocultar loaders)</li>
+<li>Maneja errores específicos con múltiples .catch()</li>
+<li>Usa Promise.allSettled() cuando algunos fallos son aceptables</li>
+</ul>
+
+</div>
+
+</body>
+</html>
+

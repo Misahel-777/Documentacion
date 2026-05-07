@@ -1,0 +1,2160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Documentación CSS</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<div class="sidebar">
+  <h3>Índice</h3>
+  <ul>
+    <li><a href="#inicio-css">Inicio CSS</a></li>
+    <li><a href="#primeros-pasos">Primeros pasos</a></li>
+    <li><a href="#antes-de-empezar-a-utilizar-css-debemos-de-poner">antes de empezar a utilizar CSS debemos de poner</a></li>
+    <li><a href="#selectores-básicos">Selectores básicos</a></li>
+    <li><a href="#tipo-de-letra">Tipo de letra</a></li>
+    <li><a href="#tamaño-del-texto">Tamaño del texto</a></li>
+    <li><a href="#texto-en-negrita">Texto en negrita</a></li>
+    <li><a href="#tipo-de-curvas-de-texto">Tipo de curvas de texto</a></li>
+    <li><a href="#texto-a-la-derecha-izquierda-y-centro">Texto a la derecha, izquierda y centro</a></li>
+    <li><a href="#tipo-de-subrrayado-del-texto">Tipo de subrrayado del texto</a></li>
+    <li><a href="#distancia-entre-linea-y-linea">distancia entre linea y linea</a></li>
+    <li><a href="#espacio-entre-letras">Espacio entre letras</a></li>
+    <li><a href="#texto-en-mayuscula-minuscula">Texto en mayuscula, minuscula</a></li>
+    <li><a href="#relleno-y-margen">Relleno y Margen</a></li>
+    <li><a href="#le-damos-doble-clase-a-un-elemento">Le damos doble clase a un elemento</a></li>
+    <li><a href="#bordes">Bordes</a></li>
+    <li><a href="#border-radius">Border radius</a></li>
+    <li><a href="#border-none-podemos-eliminar-el-relleno-o-caraceristicas">Border: none  (podemos eliminar el relleno o caraceristicas)</a></li>
+    <li><a href="#border-spacing-10px">border-spacing: 10px</a></li>
+    <li><a href="#tamaño-de-caja">Tamaño de caja</a></li>
+    <li><a href="#unidades">Unidades</a></li>
+    <li><a href="#em-es-una-multiplicaion">EM (es una multiplicaion)</a></li>
+    <li><a href="#rem">REM</a></li>
+    <li><a href="#vh-y-vw">vh y vw</a></li>
+    <li><a href="#fondos">Fondos</a></li>
+    <li><a href="#degradados">Degradados</a></li>
+    <li><a href="#sombras-de-caja-y-texto">Sombras de caja y texto</a></li>
+    <li><a href="#dandole-el-mismo-estilo">Dandole el mismo estilo</a></li>
+    <li><a href="#medidas-textarea">Medidas Textarea</a></li>
+    <li><a href="#label">Label</a></li>
+    <li><a href="#selectores-avanzados">Selectores (Avanzados)</a></li>
+    <li><a href="#herencia">Herencia</a></li>
+    <li><a href="#cascada">Cascada</a></li>
+    <li><a href="#pseudoclases">Pseudoclases</a></li>
+    <li><a href="#is--where--has">IS /  WHERE /  HAS</a></li>
+    <li><a href="#pseudo-elementos">Pseudo-elementos</a></li>
+    <li><a href="#metodologia-bem">Metodologia BEM</a></li>
+    <li><a href="#display">Display</a></li>
+    <li><a href="#posicion-relativa">Posicion relativa</a></li>
+    <li><a href="#z-index">Z-index</a></li>
+    <li><a href="#posicion-absoluta">Posicion absoluta</a></li>
+    <li><a href="#ventana-modal">Ventana modal</a></li>
+    <li><a href="#posicion-fixed-y-sticky">Posicion Fixed y Sticky</a></li>
+    <li><a href="#transisiones">Transisiones</a></li>
+    <li><a href="#overflow">Overflow</a></li>
+    <li><a href="#control-de-flujo-del-texto">Control de flujo del texto</a></li>
+    <li><a href="#objet-fit-y-objet-position-se-aplica-en-imagenes-o-video">Objet fit y Objet position (se aplica en imagenes o video)</a></li>
+    <li><a href="#contorno-no-va-a-ocupar-espacio">Contorno (no va a ocupar espacio)</a></li>
+    <li><a href="#flexbox">Flexbox</a></li>
+    <li><a href="#order">Order</a></li>
+    <li><a href="#flex-grow">flex-grow</a></li>
+    <li><a href="#flex-shrink">flex-shrink</a></li>
+    <li><a href="#flex-basis">flex-basis</a></li>
+    <li><a href="#de-forma-resumida">de forma resumida</a></li>
+    <li><a href="#gap">GAP</a></li>
+    <li><a href="#align-self">Align self</a></li>
+    <li><a href="#bloques-flexibles">Bloques flexibles</a></li>
+    <li><a href="#multimedia-flexible">Multimedia flexible</a></li>
+    <li><a href="#media-queries">Media queries</a></li>
+    <li><a href="#features-queries">Features queries</a></li>
+    <li><a href="#container-queries">Container queries</a></li>
+    <li><a href="#responsive-design">RESPONSIVE DESIGN</a></li>
+    <li><a href="#breakpoints-responsive">BREAKPOINTS RESPONSIVE</a></li>
+    <li><a href="#creando-un-grid">Creando un GRID</a></li>
+    <li><a href="#unidades-auto-y-fr">Unidades "auto" y "fr"</a></li>
+    <li><a href="#repeat">Repeat</a></li>
+    <li><a href="#minmax">Minmax</a></li>
+    <li><a href="#grip-implicito-y-explicito">Grip implicito y explicito</a></li>
+    <li><a href="#gap-1">gap</a></li>
+    <li><a href="#auto-fit-y-auto-fill">Auto-fit y Auto-fill</a></li>
+    <li><a href="#grid-column-y-grid-rows">Grid column y Grid rows</a></li>
+    <li><a href="#dense">dense</a></li>
+    <li><a href="#grid-areas">Grid areas</a></li>
+    <li><a href="#alineacion-con-grid">Alineacion con Grid</a></li>
+    <li><a href="#centrar-lo-grid-item">centrar lo grid-item</a></li>
+    <li><a href="#subgrid">Subgrid</a></li>
+    <li><a href="#animaciones">Animaciones</a></li>
+    <li><a href="#animacion-de-texto">Animacion de texto</a></li>
+    <li><a href="#animaciones-basadas-en-scroll">Animaciones basadas en scroll</a></li>
+    <li><a href="#filter-y-backdrop-filter">Filter y Backdrop Filter</a></li>
+    <li><a href="#transform">Transform</a></li>
+    <li><a href="#min-max-y-clamp">Min, Max y Clamp</a></li>
+    <li><a href="#variables-custom-properties">Variables (custom properties)</a></li>
+    <li><a href="#función-calc">Función Calc</a></li>
+    <li><a href="#propiedades-de-scroll">Propiedades de scroll</a></li>
+    <li><a href="#initial-letter">Initial Letter</a></li>
+    <li><a href="#unidades-del-viewport-large-small-y-dynámic">Unidades del Viewport (Large, Small y Dynámic)</a></li>
+    <li><a href="#min-content-max-content-y-fit-content">Min-content, Max-content y Fit-content</a></li>
+    <li><a href="#función-color-mix">Función Color Mix</a></li>
+    <li><a href="#user-select">user-select</a></li>
+    <li><a href="#modos-de-fucion">Modos de fucion</a></li>
+  </ul>
+</div>
+
+<div class="content">
+
+<h1 id="inicio-css">CSS</h1>
+
+<pre><code><span class="comment">/*comentario*/</span>
+</code></pre>
+
+<h2 id="primeros-pasos">Primeros pasos</h2>
+
+<pre><code>*{
+    box-sizing: border-box;
+}
+
+body, nav, header, footer, etc {
+    margin: 0;
+    padding: 0;
+}
+</code></pre>
+
+<h2 id="antes-de-empezar-a-utilizar-css-debemos-de-poner">antes de empezar a utilizar CSS debemos de poner</h2>
+
+<pre><code>&lt;link rel="stylesheet" href="styte.css"&gt;
+</code></pre>
+
+<h1 id="selectores-básicos">Selectores básicos</h1>
+
+<p>para selecionar algo puntual</p>
+
+<pre><code>&lt;spam&gt;&lt;/spam&gt;
+</code></pre>
+
+<h2 id="tipo-de-letra">Tipo de letra</h2>
+
+<p>se pueden poner entre comillas si la tipografia tiene mas de una palabra y si no funciona la tipografia podemos colocar una coma y ir poniendo mas tipografia que si sean compatibles en el navegador</p>
+
+<pre><code>p {
+    font-family:
+}
+</code></pre>
+
+<h2 id="tamaño-del-texto">Tamaño del texto</h2>
+
+<pre><code>p {
+    font-size: 16px
+}
+</code></pre>
+
+<h2 id="texto-en-negrita">Texto en negrita</h2>
+
+<pre><code>p {
+    font-weight: bold, bolder
+}
+Si queremos resaltar una palabra clave ponemos &lt;strong&gt;&lt;/strong&gt; esto le dara mas importancia en el SEO
+</code></pre>
+
+<h2 id="tipo-de-curvas-de-texto">Tipo de curvas de texto</h2>
+
+<h3 id="curveada">curveada</h3>
+
+<pre><code>p {        
+    font-style: italic;     
+}
+</code></pre>
+
+<h3 id="curva-moderada">curva moderada</h3>
+
+<pre><code>p {
+    font-style: oblique;        
+}
+</code></pre>
+
+<h2 id="texto-a-la-derecha-izquierda-y-centro">Texto a la derecha, izquierda y centro</h2>
+
+<pre><code>p {            
+    text-align: 
+    left texto a la izquierda
+    center: texto al centro
+    right: texto a la derecha
+    justify: ponen en orden el texto
+}
+</code></pre>
+
+<h2 id="tipo-de-subrrayado-del-texto">Tipo de subrrayado del texto</h2>
+
+<pre><code>p {
+    text-decoration:
+    underline: Subrraya el texto abajo
+    overline: Subrraya arriba del texto
+    line-through: tacha el texto
+    none: elimina la decoracion del texto
+    podemos mezclar las propiedades
+}
+</code></pre>
+
+<h2 id="distancia-entre-linea-y-linea">distancia entre linea y linea</h2>
+
+<pre><code>p {
+    line-height: 1
+}
+</code></pre>
+
+<h2 id="espacio-entre-letras">Espacio entre letras</h2>
+
+<pre><code>p {
+    letter-spacing: 10px
+}
+</code></pre>
+
+<h2 id="texto-en-mayuscula-minuscula">Texto en mayuscula, minuscula</h2>
+
+<pre><code>p {
+    text-transform:
+    uppercase: Combierte todo el texto en mayuscula
+    lowercase: Combierte todo en minuscula
+    capitalize: Pone en mayuscula la primera letra en cada palabra
+} 
+</code></pre>
+
+<h2 id="relleno-y-margen">Relleno y Margen</h2>
+
+<pre><code>div {
+    Background:  (color de fondo)
+    widht: (anchura) heigt: (altura)
+    padding: 10px   (es el rrelleno)
+    padding: 10px, 10px, 10px, 10px (podemos darle un valor diferente a cada una en forma de un reloj)
+    padding: 10px, 20px (10px: altura, 20 px:anchura)
+    margin: 10px  (separamos el margen de las cajas)
+    margin: auto   (centra el contenido)
+}
+</code></pre>
+
+<h2 id="le-damos-doble-clase-a-un-elemento">Le damos doble clase a un elemento</h2>
+
+<pre><code>&lt;input class="formulario_input formulario_submit"&gt;
+</code></pre>
+
+<h2 id="bordes">Bordes</h2>
+
+<pre><code>&lt;div&gt;
+    border: 3px; solid; black
+&lt;/div&gt;
+</code></pre>
+
+<h2 id="border-radius">Border radius</h2>
+
+<pre><code>&lt;/div&gt;
+    border-radius: 8px
+    border-radius: 10px; 10px; 10px; 10px 
+    border-top-left-radius: 20px
+    border-top-right-radius: 20px
+    border-bottom-left-radius:20px
+    border-bottom-right-radius:20px
+&lt;/div&gt;
+</code></pre>
+
+<pre><code>Border: none  (podemos eliminar el relleno o caraceristicas)
+</code></pre>
+
+<pre><code>border-spacing: 10px
+</code></pre>
+
+<p>las palabras TOP (arriba), LEFT (izquierda), BOTTOM (abajo), right(derecha)</p>
+
+<h2 id="tamaño-de-caja">Tamaño de caja</h2>
+
+<p>esto hace que la caja se adapte a la altura y anchura que le hemos dado</p>
+
+<pre><code>div {
+    box-sizing: border-box;
+}
+</code></pre>
+
+<h2 id="unidades">Unidades</h2>
+
+<h3 id="medidadas-absolutas">Medidadas absolutas</h3>
+
+<p>solo se palicara en la vida real como baner, publicidad, etc</p>
+
+<pre><code>div {
+    padding: 10cm, 10mm, 10in
+}
+</code></pre>
+
+<h3 id="medidas-relativas">Medidas relativas</h3>
+
+<p>dependiendo del % que le demos va a estar ocupando la caja</p>
+
+<pre><code>div {
+    width: 50% (solo ocpuara el 50% de la caja)
+}
+</code></pre>
+
+<h2 id="em-es-una-multiplicaion">EM (es una multiplicaion)</h2>
+
+<p>Es una multiplicacion el em buscara el font-size mas cercano y si no hay buscara el font-size principal. Se utiliza mas en tipografia</p>
+
+<pre><code>div {
+    font-size: 20px (tamaño de la letra de toda la caja)
+}
+
+&lt;h1&gt; {
+    font-size: 2em   (lo mulriplica por 2)
+}
+</code></pre>
+
+<h2 id="rem">REM</h2>
+
+<p>Es lo mismo que el EM solo que en ves de buscar en la caja, busca en la caja madre que es de 16px (html)</p>
+
+<h2 id="vh-y-vw">vh y vw</h2>
+
+<p>ocupara la mitad de algo y si queremos hachicar la pantalla se adaptara</p>
+
+<pre><code>h1 {
+    height: 20vh;
+    width: 20vw
+}
+</code></pre>
+
+<h2 id="fondos">Fondos</h2>
+
+<p>Vamos a ver las diferentes funciones de background</p>
+
+<pre><code>background-color: (color)
+</code></pre>
+
+<pre><code>background-image: url("podemos poner una imagen");
+</code></pre>
+
+<pre><code>background-size: 100%  (se adapta al ancho total de la imagen)
+</code></pre>
+
+<pre><code>background-size: contain (obliga a que la imagen a que se adapte a la caja)
+</code></pre>
+
+<pre><code>background-size: cover (la imagen se adapta a las dimensiones que le demos)
+</code></pre>
+
+<pre><code>background-posicion: TOP (arriba), LEFT (izquierda), BOTTOM (abajo), right(derecha)
+</code></pre>
+
+<pre><code>background-repeat: no-repeat  (no se repite las imagenes)
+</code></pre>
+
+<pre><code>background-attachment: fixed (cuando valla bajando se va a ir mostrando la imagen)
+</code></pre>
+
+<p>(dividimos para que funcione) tambien con solo escribir cover / top fixed, lo resumimos</p>
+
+<h2 id="degradados">Degradados</h2>
+
+<pre><code>div {
+    background: lineal-gradient(black, red)
+}
+</code></pre>
+
+<pre><code>div {
+    background: lineal-gradient(top right)
+    (el degradado va ir hacia la derecha)
+}
+</code></pre>
+
+<pre><code>div {
+    background: lineal-gradient(top left)
+    (el degradado va ir hacia la izquierda)
+}
+</code></pre>
+
+<pre><code>div {
+    background: radial-gradient(hace el degradado en el centro)
+}
+</code></pre>
+
+<pre><code>div {
+    background: conic-gradient(black,red) imagen abajo
+}
+</code></pre>
+
+<p><img src="conic.PNG" alt="conic.PNG"></p>
+
+<h2 id="sombras-de-caja-y-texto">Sombras de caja y texto</h2>
+
+<pre><code>div {
+    box-shadow: 20px 20px 20px 20px color:
+}
+        derecha; abajo; desenfoque; se espanda
+</code></pre>
+
+<pre><code>div {
+    text-sadow: 0px 0px 5px color:
+}
+</code></pre>
+
+<p>modificando la imagen en PNG</p>
+
+<pre><code>img {
+    filter: drop-shadow(0px 0px 0px color)
+}
+</code></pre>
+
+<h2 id="dandole-el-mismo-estilo">Dandole el mismo estilo</h2>
+
+<p>le damos el mismos estilo con la coma</p>
+
+<pre><code>input, textarea {
+
+}
+</code></pre>
+
+<h2 id="medidas-textarea">Medidas Textarea</h2>
+
+<pre><code>max-width: 600px; (el ancho maximo)
+min-width: 100px; (el ancho minimo)
+min-height:100px; (minimo, el alto)
+resize: vertical (se desplazaria de arriba a abajo)
+resize: none; (si no queremos que se deslize en de arriba a bajo)
+
+La mejor configuaracion es dejarlo en min-height y rezise.none
+</code></pre>
+
+<h2 id="label">Label</h2>
+
+<p>lo separamos de una caja o cualquier cosa</p>
+
+<pre><code>div {
+    line-height: 2px
+}
+</code></pre>
+
+<p><img src="Label.PNG" alt="Label.PNG"></p>
+
+<h2 id="selectores-avanzados">Selectores (Avanzados)</h2>
+
+<p>Seleccion por atributo</p>
+
+<pre><code>img[src="imagen.png"] {
+}
+</code></pre>
+
+<p>el signo $ es termina con pnj, jpg, etc</p>
+
+<pre><code>img[src$="png"] {
+}
+</code></pre>
+
+<p>el signo ^ es arranca con</p>
+
+<pre><code>img[src^="nombre cualquiera"] {
+}
+</code></pre>
+
+<p>Le damos color al hijo directo "strong"</p>
+
+<pre><code>li &gt; strong {
+    color: red
+}
+</code></pre>
+
+<p>selecionamos al proximo hermano para modificarlo</p>
+
+<pre><code>ul li {
+    color: red
+}
+</code></pre>
+
+<p>aplicamos el estilo si h1 esta despues p</p>
+
+<pre><code>h1 + p {
+    color: red
+}
+</code></pre>
+
+<p>aplicaremos todos los p que esten despues del h1</p>
+
+<pre><code>h1 ~ p {
+    color: red
+}
+</code></pre>
+
+<h2 id="herencia">Herencia</h2>
+
+<p>si no definimos un color para el h1 buscara un color que este antes del h1</p>
+
+<pre><code>body {
+    color: blue
+}
+
+h1 {
+    color: inherit
+}
+</code></pre>
+
+<p>Restablecen a los valores por defecto</p>
+
+<pre><code>h1 {
+    color: initial:
+}
+</code></pre>
+
+<p>igual que initial, si el valor por defecto era inherit lo vuelve a inherit pero si por defecto era otro lo deja en initial</p>
+
+<pre><code>h1 {
+    color: unset
+}
+</code></pre>
+
+<p>Si el usuario definio un estilo lo revierte, si no lo reviente al determinado</p>
+
+<pre><code>h1 {
+    color: revert
+}
+</code></pre>
+
+<h2 id="cascada">Cascada</h2>
+
+<pre><code>&lt;h1 class="Titulo" id="titulo" style="color:violet"&gt;&lt;/h1&gt;
+</code></pre>
+
+<h4 id="menos-importante">menos importante</h4>
+
+<pre><code>h1 {
+    color: blue
+}
+</code></pre>
+
+<h4 id="classtitulo-medio-importante">class="Titulo" (medio importante)</h4>
+
+<pre><code>.titulo {
+    color: red  
+}
+</code></pre>
+
+<h4 id="idtitulo-importante">id="titulo" (importante)</h4>
+
+<pre><code>#titulo {
+    color:green
+}
+</code></pre>
+
+<h4 id="muy-importante">Muy importante</h4>
+
+<pre><code>h1 {
+    color: blue !IMPORTANT
+}
+</code></pre>
+
+<p>maxima importancia</p>
+
+<pre><code>&lt;style&gt;
+    h1 {
+        color:aqua
+    }
+&lt;/style&gt;
+</code></pre>
+
+<h2 id="pseudoclases">Pseudoclases</h2>
+
+<h3 id="al-pasar-el-mouse-cambiara-de-color">al pasar el mouse cambiara de color</h3>
+
+<pre><code>div:hover {
+    color: red
+}
+</code></pre>
+
+<h3 id="al-ckear-cambiara-de-color">al clikear cambiara de color</h3>
+
+<pre><code>div:active {
+    color: red
+}
+</code></pre>
+
+<h3 id="seleccionamos-el-primer-elemento">seleccionamos el primer elemento</h3>
+
+<pre><code>div:first-child {
+    color:red
+}
+</code></pre>
+
+<h3 id="seleccionamos-el-ultimo-elemento">seleccionamos el ultimo elemento</h3>
+
+<pre><code>div:last-child {
+    color:blue
+}
+</code></pre>
+
+<h3 id="seleccionamos-cualquier-elemento">seleccionamos cualquier elemento</h3>
+
+<pre><code>div:nth-child(2) {
+    color:green
+}
+</code></pre>
+
+<h3 id="cada-2-3-etc-elementos-se-va-a-modificar">cada 2, 3, etc elementos se va a modificar</h3>
+
+<pre><code>li:nth-child(2n) {
+    color:green
+}
+</code></pre>
+
+<h3 id="se-saltea-algun-elemento-que-no-este-en-el-div-etc-aun-no-lo-entindo">se saltea algun elemento que no este en el div, etc. (aun no lo entindo)</h3>
+
+<pre><code>li:nth-of-type(2) {
+    color:green
+}
+</code></pre>
+
+<h3 id="excluyendo-un-elemento-de-las-listas">excluyendo un elemento de las listas</h3>
+
+<pre><code>&lt;li class="excluir"&gt; elemento 4&lt;/li&gt;
+</code></pre>
+
+<pre><code>.lista li:not(.excluir) {
+    color: white
+}
+</code></pre>
+
+<p><img src="excluir.PNG" alt="excluir.PNG"></p>
+
+<h3 id="en-caso-de-que-el-contenido-este-vacio-se-aplicara">en caso de que el contenido este vacio se aplicara</h3>
+
+<pre><code>div:empty { ()
+    background-color: green
+    padding: 30px
+    border:2px, solid, black
+}
+</code></pre>
+
+<h2 id="si-no-esta-chekeado-no-se-aplicara">si no esta chekeado no se aplicara</h2>
+
+<pre><code>input [type="checkbox"]{
+    margin: 50px
+}
+
+input [type="checkbox"]:checked{
+    margin: 0px
+}
+</code></pre>
+
+<h3 id="enlace-no-visitado">enlace no visitado</h3>
+
+<pre><code>a:link {
+    color: red
+}
+</code></pre>
+
+<h3 id="enlace-visitado">enlace visitado</h3>
+
+<pre><code>a:visited {
+    color: green
+}
+</code></pre>
+
+<p><img src="visitar-pagina.PNG" alt="visitar-pagina.PNG"></p>
+
+<h2 id="is--where--has">IS /  WHERE /  HAS</h2>
+
+<p>agrupamos los elemntos de una clase</p>
+
+<pre><code>section :is(.lemento1, .lemento2, .elemento3) {
+    color:red
+}
+</code></pre>
+
+<p>es lo mismo que "is" pro no se especifica, no toma mucha importancia</p>
+
+<pre><code>section :where(.lemento1, .lemento2, .elemento3) {
+}
+</code></pre>
+
+<p>si section tiene el elemento se aplicara el estilo que le hemos dado si</p>
+
+<pre><code>section:has(.elemento1) {
+    background-color: black
+}
+</code></pre>
+
+<p>Modificamos el elemento que este dentro del div</p>
+
+<p><img src="has.PNG" alt="has.PNG"></p>
+
+<h2 id="pseudo-elementos">Pseudo-elementos</h2>
+
+<p>modifica la primera letra</p>
+
+<pre><code>h1::first-letter {
+    color:red
+}
+</code></pre>
+
+<p>modifica la primera linea de palabras</p>
+
+<pre><code>div::first-line {
+    color:red
+}
+</code></pre>
+
+<p>a la hora de selecionar sera rojo, en ves de azul predeterminado 
+<strong>el * aplicara a toda la pagina</strong></p>
+
+<pre><code>*::selection {
+    background-color:red
+} 
+</code></pre>
+
+<p>solo se aplicara al div</p>
+
+<pre><code>div::selection { 
+    background-color:red
+}
+
+input::placeholder {(tambien lo podemos modificar con placeholder, lo que hay dentro del input)
+}
+</code></pre>
+
+<p><img src="seleccion.PNG" alt="seleccion.PNG"></p>
+
+<p>modificaremos todos los puntos del "li"</p>
+
+<pre><code>li:marker {
+    background-color: red 
+}
+</code></pre>
+
+<p>aparece antes y no se puede modificar, puede hacer con cualquier clase</p>
+
+<pre><code>li:before {
+    content: "texto antes";
+    color: red
+}
+</code></pre>
+
+<p>aparece al finalizar y no lo puedes modificar, puede hacer con cualquier clase</p>
+
+<pre><code>li:after {
+    content:"texto despues";
+    color:blue
+}
+</code></pre>
+
+<p><img src="texto-antes.PNG" alt="texto-antes.PNG"> <img src="texto-despues.PNG" alt="texto-despues.PNG"></p>
+
+<h2 id="metodologia-bem">Metodologia BEM</h2>
+
+<p>creamos un bloque y dentro de ese bloque creamos los item</p>
+
+<p><img src="bem.PNG" alt="bem.PNG"></p>
+
+<p>seleciona todos los item y aplica el estilo que le hemos dado</p>
+
+<pre><code>.lista__item {
+    color: grey
+}
+</code></pre>
+
+<p>selecciona el item que le dimos y se aplica el estilo que le hemos dado sin afectar el estilo anterior "litsa__item"</p>
+
+<pre><code>.item--danino {
+    color: red
+}
+</code></pre>
+
+<h2 id="display">Display</h2>
+
+<p>pasa de linea a un bloque, se tiran para abajo</p>
+
+<pre><code>div {
+    display: block
+}
+</code></pre>
+
+<p><img src="block.PNG" alt="block.PNG"></p>
+
+<p>pasa de bloque a una linea</p>
+
+<pre><code>div {
+    display: inline-block
+}
+</code></pre>
+
+<p><img src="inline.PNG" alt="inline.PNG"></p>
+
+<h2 id="posicion-relativa">Posicion relativa</h2>
+
+<p>la caja mantiene su posicion original, pero la podemos mover</p>
+
+<pre><code>div {
+    position: relative
+}
+</code></pre>
+
+<p><img src="relative.PNG" alt="relative.PNG"></p>
+
+<h2 id="z-index">Z-index</h2>
+
+<p>pasara un elemento hacia adelante, solo se puede aplicar cuando este la proipiedad position</p>
+
+<pre><code>div {
+    z-index: 1
+}
+</code></pre>
+
+<h2 id="posicion-absoluta">Posicion absoluta</h2>
+
+<p>no mantiene su posicion la caja y se movera en todas partes. Hay que tener en cuenta que si ponemos position: relative en la caja padre el div hijo va a empezar desde hay, no desde el elemento raiz html.</p>
+
+<pre><code>div {
+    position: absolute
+}
+</code></pre>
+
+<p><img src="absolute.PNG" alt="absolute.PNG"></p>
+
+<h2 id="ventana-modal">Ventana modal</h2>
+
+<pre><code>&lt;dialog open&gt;Es una ventana que a la hora de cerarla con form se elimina, el form tiene que estar dentro de dialog&lt;/dialog&gt;
+</code></pre>
+
+<pre><code>&lt;form method="dialog"&gt;
+    &lt;button&gt;x&lt;/button&gt;
+&lt;/form&gt;
+</code></pre>
+
+<p><img src="ventana%20modal.PNG" alt="ventana%20modal.PNG"></p>
+
+<h2 id="posicion-fixed-y-sticky">Posicion Fixed y Sticky</h2>
+
+<p>es igual que absolute, se quedera inmovil apesar de que bajemos la pagina</p>
+
+<pre><code>div {
+    position: fixed
+}
+</code></pre>
+
+<p>es como un relative, pero si le damos un "top:" y llega a ese top se quedara inmovil como fixed</p>
+
+<pre><code>div {
+    position: sticky
+    top: 20px
+}
+</code></pre>
+
+<h2 id="transisiones">Transisiones</h2>
+
+<h3 id="ponemos-trasition-width-color-1s-y-le-damos-las-propiedades-en-la-caja-padre-y-en-otra-caja-con-hover-le-damos-lo-que-llevara-sus-propiedades">Ponemos "trasition: width, color, 1s" y le damos las propiedades en la caja padre y en otra caja con hover le damos lo que llevara sus propiedades.</h3>
+
+<p>les daremos las propiedades que queremos transicionar</p>
+
+<pre><code>.Box {
+    transition-property: color;
+}
+</code></pre>
+
+<p>cuanto va a durar la transicion</p>
+
+<pre><code>.Box {
+    transition-duration: 1s;
+}
+</code></pre>
+
+<p>cuanto va tardar en hacer la tarnsicion</p>
+
+<pre><code>.Box {
+    transition-delay: 3s
+}
+</code></pre>
+
+<p>arranca lento y termina fuerte</p>
+
+<pre><code>.Box {
+    transition-timing-function: ease-in
+}
+</code></pre>
+
+<p>arranca lento y termina lento</p>
+
+<pre><code>.Box {
+    transition-timing-function: ease-in-out
+}
+</code></pre>
+
+<p>movimiento casi lineal y termina casi buto</p>
+
+<pre><code>.Box {
+    transition-timing-function: ease-out
+    De manera mas resumida: (transition: left, 2s)
+}
+</code></pre>
+
+<p>cuando pongamos el mouse en el body el efecto lo va a sufrir la caja</p>
+
+<pre><code>body:hover .box {
+    background-color: blue
+}
+</code></pre>
+
+<p>la trancision arranca mas rapido pero vuelva mas lento</p>
+
+<pre><code>div {
+    width:10%;
+    transition: width 6s linear (va de forma lineal);
+}
+
+div:active {
+    width: 100%
+    transition-duration:1s (tarda en ir)
+}
+</code></pre>
+
+<p>en cuantos pasos se va acompletar la linea</p>
+
+<pre><code>div {
+    width:10%;
+    transition: width 6s steps (10);
+
+    div:active {
+        width: 100%
+        transition-duraction:1s
+    }
+    la trancision arranca mas rapido pero vuelva mas lento
+}
+</code></pre>
+
+<pre><code>@media (prefers-reduced-motion: reduce)  (reduce las animaciones o tambien las podemos destivar con none)
+</code></pre>
+
+<h2 id="overflow">Overflow</h2>
+
+<p>el contenido se ajusta automaticamente</p>
+
+<pre><code>.Box {
+    overflow: auto;
+}
+</code></pre>
+
+<p><img src="overflow.PNG" alt="overflow.PNG"></p>
+
+<h2 id="control-de-flujo-del-texto">Control de flujo del texto</h2>
+
+<p>no va hara saltos de linea automaticos</p>
+
+<pre><code>.BOX {
+    white-space: nowrap
+}
+</code></pre>
+
+<p><img src="nowrap.PNG" alt="nowrap.PNG"></p>
+
+<p>ajustamos manualmente los saltos de linea</p>
+
+<pre><code>.BOX {
+    white-space: pre
+}
+</code></pre>
+
+<p><img src="pre.PNG" alt="pre.PNG"></p>
+
+<p>respeta los saltos de linea pero se ajusta automaticamente para no desbordarse</p>
+
+<pre><code>.BOX {
+    white-space: pre-wrap
+}
+</code></pre>
+
+<p>si ve que el texto se va a desbordar pone los ... puntitos</p>
+
+<pre><code>.Box {
+    text-overflow: ellipsis;
+}
+</code></pre>
+
+<p><img src="trespuntos.PNG" alt="trespuntos.PNG"></p>
+
+<p>Las palabras que son largas se rompen y las tiran para bajo</p>
+
+<pre><code>.Box {
+    word-wrap: anywhere;
+}
+</code></pre>
+
+<p>Encaja el texto de una forma estetica</p>
+
+<pre><code>.Box {
+    text-wrap: balance;
+}
+</code></pre>
+
+<p>balancea los parrafos largos</p>
+
+<pre><code>.Box {
+    text-wrap: pretty
+}
+</code></pre>
+
+<p>parte una palabra con el - y lo pone abajo</p>
+
+<h2 id="objet-fit-y-objet-position-se-aplica-en-imagenes-o-video">Objet fit y Objet position (se aplica en imagenes o video)</h2>
+
+<p>la imagen se adpata a la resolucion que le hemos dado</p>
+
+<pre><code>img {
+    object-fit: fill;
+} 
+</code></pre>
+
+<p>hace que la imagen entre bien una vez en la resolucion que le dimos</p>
+
+<pre><code>img {
+    object-fit: contain
+} 
+</code></pre>
+
+<p>se adapta a las resolucinoes que le hemos dado</p>
+
+<pre><code>img {
+    object-fit: cover;
+} 
+</code></pre>
+
+<p>podemos decirle que se muestr arriba, abajo, a los costados y en pixeles</p>
+
+<pre><code>img {
+    object-position: top, bottom, center, px.
+} 
+</code></pre>
+
+<p>mantiene su resolucion original, no va a cambiar de altura y anchura</p>
+
+<pre><code>img {
+    object-fit: none
+} 
+</code></pre>
+
+<p>se queda con el valor de la resolucion mas chica</p>
+
+<pre><code>img {
+    object-fit: scale-down;
+} 
+</code></pre>
+
+<h2 id="contorno-no-va-a-ocupar-espacio">Contorno (no va a ocupar espacio)</h2>
+
+<h4 id="de-manera-resumida">De manera resumida</h4>
+
+<pre><code>.Box {
+    outline: 8px; solid; blue
+}
+</code></pre>
+
+<p>El tamaño que va abarcar</p>
+
+<pre><code>.Box {
+    outline-width: 0px;
+}
+</code></pre>
+
+<pre><code>.Box {
+    outline-color: blue;
+}
+</code></pre>
+
+<pre><code>.Box {
+    outline-style: solid;
+}
+</code></pre>
+
+<p>cuanto se va a separar del borde</p>
+
+<pre><code>.Box {
+    outline-offset: 10px
+}
+</code></pre>
+
+<p><img src="outline.PNG" alt="outline.PNG"></p>
+
+<p><img src="outline-off.PNG" alt="outline-off.PNG"></p>
+
+<p><strong>:focus</strong> significa que a a la hora de darle click se va a aplicar</p>
+
+<pre><code>input:focus {
+    color: blue;
+}
+</code></pre>
+
+<p>elimina el borde del imput</p>
+
+<pre><code>input:focus-visible {
+    outline-none
+}
+</code></pre>
+
+<p><img src="focus-visible.PNG" alt="focus-visible.PNG"></p>
+
+<p>separa el borde del imput</p>
+
+<pre><code>.box {
+    outline-offset: 5px
+}
+</code></pre>
+
+<h2 id="flexbox">Flexbox</h2>
+
+<p>El contenido que este dentro de la caja se volvera flexible</p>
+
+<pre><code>.flexbox {
+    display: flex;
+    flex-direction: row o column;
+}
+</code></pre>
+
+<h3 id="flex-direction-row">flex-direction: row</h3>
+
+<p>alineamos los elementos en fila con "ROW" de izquierda a derecha</p>
+
+<pre><code>.flexbox {
+    flex-direction: row
+}
+</code></pre>
+
+<p>ahora sera alrevez de derecha a izquierda</p>
+
+<pre><code>.flexbox {
+    flex-direction: row-reverse
+}
+</code></pre>
+
+<h3 id="flex-direction-column">flex-direction: column</h3>
+
+<p>La direccion va hacer de arriba hacia abajo</p>
+
+<pre><code>.flexbox {
+    flex-direction:column;
+}
+</code></pre>
+
+<p>la direccion va hacer de abajo hacia arriba</p>
+
+<pre><code>.flexbox {
+    flex-direction:column-reverse;
+}
+</code></pre>
+
+<h3 id="flex-wrap">flex-wrap</h3>
+
+<p>en vez de que se encojan, los tiran para abajo, esto se debe aplicar el la caja contenedora</p>
+
+<pre><code>.flexbox {
+    flex-wrap: wrap
+}
+</code></pre>
+
+<h3 id="flex-flow">flex-flow</h3>
+
+<p>junta flex-direction y flex-wrap</p>
+
+<pre><code>.flexbox {
+    flex-flow: column wrap;
+}
+</code></pre>
+
+<h3 id="justify-content-solo-sirve-horizontalmente">JUSTIFY-CONTENT: solo sirve horizontalmente</h3>
+
+<p>por defecto</p>
+
+<pre><code>.flexbox {
+    justify-content: start
+}
+</code></pre>
+
+<p><img src="start.PNG" alt="start.PNG"></p>
+
+<p>pone los elementos de derecha a izquierda al final</p>
+
+<pre><code>.flexbox {
+    justify-content: end
+}
+</code></pre>
+
+<p><img src="end.PNG" alt="end.PNG"></p>
+
+<p>ponemos los item en el centro</p>
+
+<pre><code>.flexbox {
+    justify-content: center
+}
+</code></pre>
+
+<p><img src="center.PNG" alt="center.PNG"></p>
+
+<p>el primer elemnto al principio y el tercero al final, los que esten en el medio son los que van a cambia de distribuion</p>
+
+<pre><code>.flexbox {
+    justify-content: space-between
+}
+</code></pre>
+
+<p>cada elemento tiene una separacion igual menos los del principio y final</p>
+
+<pre><code>.flexbox {
+    justify-content: space-around
+}
+</code></pre>
+
+<p><img src="space-round.PNG" alt="space-round.PNG"></p>
+
+<p>Todos los elementos va a tener la misma distacia</p>
+
+<pre><code>.flexbox {
+    justify-content: space-evenly
+}
+</code></pre>
+
+<p><img src="space-evenly.PNG" alt="space-evenly.PNG"></p>
+
+<h3 id="aling-items-solo-sirve-verticalmente-funciona-mejor-en-una-solo-linea-de-elementos">ALING-ITEMS: solo sirve verticalmente, funciona mejor en una solo linea de elementos</h3>
+
+<p>se estira los elementos para que se ajusten, si es que no definimos un tamaño</p>
+
+<pre><code>.flexbox {
+    align-items: stretch;
+}
+</code></pre>
+
+<p>si hay texto se alinea mirando a la direccion de texto</p>
+
+<pre><code>.flexbox {
+    align-items: baseline
+}
+</code></pre>
+
+<p><img src="baseline.PNG" alt="baseline.PNG"></p>
+
+<h3 id="aling-content-funciona-mejor-con-un-monton-de-item">ALING-CONTENT: funciona mejor con un monton de item</h3>
+
+<p>ayuda a separa mejor los item</p>
+
+<pre><code>.flexbox {
+    align-content: start, end, center, etc 
+}
+</code></pre>
+
+<p><img src="align-content.PNG" alt="align-content.PNG"></p>
+
+<h2 id="order">Order</h2>
+
+<p>le decimos en que orden va a estar cada item</p>
+
+<pre><code>.flex-item {
+    order: 1;
+}
+</code></pre>
+
+<h2 id="flex-grow">flex-grow</h2>
+
+<p>va a ocupar el espacio disponible (el espacio que falta para que ocupe toda la caja) y hacen que las propiedades crescan</p>
+
+<pre><code>.flex-item {
+    flex-grow: 1;
+}
+</code></pre>
+
+<p><img src="flex-grow.PNG" alt="flex-grow.PNG"></p>
+
+<h2 id="flex-shrink">flex-shrink</h2>
+
+<p>le decimos cuanto se debe de encojer</p>
+
+<pre><code>.flex-item {
+    flex-shrink: 5;
+}
+</code></pre>
+
+<p><img src="flex-shrink.png" alt="flex-shrink.png"></p>
+
+<h2 id="flex-basis">flex-basis</h2>
+
+<p>le deramos lo maximo que se puede encojer y se tirara para abajo</p>
+
+<pre><code>.flex-item {
+    flex-basis: 150;
+    min-width: 200px; (este min es necesario si ponemos flex-direction: column)
+}
+</code></pre>
+
+<h2 id="de-forma-resumida">de forma resumida</h2>
+
+<pre><code>.flex-item {
+    flex: 1 1 auto
+}
+</code></pre>
+
+<h2 id="gap">GAP</h2>
+
+<p>por cuanto vamos a separa a los item</p>
+
+<pre><code>.flexbox {
+    gap: 20px
+}
+</code></pre>
+
+<p><img src="gap.PNG" alt="gap.PNG"></p>
+
+<h2 id="align-self">Align self</h2>
+
+<p>es lo mismo que align-items solo que vamos amodificar a uno y solamente funciona si hay un align-items en flexbox</p>
+
+<pre><code>.flex-item {
+    align-self: start
+}
+</code></pre>
+
+<p><img src="align-self.PNG" alt="align-self.PNG"></p>
+
+<h2 id="bloques-flexibles">Bloques flexibles</h2>
+
+<p>se puede hachicar hasta 150px</p>
+
+<pre><code>.div {
+    min-width: 150px
+    min-height: 150px
+}
+</code></pre>
+
+<p>se puede agrandar hasta 200px</p>
+
+<pre><code>.div {
+    max-width: 200px
+}
+</code></pre>
+
+<p>Le podemos dar un (flex: 1) si es que queremos que se adapten y se tiren para abajo los bloques, aplicaria flex-grow=1 y flex-basis=0 juntos</p>
+
+<h2 id="multimedia-flexible">Multimedia flexible</h2>
+
+<h3 id="imagenes">IMAGENES</h3>
+
+<p>hacemos que la imagen se mantenga en su resolucion original al agrandarlo</p>
+
+<pre><code>.Box {
+    max-width: 100%
+    height: auto
+}
+</code></pre>
+
+<h3 id="video">VIDEO</h3>
+
+<p>video flexible</p>
+
+<pre><code>.Contenedor {
+    max-width: 100%;
+    aspect-ratio: 16/9;
+}
+
+.video {
+    width: 100%
+}
+</code></pre>
+
+<h2 id="media-queries">Media queries</h2>
+
+<pre><code>si la pantalla tiene 500px o menos se aplicara el estilo
+@media screen and (max-width: 500px) {
+    .flexbox {
+        flex-direction: column;
+    }
+}
+</code></pre>
+
+<h2 id="features-queries">Features queries</h2>
+
+<p>Lo aplicaremos cuando haya una funcion nueva</p>
+
+<pre><code>@supports (display: grid){
+    body {
+        display: grid;
+        grid-template-column: ;
+    }
+}
+</code></pre>
+
+<p>en caso de que no sea compatible con el navegador, se aplicara otra funcion para que no dañe la pagina</p>
+
+<pre><code>@supports not (display: grid){
+    body {
+        display:flex;
+        flex-direction: column;
+        flex-grow: 1;
+        flex-basis: 0;
+    }
+}
+</code></pre>
+
+<h2 id="container-queries">Container queries</h2>
+
+<p>Permite seleccionar un contenedor y modificar al div</p>
+
+<pre><code>.container {
+    container-type: inline-size;
+    container-name: main; (le ponemos nombre al contenedor)
+}
+
+p {
+    font-size: 8px;
+}
+
+@container main (max-width: 600px){
+    p {
+        font-size: 20px;
+        color: red;
+        background-color: black
+    }
+}
+</code></pre>
+
+<p>Todos los contenedores main le van a dar el estilo que le pongamos</p>
+
+<h1 id="responsive-design">RESPONSIVE DESIGN</h1>
+
+<h2 id="breakpoints-responsive">BREAKPOINTS RESPONSIVE</h2>
+
+<p><img src="BREAKPOINTS-RESPONSIVE.PNG" alt="BREAKPOINTS-RESPONSIVE.PNG"></p>
+
+<h2 id="creando-un-grid">Creando un GRID</h2>
+
+<p>define el width de las columnas, nos dice cuales son las medidas de cada columna y cuantas columnas quieres tener</p>
+
+<pre><code>.grid {
+    display:grid; (pasa hacer una fila)
+    grid-template-columns: 200px 150px 30%...
+}
+</code></pre>
+
+<p>define height de las filas, cual va hacer su altura</p>
+
+<pre><code>.grid {
+    grid-template-rows:30% 300px...
+}
+</code></pre>
+
+<h2 id="unidades-auto-y-fr">Unidades "auto" y "fr"</h2>
+
+<p>csalcula todo lo necesario para que entre el contenido y lo que sobra se lo dan a filas que tienen auto</p>
+
+<pre><code>.grid {
+    grid-template-columns: auto auto 300px
+}
+</code></pre>
+
+<pre><code>.grid {
+    height: 80vh
+    grid-template-rows: 400px auto
+}
+se estirara para ocupar 80vh
+</code></pre>
+
+<pre><code>.grid {
+    grid-template-columns: 1fr 1fr 300px
+}
+"Auto" tiene en cuenta el contenido minimo y lo distribuye, un 1fr lo divide exactamente igual y se lo da en partes iguales
+</code></pre>
+
+<h2 id="repeat">Repeat</h2>
+
+<p>va a repetir 4 veces lo que lo que le asignemos</p>
+
+<pre><code>.grid {
+    display:grid;
+    grid-template-columns: repeat(4, 1fr 200px)  (4 columnas de un 1fr)
+}
+</code></pre>
+
+<p><img src="repeat.PNG" alt="repeat.PNG"></p>
+
+<p><img src="repeat2.PNG" alt="repeat2.PNG"></p>
+
+<p><img src="repeat3.PNG" alt="repeat3.PNG"></p>
+
+<h2 id="minmax">Minmax</h2>
+
+<p>se va a hachicar hasta 300px y se agrandara hasta 500px, se lo ponemos a toda la columna</p>
+
+<pre><code>.grid {
+    grid-template-columns: minmax(300px,500px)
+
+    grid-template-columns: repeat(4,minmax(min-content 1fr)) (podemos definir un tamaño para cada grid-item)
+}
+LA TERCERA COLUMNA se aplicara
+</code></pre>
+
+<p><img src="minmas.PNG" alt="minmas.PNG"></p>
+
+<h2 id="grip-implicito-y-explicito">Grip implicito y explicito</h2>
+
+<h3 id="esto-pasa-cuando-no-hemos-definido-los-demas-grid-item">esto pasa cuando no hemos definido los demas grid-item</h3>
+
+<p>las filas que no tengan una propiedad tendran 200px</p>
+
+<pre><code>.grid {
+    grid-auto-rows: 200px;
+    grid-auto-columns: 100px;
+}
+</code></pre>
+
+<p>los nuevos elementos que se creen se pondran en columnas o en filas</p>
+
+<pre><code>.grid {
+    grid-auto-flow: column o rows;
+}
+</code></pre>
+
+<h2 id="gap-1">gap</h2>
+
+<p>Separamos los grip-item entre si</p>
+
+<pre><code>.grip { 
+    resumido:
+    gap:20px 5px
+       rows column
+}
+</code></pre>
+
+<p><img src="gripgap.PNG" alt="gripgap.PNG"></p>
+
+<h2 id="auto-fit-y-auto-fill">Auto-fit y Auto-fill</h2>
+
+<p>se adapata todo el tamaño disponible</p>
+
+<pre><code>.grid {
+    grid-template-columns: repeat(auto-fit minmax(150px,1fr));
+}
+</code></pre>
+
+<p>crea columnas inviceibles, no recomendable en pocos grid</p>
+
+<pre><code>.grid {
+    grid-template-columns: repeat(auto-fill minmax(150px,1fr));
+}
+</code></pre>
+
+<h2 id="grid-column-y-grid-rows">Grid column y Grid rows</h2>
+
+<pre><code>.grid-item {
+    grid-column-start: 1; (arrancar en la primera columna)
+    grid-row-start: 1; (arrancar en la primera fila)
+}
+</code></pre>
+
+<pre><code>.grid-item {
+    grid-column-end: span 2; (va a terminar en la segunda columna)
+    grid-row-end:span 2; (va a terminar en la segundaa fila)
+}
+</code></pre>
+
+<p>De forma resumida</p>
+
+<pre><code>.grid-item {
+    grid-column: 1/span 3;
+    grid-row: 3/span2
+}
+Si queremos poner una igane lo haremos dentro de CSS "background-image:"
+</code></pre>
+
+<p>Manera resumida</p>
+
+<pre><code>.grid {
+    grid-area: span 2 / span 3;
+}
+</code></pre>
+
+<p><img src="gridcolumnyrow.PNG" alt="gridcolumnyrow.PNG"></p>
+
+<h2 id="dense">dense</h2>
+
+<p>rellena los huecos (grid-item) sin importar el orden</p>
+
+<pre><code>.grid {
+    grid-auto-flow:dense;
+}
+</code></pre>
+
+<h2 id="grid-areas">Grid areas</h2>
+
+<pre><code>.grid {
+    grid-template-areas:
+    "nav main aside"
+}
+
+header {
+    grid-area: header;
+}
+
+Definimos las areas y asignanamos los elementos
+</code></pre>
+
+<p><img src="gridarea.PNG" alt="gridarea.PNG"></p>
+
+<h4 id="si-queremos-hacer-esto-hay-que-meterlo-todos-en-un-div-el-header-y-el-footer-deben-estar-afuera-del-div">Si queremos hacer esto hay que meterlo todos en un div el "Header" y el "Footer" deben estar afuera del div</h4>
+
+<h2 id="alineacion-con-grid">Alineacion con Grid</h2>
+
+<h3 id="solo-estamos-moviendo-los-hijos-en-la-celda-horizontalmenete">Solo estamos moviendo los hijos en la celda, horizontalmenete</h3>
+
+<pre><code>.grid {
+    justify-items: start, center, end, right, height;
+}
+</code></pre>
+
+<h3 id="estamos-moviendo-la-celda-con-su-hijo">estamos moviendo la celda con su hijo</h3>
+
+<pre><code>.grid {
+    justify-content: start, center, end, hight, height;
+}
+</code></pre>
+
+<h3 id="estamos-moviendo-las-celdas-junto-con-los-hijos-verticalmente">estamos moviendo las celdas junto con los hijos, verticalmente</h3>
+
+<pre><code>.grid {
+    justify-items: start, center, end...;
+}
+</code></pre>
+
+<h3 id="estamos-moviendo-la-celda-con-su-hijo-1">estamos moviendo la celda con su hijo</h3>
+
+<pre><code>.grid {
+    align-content: start, center, end...;
+}
+</code></pre>
+
+<p><img src="alineaciongrid1.PNG" alt="alineaciongrid1.PNG"></p>
+
+<h3 id="estamos-moviendo-a-uno-de-los-hijos-de-la-celda-horizontalmente">estamos moviendo a uno de los hijos de la celda, horizontalmente</h3>
+
+<pre><code>.grid-item:first-child {
+    justify-self: start, center, end...;
+}
+</code></pre>
+
+<h3 id="estamos-moviendo-a-uno-de-los-hijos-de-la-celda-verticalmente">estamos moviendo a uno de los hijos de la celda, verticalmente</h3>
+
+<pre><code>.grid-item:first-child {
+    align-self: start, center, end...;
+}
+</code></pre>
+
+<p><img src="alineaciongrid.PNG" alt="alineaciongrid.PNG"></p>
+
+<h2 id="centrar-lo-grid-item">centrar lo grid-item</h2>
+
+<pre><code>.grid {
+    place-content: center;
+}
+</code></pre>
+
+<h2 id="subgrid">Subgrid</h2>
+
+<h3 id="creamos-subgrid-dento-de-un-grid-item">Creamos subgrid dento de un grid-item</h3>
+
+<p><img src="subgrid.PNG" alt="subgrid.PNG"></p>
+
+<pre><code>grid-item:first-child {
+    grid-template-columns:subgrid;
+    grid-template-rows:subgrid;
+}
+</code></pre>
+
+<p><img src="subgrid1.png" alt="subgrid1.png"></p>
+
+<h2 id="animaciones">Animaciones</h2>
+
+<p>nombre</p>
+
+<pre><code>div {
+    animation-name: llenar-barra;
+}
+</code></pre>
+
+<p>duracion de la animacion</p>
+
+<pre><code>div {
+    animation-duration: 2s
+}
+</code></pre>
+
+<p>cuanto va atardar en iniciar</p>
+
+<pre><code>div {
+    animation-delay: 3s
+}
+</code></pre>
+
+<p>si le ponemos en negativo es como si la animacion ya hubira comensado</p>
+
+<pre><code>div {
+    animation-delay: -3s;
+}
+</code></pre>
+
+<p>vas a quedarte como estabas al principio de la animacion</p>
+
+<pre><code>div {
+    animation-fill-mode: backward;
+}
+</code></pre>
+
+<p>arranca con las propiedades que le hemos dado y se que inmovil al finalizar no vulve al principio</p>
+
+<pre><code>div {
+    animation-fill-mode: both;
+}
+</code></pre>
+
+<p>comienza con los valores predeterminados y al arrancar la animacion cambia a las propiedades que le hemos dado, y se queda inmovil</p>
+
+<pre><code>div {
+    animation-fill-mode: forwards;
+}
+</code></pre>
+
+<p>la animacion se repetira infinitas veces</p>
+
+<pre><code>div {
+    animation-iteration-count: infinite; 
+}
+</code></pre>
+
+<p>cuantas veces quieres que se repita</p>
+
+<pre><code>div {
+    animation-iteration-count: 3;
+}
+</code></pre>
+
+<p>va hacer la animacion al reves</p>
+
+<pre><code>div {
+    animation-direction: reverse;
+}
+</code></pre>
+
+<p>arranca normal y vulve en reversa</p>
+
+<pre><code>div {
+    animation-direction: alternate;
+}
+</code></pre>
+
+<p>arranca del final y termina en el principio</p>
+
+<pre><code>div {
+    animation-direction: alternate-reverse;
+}
+</code></pre>
+
+<p>esto permite que la animacion no valla ni tan rapido ni tan lento, se mantiene igual</p>
+
+<pre><code>div {
+    animation-timing-function: linear, ease, ect
+}
+</code></pre>
+
+<p>a la hora de darle click al div lo pausaremos</p>
+
+<pre><code>div:active {
+    animation-play-state: paused
+}
+</code></pre>
+
+<p>Esto es la animacion le vamos a decir que vas hacer al principio y al final</p>
+
+<pre><code>@keyframe nombre {
+
+    from {
+        width: 0%
+        bacground-color: red
+    }
+
+    to {
+        width: 100%
+        bacground-color: red
+    }
+}
+</code></pre>
+
+<h2 id="animacion-de-texto">Animacion de texto</h2>
+
+<pre><code>body {
+    display:flex
+}
+</code></pre>
+
+<p>el div del texto</p>
+
+<pre><code>div {
+    margin:auto;
+}
+</code></pre>
+
+<p>El texto</p>
+
+<pre><code>.tex {
+    position: relative
+    animation: grow 3s both
+    overflow_hidden
+}
+</code></pre>
+
+<p>barra que titila</p>
+
+<pre><code>.tex:before {
+    content:'';
+    width: 1px;
+    height: 100%;
+    background-color: white;
+    position: basolute;
+    right: 0;
+    border-radius: 4px;
+
+    animation: titilar .36s infinite alternate;
+}
+</code></pre>
+
+<pre><code>@keyframe grow {
+
+    from {
+        width: 0%
+    }
+
+    to {
+        width: 100%
+    }
+}
+
+@keyframe titilar {
+
+    from {
+        opacity:0;
+    }
+
+    to {
+        opacity: 100%;
+    }
+}
+</code></pre>
+
+<p><img src="texto-animado.PNG" alt="texto-animado.PNG"> <img src="texto-animado2.PNG" alt="texto-animado2.PNG"></p>
+
+<h2 id="animaciones-basadas-en-scroll">Animaciones basadas en scroll</h2>
+
+<pre><code>div {
+    animation-timeline: scroll
+    animation-range: 0 200px (que haga la animacion en los primeros px)
+
+    (genera un scroll)
+    overflow: scroll
+    overflow: auto
+
+    animation: scroll linear both
+}
+</code></pre>
+
+<p>arranca con el width 0 y termina cuando se deja de ver</p>
+
+<pre><code>view-timeline:  --nombre block;
+animation-timeline:  --nombre;
+animation-range-start: cover y contain 0%; comensara en un 0%
+animation-range-end: cover y contain 50%; terminara en un 50%
+
+@keyframe opacity {
+
+    from {
+        opacity:0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+</code></pre>
+
+<h1 id="filter-y-backdrop-filter">Filter y Backdrop Filter</h1>
+
+<p>Filter se aplica a la caja y a sus hijos.</p>
+
+<p>desenfoca la imagen</p>
+
+<pre><code>div {
+    filter: blur (10px)
+}
+</code></pre>
+
+<p><img src="desenfoque.PNG" alt="desenfoque.PNG"></p>
+
+<p>aumenta el brillo</p>
+
+<pre><code>div {
+    filter: brightness(2)
+}
+</code></pre>
+
+<p><img src="brillo.PNG" alt="brillo.PNG"></p>
+
+<p>aumenta el contraste, aumenta la intensidad</p>
+
+<pre><code>div {
+    filter: contrast(5)
+}
+</code></pre>
+
+<p><img src="contraste.PNG" alt="contraste.PNG"></p>
+
+<p>lo convierte a una escala de grises</p>
+
+<pre><code>div {
+    filter: grayscale(.5)
+}
+</code></pre>
+
+<p><img src="escaladegrises.PNG" alt="escaladegrises.PNG"></p>
+
+<p>aumenta la intencidad de los colores</p>
+
+<pre><code>div {
+    filter: saturate(2)
+}
+</code></pre>
+
+<p><img src="saturacion.PNG" alt="saturacion.PNG"></p>
+
+<p>rota los coleres</p>
+
+<pre><code>div {
+    filter: hue-rotate(280deg)
+}
+</code></pre>
+
+<p><img src="huerotate.PNG" alt="huerotate.PNG"></p>
+
+<p>los efectos que se aplique se reflejara en el fondo</p>
+
+<pre><code>div {
+    backdrop-filter: hue-rotate(280deg)
+}
+</code></pre>
+
+<p><img src="backdrop.PNG" alt="backdrop.PNG"></p>
+
+<pre><code>div {
+    filter: opacity(.5)
+}
+</code></pre>
+
+<p>invierte la tabla de colores</p>
+
+<pre><code>div {
+    filter: invert(1)
+}
+</code></pre>
+
+<p><img src="invert.PNG" alt="invert.PNG"></p>
+
+<pre><code>div {
+    filter: sepia(1)
+}
+</code></pre>
+
+<p><img src="sepia.PNG" alt="sepia.PNG"></p>
+
+<p>Los filtros se ejecutan en el orden que lo pongamos</p>
+
+<pre><code>div {
+    filter: blur (10px), sepia(1),etc
+}
+</code></pre>
+
+<h1 id="transform">Transform</h1>
+
+<p>Multiplica por 100 la escala</p>
+
+<pre><code>div {
+    transform: scaleX(1.2) agranda a lo ancho
+    transform: scaleY(1.2) agranda a lo alto
+
+    scale: 2 1  ancho:2  largo:1
+}
+</code></pre>
+
+<pre><code>div {
+    transform: skew(20deg)
+}
+</code></pre>
+
+<p><img src="skew.PNG" alt="skew.PNG"></p>
+
+<p>Se dezplaza 20 pixeles</p>
+
+<pre><code>div {
+    transform: translateY(20px)
+    transform: translateX(20px)
+
+                           X     Y
+    transform: translate(20px, 10px)
+}
+</code></pre>
+
+<h1 id="min-max-y-clamp">Min, Max y Clamp</h1>
+
+<p>no va a medir menos de 800px y siempre que pueda va amedir 100% y va a medir como maximo 1400px</p>
+
+<pre><code>div {
+    width: clamp(800px, 100%, 1400px)
+}
+</code></pre>
+
+<h1 id="variables-custom-properties">Variables (custom properties)</h1>
+
+<p>el ROOT nos permitira a donde queremos que valla cada variable</p>
+
+<pre><code>:root {
+    --color-principal: red;
+}
+
+
+div {
+    color: var(--color-principal);
+
+    background-color: var(--color-principal)
+}
+</code></pre>
+
+<h1 id="función-calc">Función Calc</h1>
+
+<p>va a tener 50% pero como minimo 200px</p>
+
+<pre><code>div {
+    width: calc(50% - 200px)
+}
+</code></pre>
+
+<p>va a ocupar un 100% pero menos 200px</p>
+
+<pre><code>div {
+    height: calc(100vh - 200px)
+}
+</code></pre>
+
+<h1 id="propiedades-de-scroll">Propiedades de scroll</h1>
+
+<p>sube y baja suave el, esto funciona mejor cuando mandamos de un enlace a otro</p>
+
+<pre><code>div {
+    scroll-behavior: smooth;
+}
+</code></pre>
+
+<p>cambia el color de la barra, el primero le da color a la barra y el segundo a lo que tiene al fondo</p>
+
+<pre><code>div {
+    scrollbar-color: blue  white;
+}
+</code></pre>
+
+<p>(podemos ponerlo normal (auto) o reducir su tamaño (thin) o tambien podemos desaparecerlo (none))</p>
+
+<pre><code>div {
+    scrollbar-width: auto thin none ;
+}
+</code></pre>
+
+<h1 id="initial-letter">Initial Letter</h1>
+
+<p>El primer valor es lo que va a ocupar hacia arriba y el segundo valor desde que linea lo vas a ocupar</p>
+
+<pre><code>p::first-letter {
+    initial-letter: 
+}
+</code></pre>
+
+<h1 id="unidades-del-viewport-large-small-y-dynámic">Unidades del Viewport (Large, Small y Dynámic)</h1>
+
+<p>Utilizar siempre dvh esto sirve para los celulares</p>
+
+<pre><code>div {
+    height: 100dvh
+}
+</code></pre>
+
+<h1 id="min-content-max-content-y-fit-content">Min-content, Max-content y Fit-content</h1>
+
+<p>definimos sus colores y con el porsentaje lo podemos aclarar o oscurecer, tambien depenciendo el color del body</p>
+
+<pre><code>div {
+    bacground-color: color-mix(in srgb, blue 50%, red 40%)
+}
+</code></pre>
+
+<h1 id="función-color-mix">Función Color Mix</h1>
+
+<p>buscar un generador clip path generator</p>
+
+<pre><code>div {
+    clip-path: circle(30% at 20% 20%)
+}
+</code></pre>
+
+<p><img src="circle.PNG" alt="circle.PNG"></p>
+
+<h1 id="user-select">user-select</h1>
+
+<pre><code>user-select:none;
+(evita que selecionemos)
+</code></pre>
+
+<h1 id="modos-de-fucion">Modos de fucion</h1>
+
+<p>mientras mas claro sea el color mas opacidad va atener, mientras menos color menos opacidad</p>
+
+<pre><code>img {
+    mix-blend-mode: screen;
+}
+</code></pre>
+
+<p><img src="screen.PNG" alt="screen.PNG"></p>
+
+<p>agarra los colores oscuros</p>
+
+<pre><code>img {
+    mix-blend-mode: darken;
+}
+</code></pre>
+
+<p><img src="darken.PNG" alt="darken.PNG"></p>
+
+<p>agarra los colores claros</p>
+
+<pre><code>img {
+    mix-blend-mode: lighteen;
+}
+</code></pre>
+
+<p><img src="lighteen.PNG" alt="lighteen.PNG"></p>
+
+<p>agarra los puntos mas saturadas de la imagen</p>
+
+<pre><code>img {
+    mix-blend-mode: saturation;
+}
+</code></pre>
+
+<p><img src="saturation.PNG" alt="saturation.PNG"></p>
+
+</div>
+
+</body>
+</html>

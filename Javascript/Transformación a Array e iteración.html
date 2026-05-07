@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Transformación a Array e iteración - Documentación JavaScript</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<div class="sidebar">
+  <h3>Índice</h3>
+  <ul>
+    <li><a href="#inicio-transformación-a-array-e-iteración">Inicio Transformación a Array e iteración</a></li>
+    <li><a href="#atajos-para-trabajar-con-objetos">Atajos para trabajar con objetos</a></li>
+    <li><a href="#destructuración-el-atajo-al-recuperar-propiedades">Destructuración: el atajo al recuperar propiedades</a></li>
+    <li><a href="#objetos-anidados-y-atajo">Objetos anidados y atajo</a></li>
+    <li><a href="#sentencia-in">Sentencia in</a></li>
+    <li><a href="#sentencia-of">Sentencia of</a></li>
+    <li><a href="#transformar-un-objeto-en-un-array">Transformar un objeto en un array</a></li>
+    <li><a href="#iterando-con-objectvalues">Iterando con Object.values()</a></li>
+    <li><a href="#iterando-con-objectentries">Iterando con Object.entries()</a></li>
+    <li><a href="#operador-de-encadenamiento-opcional">Operador de Encadenamiento Opcional</a></li>
+    <li><a href="#el-error-fatal-de-intentar-leer-una-propiedad-de-undefined">El error fatal de intentar leer una propiedad de undefined</a></li>
+    <li><a href="#evitando-el-error-con-if">Evitando el error con if</a></li>
+    <li><a href="#el-operador-in-para-comprobar-si-una-propiedad-existe">El operador in para comprobar si una propiedad existe</a></li>
+    <li><a href="#el-operador-de-encadenamiento-opcional">El operador de Encadenamiento Opcional, ?</a></li>
+  </ul>
+</div>
+
+<div class="content">
+
+<h2 id="inicio-transformación-a-array-e-iteración">Transformación a Array e iteración</h2>
+
+<h2 id="atajos-para-trabajar-con-objetos">Atajos para trabajar con objetos</h2>
+
+<pre><code>const name = 'Spidey'
+const universe = 42
+
+const spiderman = {
+  name, // &lt;- automáticamente asigna el valor de la variable name
+  universe, // &lt;- automáticamente asigna el valor de la variable universe
+  powers: ['web', 'invisibility', 'spider-sense']
+}
+</code></pre>
+
+<p>si tuvieramos powers fuera del objeto, podríamos crear el objeto en la misma línea:</p>
+
+<pre><code>const name = 'Spidey'
+const universe = 42
+const powers = ['web', 'invisibility', 'spider-sense']
+
+const spiderman = { name, universe, powers }
+</code></pre>
+
+<h2 id="destructuración-el-atajo-al-recuperar-propiedades">Destructuración: el atajo al recuperar propiedades</h2>
+
+<pre><code>const spiderman = {
+  name: 'Spidey',
+  universe: 42,
+  powers: ['web', 'invisibility', 'spider-sense']
+}
+
+console.log(spiderman['name']) // Spidey
+console.log(spiderman.name) // Spidey
+</code></pre>
+
+<h2 id="objetos-anidados-y-atajo">Objetos anidados y atajo</h2>
+
+<pre><code>const spiderman = {
+  name: 'Spidey',
+  universe: 42,
+  powers: ['web', 'invisibility', 'spider-sense'],
+  partner: {
+    name: 'Mary Jane',
+    universe: 42,
+    powers: ['red hair', 'blue eyes']
+  }
+}
+
+console.log(spiderman.partner.name) // 'Mary Jane'
+console.log(spiderman['partner']['name']) // 'Mary Jane'
+
+//Si queremos recuperar la propiedad name del objeto partner y guardarla en una variable, podemos hacerlo así:
+
+const { partner } = spiderman
+const { name } = partner
+console.log(name) // 'Mary Jane'
+
+//Pero también podemos hacerlo en una sola línea:
+
+const {
+  partner: { name }
+} = spiderman
+console.log(name) // 'Mary Jane'
+</code></pre>
+
+<h2 id="sentencia-in">Sentencia in</h2>
+
+<p>Iterando con for...in</p>
+
+<p>Declaramos una variable <strong>prop</strong> y le indicamos cual va hacer el objeto que vamos a iterar <strong>user</strong>, osea que va a mostrar, lo va a mostrar en numeros</p>
+
+<pre><code>let user = {
+    id: 1;
+    name: 'chanchito';
+    edad: '25'
+}
+
+for (let prop in user) {
+    console.log(prop); nos muestra las posicion de los elementos
+}
+
+for (let prop in user) {
+    console.log(user[prop]); nos muestra las valor de user
+}
+
+for (let prop in user) {
+    console.log(user[1]); adcedemos a una de las propiedades
+}
+
+for (let prop in user) {
+    console.log(prop, user[prop]); nos muestra el nombre de la propiedas y su valor
+}
+</code></pre>
+
+<pre><code>const spiderman = {
+  name: 'Spidey',
+  universe: 42,
+  powers: ['web', 'invisibility', 'spider-sense']
+}
+
+for (const property in spiderman) {
+  console.log(`${property}: ${spiderman[property]}`);
+}
+
+// -&gt; name: Spidey
+// -&gt; universe: 42
+// -&gt; powers: web,invisibility,spider-sense
+</code></pre>
+
+<h2 id="sentencia-of">Sentencia of</h2>
+
+<p>Iteramos un listado de elementos como un array.
+Nos muestra el valor de los elementos</p>
+
+<pre><code>let animales = ["gato", "perro", "tiranosaurio"]
+
+for (animal of animales) {
+    document.write(animal)
+}
+</code></pre>
+
+<p><img src="senteciainyof.PNG" alt="senteciainyof.PNG"></p>
+
+<p>for...of es más fácil de usar cuando solo necesitas los valores de un array y no te importa el índice. Es especialmente útil también cuando estás trabajando con iterables que no son arrays, como las cadenas de caracteres o los conjuntos (sets).</p>
+
+<h2 id="transformar-un-objeto-en-un-array">Transformar un objeto en un array</h2>
+
+<p>El método <strong>Object.keys()</strong> retorna un array con las propiedades enumerables de un objeto.</p>
+
+<pre><code>const spiderman = {
+  name: 'Spidey',
+  universe: 42,
+  powers: ['web', 'invisibility', 'spider-sense']
+}
+
+const properties = Object.keys(spiderman)
+
+console.log(properties.length) // 3
+
+properties.forEach(property =&gt; {
+  console.log(property)
+})
+
+// -&gt; name
+// -&gt; universe
+// -&gt; powers
+</code></pre>
+
+<h2 id="iterando-con-objectvalues">Iterando con Object.values()</h2>
+
+<p>El método Object.values() retorna un array con los valores correspondientes a las propiedades enumerables de un objeto.</p>
+
+<pre><code>const values = Object.values(spiderman)
+
+values.forEach(value =&gt; {
+  console.log(value)
+})
+
+// -&gt; Spidey
+// -&gt; 42
+// -&gt; [ 'web', 'invisibility', 'spider-sense' ]
+</code></pre>
+
+<p>Como ves, la diferencia con Object.values() es que este método retorna los valores y Object.keys() retorna las propiedades.</p>
+
+<h2 id="iterando-con-objectentries">Iterando con Object.entries()</h2>
+
+<p>El método Object.entries() retorna un array de arrays, donde cada subarray es un par [propiedad, valor] correspondiente a las propiedades enumerables de un objeto.</p>
+
+<pre><code>const entries = Object.entries(spiderman)
+
+entries.forEach(entry =&gt; {
+  console.log(entry)
+})
+
+// -&gt; [ 'name', 'Spidey' ]
+// -&gt; [ 'universe', 42 ]
+// -&gt; [ 'powers', [ 'web', 'invisibility', 'spider-sense' ] ]
+</code></pre>
+
+<h1 id="operador-de-encadenamiento-opcional">Operador de Encadenamiento Opcional</h1>
+
+<p>Si intentamos acceder a una propiedad de un objeto que no existe... ¡se romperá nuestra aplicación!</p>
+
+<p>Este operador es especialmente útil cuando trabajamos con objetos que podrían tener estructuras complejas o variables que podrían no estar definidas en determinados momentos de la ejecución de nuestro código.</p>
+
+<h2 id="el-error-fatal-de-intentar-leer-una-propiedad-de-undefined">El error fatal de intentar leer una propiedad de undefined</h2>
+
+<p>Este error ocurre cuando intentamos acceder a una propiedad de un objeto que no existe. Por ejemplo:</p>
+
+<pre><code>const gamesystem = {
+  name: 'PS5',
+  price: 550,
+  specs: {
+    cpu: 'AMD Ryzen Zen 2',
+    gpu: 'AMD Radeon RDNA 2',
+  }
+}
+
+console.log(gamesystem.name) // -&gt; PS5
+
+console.log(gamesystem.specifications) // -&gt; undefined
+
+console.log(gamesystem.specifications.ram) 
+// ❌ Uncaught TypeError: Cannot read property 'ram' of undefined
+</code></pre>
+
+<p>El error parece inocente pero fíjate. En lugar de usar la propiedad specs hemos usado specifications. Pero esto es suficiente para que JavaScript nos diga que no puede leer la propiedad ram de undefined.</p>
+
+<h2 id="evitando-el-error-con-if">Evitando el error con if</h2>
+
+<p>Una forma de evitar este error es usando un if para comprobar si la propiedad existe antes de intentar acceder a ella:</p>
+
+<pre><code>if (typeof gamesystem.specifications === 'object') {
+  console.log(gamesystem.specifications.ram)
+} else {
+  console.log('No hay especificaciones')
+}
+//¡Cuidado con esto! Al usar el operador typeof con un valor null nos dice que es object. Esto es un error histórico del lenguaje. Así que si la propiedad specifications es null, el if se ejecutará y obtendremos un error al intentar acceder a ram. Para evitar esto, podemos añadir una comprobación extra: gamesystem.specifications !== null.
+</code></pre>
+
+<h2 id="el-operador-in-para-comprobar-si-una-propiedad-existe">El operador in para comprobar si una propiedad existe</h2>
+
+<p>Otra forma de comprobar si una propiedad existe es usando el operador in. Este operador comprueba si una propiedad existe en un objeto y devuelve true o false:</p>
+
+<pre><code>console.log('name' in gamesystem) // -&gt; true
+console.log('specifications' in gamesystem) // -&gt; false
+console.log('specs' in gamesystem) // -&gt; true
+
+if ('specifications' in gamesystem) {
+  console.log(gamesystem.specifications.ram)
+} else {
+  console.log('No hay especificaciones')
+}
+</code></pre>
+
+<p>¡Pero ojo! ¿Qué pasa si la propiedad existe pero su valor es undefined?</p>
+
+<h2 id="el-operador-de-encadenamiento-opcional">El operador de Encadenamiento Opcional, ?</h2>
+
+<p>El Operador de Encadenamiento Opcional ?. permite leer el valor de una propiedad ubicada profundamente dentro de una cadena de objetos conectados, sin tener que validar expresamente que cada referencia en la cadena es válida.</p>
+
+<pre><code>const gamesystem = {
+  name: 'PS5',
+  price: 550,
+  specs: {
+    cpu: 'AMD Ryzen Zen 2',
+    gpu: 'AMD Radeon RDNA 2',
+  }
+}
+
+console.log(gamesystem.specifications?.cpu)
+// -&gt; undefined
+console.log(gamesystem.specs?.cpu)
+// -&gt; AMD Ryzen Zen 2
+</code></pre>
+
+<p>Si la propiedad specifications no existe, el operador ?. devuelve undefined y no se produce ningún error. Si la propiedad existe, el operador ?. devuelve el valor de la propiedad.</p>
+
+</div>
+
+</body>
+</html>

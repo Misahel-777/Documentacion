@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Documentación HTML</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<div class="sidebar">
+  <h3>Índice</h3>
+  <ul>
+    <li><a href="#inicio">Inicio</a></li>
+    <li><a href="#elementos">Elementos</a></li>
+    <li><a href="#listas">Listas</a></li>
+    <li><a href="#enlaces">Enlaces</a></li>
+    <li><a href="#imagenes">Imágenes</a></li>
+    <li><a href="#rutas">Rutas</a></li>
+    <li><a href="#formulario">Formulario</a></li>
+    <li><a href="#favicon">Favicon</a></li>
+    <li><a href="#metatags">Metatags</a></li>
+    <li><a href="#textarea">Textarea</a></li>
+    <li><a href="#label">Label</a></li>
+    <li><a href="#id-se-enlaza-el-label-y-el-input">ID se enlaza el Label y el input</a></li>
+    <li><a href="#select">Select</a></li>
+    <li><a href="#datalist">Datalist</a></li>
+    <li><a href="#fieldset-y-lengend">Fieldset y Lengend</a></li>
+    <li><a href="#details-y-summary">Details y Summary</a></li>
+    <li><a href="#enlaces-avanzado">Enlaces (Avanzado)</a></li>
+    <li><a href="#enlaces-con-id">Enlaces con ID</a></li>
+    <li><a href="#descargar-pagina">Descargar Pagina</a></li>
+    <li><a href="#mandar-a-otra-pagina-que-desconocemos">Mandar a otra pagina, que desconocemos</a></li>
+    <li><a href="#tablas">Tablas</a></li>
+    <li><a href="#video-y-audio">Video y Audio</a></li>
+    <li><a href="#lazy-loading">Lazy Loaing</a></li>
+    <li><a href="#html-obsoleto">HTML obsoleto</a></li>
+    <li><a href="#html-semantico">HTML semantico</a></li>
+    <li><a href="#ventana-modal">Ventana Modal</a></li>
+    <li><a href="#atributos-srcset-y-sizes">Atributos SRCSET y SIZES</a></li>
+    <li><a href="#picture-source-media">Picture, Source, Media</a></li>
+    <li><a href="#investigar-pseudoclases-y-source-filter-before-after">investigar Pseudoclases y source, filter, ::before, ::after</a></li>
+  </ul>
+</div>
+
+<div class="content">
+
+<h1 id="inicio">Inicio</h1>
+
+<pre><code>&lt;!--Estos es un comentario, que no se mostrara en la pagina--&gt;
+</code></pre>
+
+<h2 id="elementos">Elementos</h2>
+
+<pre><code>&lt;head&gt; provee información general (metadatos)
+    &lt;link&gt; especifica la relación entre el documento actual y un recurso externo.
+</code></pre>
+
+<pre><code>target:blank: Abre el recurso en una nueva pestaña o ventana. Es ideal para enlaces externos para no perder la navegación en el sitio actual.
+</code></pre>
+
+<pre><code>title: Se coloca en el &lt;head&gt; del documento y define el nombre que aparece en la pestaña del navegador y en los resultados de búsqueda. Tambien Proporciona un contexto adicional en los Link y a. un título descriptivo más largo funciona mejor que los títulos cortos o genéricos.
+</code></pre>
+
+<pre><code>&lt;address&gt; definir la información de contacto del autor, propietario o empresa de un documento o artículo. 
+</code></pre>
+
+<pre><code>&lt;article&gt; define contenido autocontenido, independiente y reutilizable, como entradas de blog, noticias o comentarios.
+</code></pre>
+
+<pre><code>&lt;aside&gt; representa una sección de una página que consiste en contenido que está indirectamente relacionado con el contenido principal del documento. son a menudo representadas como barras laterales o como inserciones
+</code></pre>
+
+<pre><code>&lt;footer&gt; representa un pie de página para el contenido de sección más cercano o el elemento raíz de sección
+</code></pre>
+
+<pre><code>&lt;header&gt; representa un grupo de ayudas introductorias o de navegación. Puede contener algunos elementos de encabezado, así como también un logo, un formulario de búsqueda, un nombre de autor y otros componentes.
+</code></pre>
+
+<pre><code>&lt;main&gt; representa el contenido principal del &lt;body&gt; Este contenido debe ser único al documento, excluyendo cualquier contenido que se repita a través de un conjunto de documentos como barras laterales, enlaces de navegación, información de derechos de autor, logos del sitio y formularios de búsqueda
+</code></pre>
+
+<pre><code>&lt;nav&gt; representa una sección de una página cuyo propósito es proporcionar enlaces de navegación
+</code></pre>
+
+<pre><code>&lt;section&gt; sección genérica de un documento. Sirve para determinar qué contenido corresponde a qué parte de un esquema
+</code></pre>
+
+<pre><code>&lt;div&gt; es el contenedor genérico para el contenido. No tiene efecto en el contenido o en el diseño hasta que se le aplica un estilo
+</code></pre>
+
+<pre><code>&lt;dl&gt;: Es el contenedor principal. Aquí comienza una lista de términos con sus respectivas explicaciones
+
+&lt;dt&gt;: Es el término o nombre que quieres definir o identificar
+
+&lt;dd&gt;:  Es la descripción o valor del término anterior
+</code></pre>
+
+<pre><code>&lt;blockquote&gt; se utiliza para identificar secciones de texto largas tomadas de otra fuente, diferenciándolas del contenido principal mediante indentación o estilos CSS. Hoy en dia se recomienda usar la etiqueta &lt;figure&gt; y usar &lt;figcaption&gt; para indicar el autor o la fuente de manera más elegante y semántica. También se debe usar  usar el atributo &lt;cite&gt;, demuestras que tu información proviene de fuentes externas, lo cual es un factor de calidad. También se puede usar el atributo &lt;q&gt; para escribir una cita corta
+</code></pre>
+
+<pre><code>&lt;figure&gt; agrupa contenido independiente como imágenes, diagramas, fotos o bloques de código, a menudo con un pie de foto usando.
+&lt;figcaption&gt; se usa para titular el contenido.
+</code></pre>
+
+<pre><code>&lt;hr/&gt; crea una linea horizontal hacoa abajo
+</code></pre>
+
+<pre><code>&lt;li&gt; declara una lista
+</code></pre>
+
+<pre><code>&lt;menu&gt; es como el &lt;ul&gt; Se utiliza exclusivamente para agrupar elementos interactivos con los que el usuario puede realizar acciones inmediatas
+</code></pre>
+
+<pre><code>&lt;ol&gt; define una lista ordenada con números
+</code></pre>
+
+<pre><code>&lt;pre&gt; define texto preformateado, mostrando bloques de texto con espaciado y saltos de línea
+</code></pre>
+
+<pre><code>&lt;a&gt; crea un enlace a otras páginas de internet, archivos o ubicaciones dentro de la misma página, direcciones de correo, o cualquier otra URL.
+</code></pre>
+
+<pre><code>&lt;abbr&gt; nos permite indicar una abreviatura o acrónimo.
+
+    &lt;p&gt;El término &lt;abbr&gt;Km&lt;/abbr&gt; es una unidad de longitud.&lt;/p&gt;
+
+Sin embargo, es posible indicar en el atributo title el significado expandido del término, dando así más información:
+
+&lt;p&gt;El término &lt;abbr title="Kilómetro"&gt;Km&lt;/abbr&gt; es una unidad de longitud.&lt;/p&gt;
+</code></pre>
+
+<pre><code>&lt;b&gt; Sirve para poner texto en negrita
+</code></pre>
+
+<pre><code>&lt;br&gt; manda el texto hacia abajo
+</code></pre>
+
+<pre><code>&lt;cite&gt; hace referencia hacia una fuente o autor
+</code></pre>
+
+<pre><code>&lt;dfn&gt; Se utiliza para marcar el término que se está definiendo dentro de una oración o párrafo.
+    los casos de uso principales:
+Definiciones en el flujo del texto: Cuando explicas un concepto dentro de un párrafo.
+&lt;p&gt;El &lt;dfn&gt;HTML&lt;/dfn&gt; es el lenguaje de marcado predominante para la elaboración de páginas web.&lt;/p&gt;
+
+Vinculación con términos complejos: Si usas una abreviatura, puedes envolverla con &lt;dfn&gt; y usar el atributo title para dar el nombre completo.
+    &lt;dfn title="HyperText Markup Language"&gt;HTML&lt;/dfn&gt;
+
+Glosarios: Dentro de una lista de definiciones (&lt;dl&gt;), el término que se va a explicar debe ir dentro de un &lt;dfn&gt; para indicar semánticamente que ese es el sujeto de la definición.
+
+    Para enlazar a una definición específica, el truco es usar el atributo id dentro de la etiqueta &lt;dfn&gt;. Esto crea un "anclaje" al que puedes apuntar desde cualquier otra parte del documento.
+&lt;p&gt;
+  El &lt;dfn id="termino-api"&gt;API&lt;/dfn&gt; (Interfaz de Programación de Aplicaciones) 
+  es un conjunto de reglas que permite que dos aplicaciones se comuniquen.
+&lt;/p&gt;
+De ahi se crea un enlace con &lt;a&gt;
+</code></pre>
+
+<pre><code>&lt;em&gt; pone las palabras en cursiva
+&lt;i&gt; pone en italica
+</code></pre>
+
+<pre><code>&lt;kbd&gt; crea una especie de boton, esto es mas qu todo para introducir comandos como (ctrl, alt, etc)
+</code></pre>
+
+<pre><code>&lt;q&gt; indica que el texto adjunto es una cita corta en línea osea hay que usar &lt;cite&gt; dentro de &lt;q&gt;. Este elemento está destinado a citas breves que no requieren saltos de párrafo; para citas de bloque independiente, utiliza el elemento &lt;blockquote&gt;
+</code></pre>
+
+<pre><code>&lt;del&gt; tacha el texto en el medio, ideal para mostrar precios antiguos tachados
+</code></pre>
+
+<pre><code>&lt;samp&gt; se utiliza para incluir texto en línea que representa una muestra (o cita) de la salida de un programa de ordenador. es como si fueras palabras del mismo ordenador
+</code></pre>
+
+<pre><code>&lt;small&gt; hace el tamaño del texto una talla más pequeña, el tamaño mínimo de fuente del navegador. Es reutilizado para representar comentarios laterales y letra pequeña, incluyendo derechos de autor y texto legal, independientemente de su estilo de presentación.
+</code></pre>
+
+<pre><code>&lt;span&gt; puedes aplicar estilos, icon, y javascript
+</code></pre>
+
+<pre><code>&lt;strong&gt; indica importancia, urgencia o seriedad en el texto, esto ayuda en el SEO
+</code></pre>
+
+<pre><code>&lt;sub&gt; define un fragmento de texto que se debe mostrar, por razones tipográficas, más bajo, y generalmente más pequeño como H2O.
+&lt;sup&gt; define un fragmento de texto que se debe mostrar, por razones tipográficas, más alto, y generalmente más pequeño como las poeraciones de raiz cuadrada
+</code></pre>
+
+<pre><code>&lt;time&gt; representa un periodo específico en el tiempo. Puede incluir el atributo &lt;datetime&gt;
+
+    &lt;time datetime="2018-07-07"&gt;July 7&lt;/time&gt;
+</code></pre>
+
+<pre><code>&lt;u&gt; subraya el texto
+</code></pre>
+
+<pre><code>&lt;audio&gt; permite agregar audio a la web.
+
+Atributo Descripción
+loop: Establece que el audio se repita al acabar (modo bucle).
+muted: Establece el audio como muteado (silenciado).
+controls: Muestra los controles de reproducción. Por defecto no se muestran.
+autoplay: Comienza a reproducir el audio automáticamente al cargar la página.
+</code></pre>
+
+<pre><code>&lt;iframe&gt; se usa principalmente para incrustar archivos PDF, vídeos, audios o contenido interactivo simple.
+
+    &lt;iframe src="guia_usuario.pdf" 
+       type="application/pdf" 
+       width="800" 
+       height="600"&gt;
+
+Tambien se utiliza principalmente para incrustar un documento HTML externo dentro de tu propia página web, funcionando como una "ventana" a otro contenido sin que el usuario tenga que abandonar tu sitio. Ejemplo:  incluir ubicaciones de Google Maps, pasarelas de pago, etc.
+
+&lt;object&gt; es una alternativa en caso de que falle &lt;iframe&gt;
+
+</code></pre>
+
+
+
+<h2 id="listas">Listas</h2>
+
+<p>es una lista ordenada y se va a enumerar 1. 2. 3.</p>
+
+<pre><code>&lt;ol&gt;
+    &lt;li&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;/li&gt;
+&lt;/ol&gt;
+</code></pre>
+
+<p>en esta lista desordenada</p>
+
+<pre><code>&lt;ul&gt;
+    &lt;li&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;/li&gt;
+&lt;/ul&gt;
+</code></pre>
+
+<h2 id="enlaces">Enlaces</h2>
+
+<pre><code>&lt;a href:"URL" title="aparecera un recuadro con lo que hemos escrito"&gt;nombre de la URL&lt;/a&gt;
+</code></pre>
+
+<p>habre la URL en una nueva pestaña</p>
+
+<pre><code>&lt;a href:"URL" target="_blank" title="aparecera un recuadro con lo que hemos escrito"&gt;nombre de la URL&lt;/a&gt;
+</code></pre>
+
+<h2 id="imagenes">Imagenes</h2>
+
+<pre><code>&lt;img src:"" alt="Encaso de que no se vea la imagen, se muestra el texto, sirve para posicionar la pagina web" title="nombre de la imagen dentro de la pagina web"
+
+&lt;img src:"" alt:"" title:""&gt;
+</code></pre>
+
+<h2 id="rutas">Rutas</h2>
+
+<p>(devuelve una carpeta para atras)</p>
+
+<pre><code>&lt;a href:"../URL"&gt;nombre de la URL&lt;/a&gt;
+</code></pre>
+
+<p>(abrimos una carpeta para entrar a la URL)</p>
+
+<pre><code>&lt;a href:"Carpeta/URL"&gt;nombre de la URL&lt;/a&gt;
+</code></pre>
+
+<h2 id="formulario">Formulario</h2>
+
+<pre><code>&lt;form&gt;
+    &lt;input type="text"&gt;
+    &lt;input type="email"&gt;
+    &lt;input type="password"&gt;
+    &lt;input type="checkbox"&gt; boton con un chek
+    &lt;input type="radio"&gt; un circulo solo cliclear una vez
+    &lt;input type="file"&gt; selecciona un archivo
+    &lt;input type="date"&gt; fecha
+    &lt;input type="submit"&gt; boton enviar
+&lt;/form&gt;
+</code></pre>
+
+<p>te obliga completar el campo</p>
+
+<pre><code>&lt;input type="text" required&gt;
+</code></pre>
+
+<p>Le damos nombres a los campos</p>
+
+<pre><code>&lt;input type="text" name=""&gt;
+</code></pre>
+
+<p>que tenga cierto numero de caracteres para validar</p>
+
+<pre><code>&lt;input type="text" required minlength:"3"&gt;
+</code></pre>
+
+<p>aparece un pequeño texto que cuando el usuario empieza a esribir se elimina</p>
+
+<pre><code>&lt;input type="text" placeholder=""&gt;
+</code></pre>
+
+<h2 id="favicon">Favicon (icono de la pagina)</h2>
+
+<pre><code>&lt;head&gt;
+    &lt;link rel="icon" href="icono.png" type="image/png"&gt;
+&lt;/head&gt;
+</code></pre>
+
+<h2 id="metatags">Metatags (describen ciertos aspectos de la pagina web)</h2>
+
+<pre><code>&lt;meta name="Description" content="descripcion de la pagina de que trata"&gt;
+</code></pre>
+
+<pre><code>&lt;meta name="Keywords" content="palabras clabes, esto hace que google tenga en cuenta estas palabras"&gt;
+</code></pre>
+
+<pre><code>&lt;meta name="author" content="Autor de la pagina web"&gt;
+</code></pre>
+
+<p>no se mostrara fracmentos  de la pagina en el navegador</p>
+
+<pre><code>&lt;meta name="robots" content="nosnippet"&gt;
+</code></pre>
+
+<p>no almacena informacion en cache, es recomendable cuando modificamos constante mente la web</p>
+
+<pre><code>&lt;meta name="robots" content="noarchive"&gt;
+</code></pre>
+
+<p>las imegenes no se mostraran en todas partes</p>
+
+<pre><code>&lt;meta name="robots" content="noimageindex"&gt;
+</code></pre>
+
+<pre><code>&lt;meta name="OG:TITLE" content="Titulo"&gt;
+&lt;meta name="OG:image" content=""&gt;
+&lt;meta name="OG:descripTion" content=""&gt;
+&lt;meta name="OG:URL" content=""&gt;
+</code></pre>
+
+<p><img src="Og.PNG" alt="Og.PNG"></p>
+
+<h2 id="textarea">Textarea</h2>
+
+<p>Es un cuadro donde podemos agregar texto</p>
+
+<pre><code>&lt;div&gt;
+    &lt;Textarea&gt;&lt;/Textarea&gt;
+&lt;/div&gt;
+</code></pre>
+
+<p>Esto sirve solo para leer no se puede mosdificar</p>
+
+<pre><code>&lt;div&gt;
+    &lt;Textarea readonly&gt;&lt;/Textarea&gt;
+&lt;/div&gt;
+</code></pre>
+
+<pre><code>&lt;div&gt;
+    &lt;Textarea placeholder ="texto se elimina cuando empexemos a escribir"&gt;&lt;/Textarea&gt;
+&lt;/div&gt;
+</code></pre>
+
+<p>Es lo mismo que readonly, pero cuando mandemos el formulario no se enviara el texto</p>
+
+<pre><code>&lt;div&gt;
+    &lt;Textarea disable&gt;&lt;/Textarea&gt;
+&lt;/div&gt;
+</code></pre>
+
+<p>hasta cuantos caracteres podemos escribir</p>
+
+<pre><code>&lt;div&gt;
+    &lt;Textarea maxlength="10" &gt;&lt;/Textarea&gt;
+&lt;/div&gt;
+</code></pre>
+
+<p>Cantidad de lineas que puede tener </p>
+
+<pre><code>&lt;div&gt;
+    &lt;Textarea rows="10" &gt;&lt;/Textarea&gt;
+&lt;/div&gt;
+</code></pre>
+
+<p>Cantidad de columnas que puede tener </p>
+
+<pre><code>&lt;div&gt;
+    &lt;Textarea cols="10" &gt;&lt;/Textarea&gt;
+&lt;/div&gt;
+</code></pre>
+
+<p><img src="textarea.PNG" alt="textarea.PNG"></p>
+
+<h2 id="label">Label</h2>
+
+<pre><code>&lt;div&gt;
+    &lt;Label&gt;Nombre&lt;/label&gt;
+&lt;/div&gt;
+</code></pre>
+
+<p><img src="Label.PNG" alt="Label.PNG"></p>
+
+<h2 id="id-se-enlaza-el-label-y-el-input">ID se enlaza el Label y el input</h2>
+
+<p>Cuando le damos en el label "mensaje" se posiciona en todo el input. O mejor metemos todo el INPUT al LABEL</p>
+
+<pre><code>&lt;div&gt;
+    &lt;Label for."nombre"&gt;mensaje&lt;/Label&gt;
+    &lt;input id="nombre"&gt;
+&lt;/div&gt;
+</code></pre>
+
+<p><img src="id.PNG" alt="id.PNG"></p>
+
+<h2 id="select">Select</h2>
+
+<pre><code>&lt;div&gt;
+    &lt;select&gt;
+        &lt;option&gt;opcion1&lt;/option&gt;
+        &lt;option&gt;opcion2&lt;/option&gt;
+        &lt;option&gt;opcion3&lt;/option&gt;
+    &lt;/select&gt;
+&lt;/div&gt;
+</code></pre>
+
+<p><img src="select.PNG" alt="select.PNG"></p>
+
+<h2 id="datalist">Datalist (es un referente, quien lo refirio)</h2>
+
+<p>Podemos eliminar los values o tambien eliminar opcion1 y quedarnos con value</p>
+
+<pre><code>&lt;div&gt;
+    &lt;input list="referente" name="referente"&gt;
+    &lt;datalist id="referente" name="type-of-user"&gt;
+        &lt;option value="user1"&gt;opcion1&lt;/option&gt;
+        &lt;option value="user2"&gt;opcion2&lt;/option&gt;
+        &lt;option value="user3"&gt;opcion3&lt;/option&gt;
+    &lt;/datalist&gt;
+&lt;/div&gt;
+</code></pre>
+
+<p><img src="referente.PNG" alt="referente.PNG"></p>
+
+<h2 id="fieldset-y-lengend">Fieldset y Lengend</h2>
+
+<p>fieldset (es el cuadro grande) y legend (es el titulo del cuadro)</p>
+
+<pre><code>&lt;form&gt;
+    &lt;fieldset&gt;
+    &lt;legend&gt; Informacion Basica&lt;/legend&gt;
+    &lt;input input type="text" placeholder="Nombre"&gt;
+    &lt;input input type="text" placeholder="Nombre"&gt;
+    &lt;input input type="number" placeholder="Nombre"&gt;
+    &lt;/fieldset&gt;
+&lt;/form&gt;
+</code></pre>
+
+<p><img src="fieldsetylegend.PNG" alt="fieldsetylegend.PNG"></p>
+
+<h2 id="details-y-summary">Details y Summary</h2>
+
+<pre><code>&lt;Details&gt;
+    &lt;Summary&gt;A tu mama le encanta&lt;/Summary&gt;
+    ver videos de dalto
+&lt;/Details&gt;
+</code></pre>
+
+<p><img src="details.PNG" alt="details.PNG"></p>
+
+<h2 id="enlaces-avanzado">Enlaces (Avanzado)</h2>
+
+<pre><code>&lt;a href="terms.html" target="blank"&gt;enlace que se habre en otra pestaña&lt;/a&gt;
+</code></pre>
+
+<h2 id="enlaces-con-id">Enlaces con ID</h2>
+
+<pre><code>&lt;div&gt;
+    &lt;a tref="#nombre"&gt;Enlazamos el id con el enlace&lt;/a&gt;
+&lt;/div&gt;
+</code></pre>
+
+<pre><code>&lt;h2 id="nombre"&gt;Politica de privacidad asjajjjad&lt;/h2&gt;
+</code></pre>
+
+<h2 id="descargar-pagina">Descargar Pagina</h2>
+
+<pre><code>&lt;div&gt;
+    &lt;a tref="terms.html" download&gt;Procesos de compra&lt;/a&gt;
+&lt;/div&gt;
+</code></pre>
+
+<h2 id="mandar-a-otra-pagina-que-desconocemos">mandar a otra pagina, que desconocemos</h2>
+
+<pre><code>&lt;div&gt;
+    &lt;a tref="" rel="noopener"&gt;no tendra adseso, para que cambie la url de la pagina.&lt;/a&gt;
+&lt;/div&gt;
+</code></pre>
+
+<pre><code>&lt;div&gt;
+    &lt;a tref="" rel="noreferrer"&gt;es lo mismo que noopener, no puede saber de donde vengo, la pagina que visite no sabra de donde viene.&lt;/a&gt;
+&lt;/div&gt;
+</code></pre>
+
+<pre><code>&lt;div&gt;
+    &lt;a tref="" rel="nofollow"&gt;no indexa la pagina hace que no le preste atencion a esta pagina para no perder seo de la principal&lt;/a&gt;
+&lt;/div&gt;
+</code></pre>
+
+<h2 id="tablas">Tablas</h2>
+
+<pre><code>&lt;Table&gt;
+    &lt;thead&gt; (encabezado le da mas poder)
+        &lt;Tr&gt;
+            &lt;th&gt; dato1 &lt;th&gt;  (encabezado de una colunna)
+            &lt;th&gt; dato2 &lt;th&gt;
+            &lt;th&gt; dato3 &lt;th&gt;
+        &lt;tr&gt; (arma una fila)
+    &lt;/thead&gt;
+    &lt;tbody&gt;  (los datos)
+        &lt;Tr&gt;
+            &lt;td&gt; dato1 &lt;td&gt;
+            &lt;td&gt; dato2 &lt;td&gt;
+            &lt;td&gt; dato3 &lt;td&gt;
+        &lt;tr&gt;
+    &lt;/tbody&gt;
+    &lt;tfoot&gt; (footer, parte final)
+        &lt;Tr&gt;
+            &lt;td&gt; dato1 &lt;td&gt;
+            &lt;td&gt; dato2 &lt;td&gt;
+            &lt;td&gt; colspan="2"&lt;$9&lt;td&gt; (ocupa dos filas o mas dependiendo del numero)
+        &lt;tr&gt;
+    &lt;/tfoot&gt;
+&lt;Table&gt;
+</code></pre>
+
+<p><img src="tablas.PNG" alt="tablas.PNG"></p>
+
+<h2 id="video-y-audio">Video y Audio</h2>
+
+<h3>video y audio con subtitulo (track)</h3>
+
+<pre><code>&lt;video controls autopley muted src="nombrevideo.mp4" poster="miniatura.png"&gt;&lt;track src:"captions.vtt" default king="captions" srclang="es" Label="Español(Latinoamericano)"&gt; tu navegador no soporta el video&lt;/video&gt;
+</code></pre>
+
+<h3>audio</h3>
+
+<pre><code>&lt;audio controls autopley muted src="nombrevideo.mp3" poster="miniatura.png"&gt; tu navegador no soporta el video&lt;/audio&gt;
+</code></pre>
+
+<p><strong>controls:</strong> se pone la barrita para poder adelantar el video.</p>
+
+<p><strong>autopley muted:</strong> se reproducira automaticamente el video.</p>
+
+<p><strong>loop:</strong> Se reproduce el video en bucle, pero ya no se veria la barra para adelantar.</p>
+
+<p><strong>default:</strong> aparece por defecto los subtitulos, y los desactivaremos manualmente.</p>
+
+<p><img src="sub.PNG" alt="sub.PNG"></p>
+
+<h2 id="lazy-loading">Lazy Loaing</h2>
+
+<p>no carga todo de golpe las imagenes para que no se ponga lento la pagina</p>
+
+<pre><code>&lt;img Loading="lazy" src="archivo imagen"&gt;
+</code></pre>
+
+<h2 id="html-obsoleto">HTML obsoleto</h2>
+
+<pre><code>p {
+    &lt;del&gt;pone una raya en el medio&lt;/del&gt;
+    &lt;strong&gt;le da inportacia a la palabra, ayuda al seo&lt;/strong&gt;
+}
+</code></pre>
+
+<h2 id="html-semantico">HTML semantico</h2>
+
+<pre><code>&lt;header&gt;  (encabezado de la pagina)
+    &lt;nav&gt; (barra de navegacion)
+        &lt;ul&gt;
+            &lt;li&gt;
+                &lt;a href="#"&gt;&lt;/a&gt;
+            &lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/nav&gt;  
+&lt;/header&gt;
+</code></pre>
+
+<pre><code>&lt;main&gt;  (contenido principal de la pagina)
+    &lt;section&gt;  (es una seccion del contenido)
+    se engloba parte del contenido que consideramos parte principal de nuestra web
+    &lt;/section&gt;
+&lt;/main&gt;
+</code></pre>
+
+<pre><code>&lt;main&gt;
+    &lt;aside&gt;  (seccion segundaria que esta relacionada con el contenido)
+    &lt;/aside&gt;
+&lt;/main&gt;
+</code></pre>
+
+<p><img src="aside.PNG" alt="aside.PNG"></p>
+
+<pre><code>&lt;footer&gt; Es el pie de pagina &lt;/footer&gt;
+</code></pre>
+
+<p><img src="piedepagina.PNG" alt="piedepagina.PNG"></p>
+
+<h2 id="ventana-modal">Ventana Modal podemos cerrar una ventana y todo esto sin javascript</h2>
+
+<pre><code>la etiqueta &lt;dialog&gt; tiene un atributo open que de no establecerlo, se considera que la ventana de diálogo está cerrada, y con el &lt;button&gt; envuelto en una etiqueta &lt;form&gt; con el atributo method="dialog", que es el que hace la magia. Si se pulsa ese botón, el form buscará el diálogo padre y lo cerrará.
+
+&lt;dialog open&gt;
+  &lt;p&gt;
+    &lt;svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"&gt;
+      &lt;path fill="#888888" d="M11 9h2V7h-2m1 13c-4.41 0-8-3.59-8-8s3.59-8
+        8-8s8 3.59 8 8s-3.59 8-8 8m0-18A10 10 0 0 0 2 12a10 10 0 0 0 10
+        10a10 10 0 0 0 10-10A10 10 0 0 0 12 2m-1 15h2v-6h-2v6Z" /&gt;
+    &lt;/svg&gt;
+    Esto es un ejemplo de mensaje de diálogo.
+  &lt;/p&gt;
+  &lt;form method="dialog"&gt;
+    &lt;button&gt;Aceptar&lt;/button&gt;
+  &lt;/form&gt;
+&lt;/dialog&gt;
+
+</code></pre>
+
+<h2 id="atributos-srcset-y-sizes">Atributos SRCSET y SIZES</h2>
+
+<p>definimos las imagenes alternativas para el navegador elija segun la resolucion</p>
+
+<pre><code>&lt;img src="img.png" srcset="img-mini.png 400w, img-mediun.png 600w, img.png 1000w" size="(max-width: 400px) 300px, (max-width: 600px) 500px, 900px"&gt;
+</code></pre>
+
+<p><strong>size=</strong> que tipo de imagenes quiero que carge segun la resolucion de la pantalla.</p>
+
+<p>Las resoluciones de las imagenes deben ser de: mediun (600x900), mini (360x360), grande (900x900)</p>
+
+<h2 id="picture-source-media">Picture, Source, Media</h2>
+
+<p>aparecera la imagen segun la resolucion que le demos</p>
+
+<pre><code>&lt;picture&gt;
+    &lt;source media="(max-width: 400px)" srcset="img-mini.png"&gt;
+    &lt;source media="(max-width: 600px)" srcset="img-mediun.png"&gt;
+    &lt;img src="img.png"&gt;
+&lt;/picture&gt;
+</code></pre>
+
+<p>en caso de que una imagen no haya cargado pasara a la siguiente para cargarla</p>
+
+<pre><code>&lt;picture&gt;
+    &lt;source srcset="img-mini.webp" type="image/webp"&gt;
+    &lt;source srcset="img-mini.jpg" type="image/jpg"&gt;
+    &lt;source srcset="img-mini.png" type="image/png"&gt;
+&lt;/picture&gt;
+</code></pre>
+
+<h1 id="investigar-pseudoclases-y-source-filter-before-after">investigar Pseudoclases y source, filter, ::before, ::after</h1>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Prototipos - Documentación JavaScript</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<div class="sidebar">
+  <h3>Índice</h3>
+  <ul>
+    <li><a href="#inicio-prototipos">Inicio Prototipos</a></li>
+    <li><a href="#objectcreate---la-forma-moderna">Object.create() - La forma moderna</a></li>
+    <li><a href="#objectprototype---el-prototipo-por-defecto">Object.prototype - El prototipo por defecto</a></li>
+    <li><a href="#objectgetprototypeof-y-objectsetprototypeof">Object.getPrototypeOf() y Object.setPrototypeOf()</a></li>
+  </ul>
+</div>
+
+<div class="content">
+
+  <h2 id="inicio-prototipos">Qué son los prototipos</h2>
+
+<h4>Los prototipos son una característica fundamental de JavaScript que permite la herencia entre objetos. Cada objeto en JavaScript tiene un prototipo, que es otro objeto del cual hereda propiedades y métodos.</h4>
+
+<h2 id="objectcreate---la-forma-moderna">Object.create() - La forma moderna</h2>
+
+<p>Le pasaríamos como primer parámetro el prototipo del objeto que queremos crear.</p>
+
+<pre><code>const vehiculo = {
+  acelerar() {
+    console.log('Acelerando...')
+  }
+}
+
+// Herencia con Object.create()
+const coche = Object.create(vehiculo)
+coche.ruedas = 4
+coche.arrancar = function () {
+  console.log('Motor encendido')
+}
+
+const moto = Object.create(vehiculo)
+moto.ruedas = 2
+
+// Ambos heredan de vehiculo
+coche.acelerar() // "Acelerando..." (heredado)
+moto.acelerar() // "Acelerando..." (heredado)
+</code></pre>
+
+<h2 id="objectprototype---el-prototipo-por-defecto">Object.prototype - El prototipo por defecto</h2>
+
+<p>Cuando creas un objeto con {}, automáticamente hereda de Object.prototype. Pero si quieres crear un objeto sin prototipo, puedes usar Object.create(null), de esta forma no heredará de Object.prototype y no tendrás los métodos y propiedades que hereda por defecto.</p>
+
+<pre><code>// Cuando creas un objeto con {} automáticamente hereda de Object.prototype
+const objeto = {}
+console.log(objeto.toString()) // [object Object] (heredado)
+
+// Para crear un objeto sin prototipo
+const sinPrototipo = Object.create(null)
+console.log(sinPrototipo.toString()) // TypeError: sinPrototipo.toString is not a function
+</code></pre>
+
+<h2 id="objectgetprototypeof-y-objectsetprototypeof">Object.getPrototypeOf() y Object.setPrototypeOf()</h2>
+
+<p>Con Object.getPrototypeOf() podemos obtener el prototipo de un objeto.</p>
+
+<pre><code>const objeto = { nombre: 'Ana' }
+console.log(Object.getPrototypeOf(objeto)) // Object.prototype
+
+const perro = Object.create(animal)
+console.log(Object.getPrototypeOf(perro)) // animal
+
+const vacio = Object.create(null)
+console.log(Object.getPrototypeOf(vacio)) // null
+</code></pre>
+
+<p>Con Object.setPrototypeOf() podemos modificar el prototipo de un objeto.</p>
+
+<pre><code>const persona = { nombre: 'Ana' }
+Object.setPrototypeOf(persona, null)
+
+// ahora persona no hereda de Object.prototype
+console.log(Object.getPrototypeOf(persona)) // null
+
+const perro = Object.create(persona)
+console.log(Object.getPrototypeOf(perro)) // persona
+
+// ¡nos hemos equivocado! Vamos a cambiarlo
+Object.setPrototypeOf(perro, animal)
+console.log(Object.getPrototypeOf(perro)) // animal
+</code></pre>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Manipulación del DOM - Documentación JavaScript</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<div class="sidebar">
+  <h3>Índice</h3>
+  <ul>
+    <li><a href="#inicio-manipulación-del-dom">Inicio Manipulación del DOM</a></li>
+    <li><a href="#modificar-el-contenido-de-elementos">Modificar el contenido de elementos</a></li>
+    <li><a href="#textcontent---solo-texto">textContent - Solo texto</a></li>
+    <li><a href="#innerhtml---html-completo">innerHTML - HTML completo</a></li>
+    <li><a href="#modificar-atributos">Modificar atributos</a></li>
+    <li><a href="#getattribute-y-setattribute">getAttribute() y setAttribute()</a></li>
+    <li><a href="#atributos-globales">Atributos globales</a></li>
+    <li><a href="#propiedades-style">Propiedades Style</a></li>
+    <li><a href="#classlist---manipular-clases">classList - Manipular clases</a></li>
+    <li><a href="#createelement">createElement()</a></li>
+    <li><a href="#appendchild---añadir-al-final">appendChild() - Añadir al final</a></li>
+    <li><a href="#firstchild-lastchild-firstelementchild-lastelementchild-childnodes-children">firstChild, lastChild, firstElementChild, lastElementChild, childNodes, children</a></li>
+    <li><a href="#replacechildnewchild-oldchild">replaceChild(newChild, oldChild)</a></li>
+    <li><a href="#haschildnodes">hasChildNodes()</a></li>
+    <li><a href="#parentelement">parentElement</a></li>
+    <li><a href="#nextsibling">nextSibling</a></li>
+    <li><a href="#closest">closest</a></li>
+    <li><a href="#insertbefore---insertar-en-posición-específica">insertBefore() - Insertar en posición específica</a></li>
+    <li><a href="#insertadjacenthtml---insertar-html-en-posiciones-específicas">insertAdjacentHTML() - Insertar HTML en posiciones específicas</a></li>
+    <li><a href="#eliminar-elementos">Eliminar elementos</a></li>
+    <li><a href="#remove---eliminar-el-elemento">remove() - Eliminar el elemento</a></li>
+    <li><a href="#removechild---eliminar-hijo">removeChild() - Eliminar hijo</a></li>
+    <li><a href="#resumen">Resumen</a></li>
+  </ul>
+</div>
+
+<div class="content">
+
+  <h2 id="inicio-manipulación-del-dom">Manipulación del DOM</h2>
+
+<h4>Vamos a aprender a cambiar contenido, estilos, atributos y crear elementos completamente nuevos.</h4>
+
+<h2 id="modificar-el-contenido-de-elementos">Modificar el contenido de elementos</h2>
+
+<h3 id="textcontent---solo-texto">textContent - Solo texto</h3>
+
+<p>textContent te permite leer y modificar solo el texto de un elemento, ignorando cualquier HTML:</p>
+
+<pre><code>const titulo = document.querySelector('#titulo')
+
+// Leer el contenido
+console.log(titulo.textContent) // "¡Hola Mundo!"
+
+// Modificar el contenido
+titulo.textContent = "¡Hola JavaScript!"
+titulo.textContent = "Contador: " + contador
+titulo.textContent = `Usuario: ${nombreUsuario}`
+</code></pre>
+
+<p>Características de textContent:</p>
+
+<ul class="ul">
+<li>✅ Seguro: No interpreta HTML, previene ataques XSS</li>
+<li>✅ Rápido: Mejor rendimiento que innerHTML</li>
+<li>❌ Solo texto: No puedes añadir HTML</li>
+</ul>
+
+<h3 id="innerhtml---html-completo">innerHTML - HTML completo</h3>
+
+<p>innerHTML te permite leer y modificar el HTML completo dentro de un elemento:</p>
+
+<pre><code>const contenedor = document.querySelector('#contenedor')
+
+// Leer el HTML
+console.log(contenedor.innerHTML)
+
+// Modificar con HTML
+contenedor.innerHTML = '&lt;p&gt;Nuevo párrafo con &lt;strong&gt;texto en negrita&lt;/strong&gt;&lt;/p&gt;'
+contenedor.innerHTML = `
+  &lt;div class="card"&gt;
+    &lt;h3&gt;${titulo}&lt;/h3&gt;
+    &lt;p&gt;${descripcion}&lt;/p&gt;
+    &lt;button&gt;Ver más&lt;/button&gt;
+  &lt;/div&gt;
+`
+</code></pre>
+
+<p>Cuidado con innerHTML:</p>
+
+<ul class="ul">
+<li>✅ Flexible: Puedes crear estructuras HTML complejas</li>
+<li>❌ Riesgo de seguridad: Puede ejecutar scripts maliciosos</li>
+<li>❌ Más lento: Tiene que parsear HTML</li>
+</ul>
+
+<h2 id="modificar-atributos">Modificar atributos</h2>
+
+<h3 id="getattribute-y-setattribute">getAttribute() y setAttribute()</h3>
+
+<pre><code>&lt;input type="range" class="rangoEtario"&gt;
+</code></pre>
+
+<pre><code>const rangoEtario = document.querySelector(".rangoEtario")
+
+rangoEtario.setAttribute("type", "text") //el primer parametro es lo que queremos modificar o aveces crear y el segundo parametro es el nuevo valor
+
+valorDelAtributo = rangoEtario.getAttribute("type") //estamos obteniendo el valor del atributo type, osea "range"
+
+valorDelAtributo = rangoEtario.removeAttribute("type") //eliminamos el atributo, esto lo podemos ver en la consola de un navegador
+</code></pre>
+
+<h2 id="atributos-globales">Atributos globales</h2>
+
+<pre><code>&lt;h1 class="titulo" title="titulo"&gt;Esto es un titulo&lt;/h1&gt;
+</code></pre>
+
+<pre><code>const titulo = document.querySelector(".titulo")
+
+titulo.setAttribute("contentEditable", "true") //podemos modificar texto
+
+titulo.setAttribute("dir", "ltr") //podemos cambiar la dirrcion del texto
+
+titulo.setAttribute("tabindex", "0") //a la hora de pasar mouse aparesca el borde
+
+titulo.setAttribute("title", "ajajaja xd") //cambiamos el title
+</code></pre>
+
+<p><img src="title.PNG" alt="title.PNG"></p>
+
+<pre><code>&lt;h1 class="titulo" hidden=""&gt;Esto es un titulo&lt;/h1&gt; &lt;!-- hidden, hace que desaparezca el texto--&gt;
+</code></pre>
+
+<pre><code>titulo.removeAttribute("hidden") // lo hacemos aparecer
+</code></pre>
+
+<pre><code>&lt;input type="text" class="input-normal"&gt;
+</code></pre>
+
+<pre><code>const input = document.querySelector(".input-normal")
+
+document.write(input.className) //adcedemos a los atributos directamente,nos muestra lo que tiene dentro del class, type, value
+</code></pre>
+
+<pre><code>&lt;input type="text" class="input-normal" value="123"&gt;
+</code></pre>
+
+<pre><code>const input = document.querySelector(".input-normal")
+
+document.write(input.value) //nos muesra el valor del atributo, osea 123 o tambien el texto del atributo text
+
+document.write(input.value.trim()) //Sirve para eliminar los espacios en blanco al inicio y al final de un texto.
+</code></pre>
+
+<pre><code>&lt;input type="file" class="input-normal"&gt;
+</code></pre>
+
+<pre><code>const input = document.querySelector(".input-normal")
+
+input.accept = "image/png" //accept es lo que va a aceptar, y le decimos que acepte imagen png o cualquier otro formato
+</code></pre>
+
+<pre><code>&lt;input type="text" class="input-normal"&gt;
+</code></pre>
+
+<pre><code>input.minLenght: 10; //solo acepta hasta 10 caracteres o el numero que le pongamos
+</code></pre>
+
+<pre><code>text.value = ""; //limpia el input despues de enviar
+
+input.required = "es un campo que se tiene que completar"
+</code></pre>
+
+<p>classNme</p>
+
+<p><img src="className.PNG" alt="className.PNG"> 
+<img src="value.PNG" alt="value.PNG"> input.value</p>
+
+<pre><code>&lt;form id="formulario"&gt;
+    &lt;input type="text" name=""&gt;
+    &lt;input type="submit" name=""&gt;
+&lt;/form&gt;
+    &lt;input type="submit" form="formulario"&gt; &lt;!--conectamos con el form de arriba para que se pueda enviar los datos--&gt;
+</code></pre>
+
+<h2 id="propiedades-style">Propiedades Style</h2>
+
+<pre><code>// cambiamos las propiedades o los estilos de css
+const titulo = document.querySelector(".titulo");
+
+titulo.style.color = red;
+</code></pre>
+
+<h2 id="classlist---manipular-clases">classList - Manipular clases</h2>
+
+<pre><code>&lt;h1 class= "titulo"&gt;Elemento modificar &lt;/h1&gt;
+</code></pre>
+
+<pre><code>const titulo = querySelector(".titulo");
+
+titulo.classList.add("grande") //Añadimos una clase
+
+titulo.classList.remove("grande") //Eliminamos la clase
+</code></pre>
+
+<p><img src="add().PNG" alt="add().PNG"></p>
+
+<pre><code>              1      2      3     4
+&lt;h1 class= "titulo grande rojo circular"&gt;podemos tener varias clases &lt;/h1&gt;
+</code></pre>
+
+<pre><code>const titulo = querySelector(".titulo");
+
+let valor = titulo.classList.item(1) //acedemos a la primera clase
+
+let valor = titulo.classList.contains("grande") //verifica si esta el elemento
+
+titulo.classList.toggle("grande") //encaso de que la tenga la saca y en caso de que no la tenga lo agrega
+
+titulo.classList.toggle("grande", true) //en caso de que la tenga no la va a sacar
+
+titulo.classList.toggle("grande", false) //la va a sacar siempre apesar de que la tenga 
+
+titulo.classList.remplace("grande", "chico") //reemplaza la clase grande por la clase chico
+</code></pre>
+
+<h2 id="createelement">createElement()</h2>
+
+<pre><code>// Crear un nuevo elemento
+const nuevoParrafo = document.createElement('p')
+const nuevaImagen = document.createElement('img')
+const nuevoBoton = document.createElement('button')
+
+// Configurar el elemento
+nuevoParrafo.textContent = 'Este es un párrafo creado con JavaScript'
+nuevoParrafo.classList.add('parrafo-dinamico')
+
+nuevaImagen.src = 'imagen.jpg'
+nuevaImagen.alt = 'Descripción de la imagen'
+
+nuevoBoton.textContent = 'Click me'
+nuevoBoton.classList.add('btn', 'btn-primary')
+</code></pre>
+
+<p><img src="createdocumentfragment.PNG" alt="createdocumentfragment.PNG"></p>
+
+<h2 id="appendchild---añadir-al-final">appendChild() - Añadir al final</h2>
+
+<pre><code>const contenedor = document.querySelector('#contenedor')
+const lista = document.querySelector('#mi-lista')
+
+// Añadir al final del contenedor
+contenedor.appendChild(nuevoParrafo)
+contenedor.appendChild(nuevaImagen)
+
+// Crear y añadir un elemento de lista
+const nuevoItem = document.createElement('li')
+nuevoItem.textContent = 'Nuevo elemento de lista'
+lista.appendChild(nuevoItem)
+</code></pre>
+
+<h2 id="firstchild-lastchild-firstelementchild-lastelementchild-childnodes-children">firstChild, lastChild, firstElementChild, lastElementChild, childNodes, children</h2>
+
+<p>Devuelve el primer nodo hijo (puede ser un nodo de texto, un comentario o un elemento).</p>
+
+<pre><code>&lt;div id="caja"&gt;
+Hola
+&lt;p&gt;Texto&lt;/p&gt;
+&lt;span&gt;Un span&lt;/span&gt;
+&lt;p&gt;Segundo párrafo&lt;/p&gt;
+&lt;/div&gt;
+</code></pre>
+
+<pre><code>const caja = document.getElementById("caja");
+console.log(caja.firstChild);  // Nodo de texto "Hola\n  "
+
+
+//Devuelve el último nodo hijo (también puede ser texto, comentario o elemento).
+console.log(caja.lastChild);  // &lt;p&gt;Texto&lt;/p&gt;
+
+
+//Devuelve el primer hijo que es un ELEMENTO, ignorando nodos de texto/comentarios.
+console.log(caja.firstElementChild);  // &lt;p&gt;Texto&lt;/p&gt;
+
+
+//Devuelve el último hijo que es un ELEMENTO.
+console.log(caja.lastElementChild);  // &lt;p&gt;segundo parrafo&lt;/p&gt;
+
+
+//Devuelve una NodeList con todos los nodos hijos (texto, comentarios, elementos).
+console.log(caja.childNodes); 
+// NodeList(5) [#text "Hola ", &lt;p&gt;, #text "\n  ", &lt;span&gt;, &lt;p&gt;]
+
+
+//Devuelve un HTMLCollection con solo los elementos hijos (ignora texto/comentarios). solo las etiquetas
+console.log(caja.children); 
+// HTMLCollection(3) [&lt;p&gt;, &lt;span&gt;, &lt;p&gt;]
+</code></pre>
+
+<h2 id="replacechildnewchild-oldchild">replaceChild(newChild, oldChild)</h2>
+
+<p>Reemplaza un nodo hijo por otro.</p>
+
+<p>Recibe dos argumentos: el nuevo nodo y el hijo que se quiere reemplazar.</p>
+
+<pre><code>&lt;div id="caja"&gt;
+  &lt;p&gt;Texto antiguo&lt;/p&gt;
+&lt;/div&gt;
+</code></pre>
+
+<pre><code>const caja = document.getElementById("caja");
+
+// Crear nuevo elemento
+const nuevoParrafo = document.createElement("p");
+nuevoParrafo.textContent = "Texto nuevo";
+
+// Reemplazar
+caja.replaceChild(nuevoParrafo, caja.firstElementChild);
+
+console.log(caja.innerHTML); // &lt;p&gt;Texto nuevo&lt;/p&gt;
+</code></pre>
+
+<h2 id="haschildnodes">hasChildNodes()</h2>
+
+<p>Devuelve un booleano (true o false).</p>
+
+<p>Sirve para verificar si un nodo tiene hijos (cualquier tipo de nodo: texto, comentarios o elementos).</p>
+
+<pre><code>&lt;div id="caja"&gt;
+  &lt;p&gt;Hola&lt;/p&gt;
+&lt;/div&gt;
+</code></pre>
+
+<pre><code>const caja = document.getElementById("caja");
+
+console.log(caja.hasChildNodes()); 
+// true, porque tiene un &lt;p&gt;
+</code></pre>
+
+<h2 id="parentelement">parentElement</h2>
+
+<pre><code>&lt;div id="caja"&gt;
+  &lt;p id="parrafo"&gt;Hola&lt;/p&gt;
+&lt;/div&gt;
+</code></pre>
+
+<pre><code>const parrafo = document.getElementById("parrafo");
+
+console.log(parrafo.parentElement); 
+// &lt;div id="caja"&gt; ... &lt;/div&gt;
+</code></pre>
+
+<h2 id="nextsibling">nextSibling</h2>
+
+<pre><code>&lt;div&gt;
+  &lt;p id="p1"&gt;Uno&lt;/p&gt;
+  Texto extra
+  &lt;p id="p2"&gt;Dos&lt;/p&gt;
+&lt;/div&gt;
+</code></pre>
+
+<pre><code>const p1 = document.getElementById("p1");
+
+    //devuelve cualquier nodo (incluye texto)
+
+//Devuelve el siguiente nodo hermano (puede ser texto, comentario o elemento).
+console.log(p1.nextSibling); 
+// #text "  Texto extra  "
+
+
+//Devuelve el nodo hermano anterior (también puede ser texto/comentario/elemento).
+const p2 = document.getElementById("p2");
+console.log(p2.previousSibling); 
+// #text "  Texto extra  "
+
+
+    //devulven el contenido con las etiquetas html
+
+//Devuelve el siguiente hermano que es un ELEMENTO, ignorando texto/comentarios.
+console.log(p1.nextElementSibling); 
+// &lt;p id="p2"&gt;Dos&lt;/p&gt;
+
+
+//Devuelve el hermano anterior que es un ELEMENTO.
+console.log(p2.previousElementSibling); 
+// &lt;p id="p1"&gt;Uno&lt;/p&gt;
+</code></pre>
+
+<h2 id="closest">closest</h2>
+
+<pre><code>&lt;div class="card"&gt;
+  &lt;div class="contenido"&gt;
+    &lt;p id="texto"&gt;Hola mundo&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
+
+<pre><code>const texto = document.getElementById("texto");
+
+//busca el elemento que tenga la clase card. mas cercana busca el elemento adcendente arriba
+console.log(texto.closest(".card"));
+// &lt;div class="card"&gt; ... &lt;/div&gt;
+</code></pre>
+
+<h2 id="insertbefore---insertar-en-posición-específica">insertBefore() - Insertar en posición específica</h2>
+
+<pre><code>const lista = document.querySelector('#lista')
+const primerItem = lista.querySelector('li')
+
+const nuevoItem = document.createElement('li')
+nuevoItem.textContent = 'Insertado al principio'
+
+// Insertar antes del primer elemento
+lista.insertBefore(nuevoItem, primerItem)
+
+// Insertar antes de null = insertar al final (como appendChild)
+lista.insertBefore(otroItem, null)
+</code></pre>
+
+<h2 id="insertadjacenthtml---insertar-html-en-posiciones-específicas">insertAdjacentHTML() - Insertar HTML en posiciones específicas</h2>
+
+<pre><code>const elemento = document.querySelector('#elemento')
+
+// beforebegin: antes del elemento
+elemento.insertAdjacentHTML('beforebegin', '&lt;p&gt;Antes del elemento&lt;/p&gt;')
+
+// afterbegin: al principio del contenido del elemento
+elemento.insertAdjacentHTML('afterbegin', '&lt;span&gt;Al principio&lt;/span&gt;')
+
+// beforeend: al final del contenido del elemento
+elemento.insertAdjacentHTML('beforeend', '&lt;span&gt;Al final&lt;/span&gt;')
+
+// afterend: después del elemento
+elemento.insertAdjacentHTML('afterend', '&lt;p&gt;Después del elemento&lt;/p&gt;')
+</code></pre>
+
+<h2 id="eliminar-elementos">Eliminar elementos</h2>
+
+<h3 id="remove---eliminar-el-elemento">remove() - Eliminar el elemento</h3>
+
+<pre><code>const elemento = document.querySelector('#elemento-a-eliminar')
+
+// Eliminar el elemento completamente
+elemento.remove()
+</code></pre>
+
+<h3 id="removechild---eliminar-hijo">removeChild() - Eliminar hijo</h3>
+
+<pre><code>const contenedor = document.querySelector('#contenedor')
+const elementoAEliminar = document.querySelector('#hijo-a-eliminar')
+
+// Eliminar un hijo específico
+contenedor.removeChild(elementoAEliminar)
+</code></pre>
+
+<pre><code>&lt;div id="caja"&gt;
+  &lt;p&gt;Primer párrafo&lt;/p&gt;
+  &lt;p&gt;Segundo párrafo&lt;/p&gt;
+&lt;/div&gt;
+</code></pre>
+
+<pre><code>const caja = document.getElementById("caja");
+
+// Eliminar el primer &lt;p&gt;
+caja.removeChild(caja.firstElementChild);
+
+console.log(caja.innerHTML); // &lt;p&gt;Segundo párrafo&lt;/p&gt;
+</code></pre>
+
+<h1 id="resumen">Resumen</h1>
+
+<ul class="ul">
+<li>textContent: Para modificar solo texto (más seguro)</li>
+<li>innerHTML: Para modificar HTML completo (cuidado con la seguridad)</li>
+<li>setAttribute()/getAttribute(): Para manipular atributos</li>
+<li>classList: Para trabajar con clases CSS (mejor práctica)</li>
+<li>createElement(): Para crear nuevos elementos</li>
+<li>appendChild(): Para añadir elementos al DOM</li>
+<li>remove(): Para eliminar elementos</li>
+</ul>
+
+</div>
+
+</body>
+</html>

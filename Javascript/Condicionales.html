@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Condicionales - Documentación JavaScript</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<div class="sidebar">
+  <h3>Índice</h3>
+  <ul>
+    <li><a href="#inicio-condicionales">Inicio Condicionales</a></li>
+    <li><a href="#condicional-if">Condicional if</a></li>
+    <li><a href="#condicional-else-if">Condicional else if</a></li>
+    <li><a href="#condicional-else">Condicional else</a></li>
+    <li><a href="#la-importancia-de-las-llaves">La importancia de las llaves</a></li>
+    <li><a href="#operador-condicional-ternario">Operador condicional (ternario)</a></li>
+    <li><a href="#default-si-lo-anterior-no-se-cumple-y-si-el-valor-no-es-igual-a-nada-de-lo-anterior">default</a></li>
+  </ul>
+</div>
+
+<div class="content">
+
+<h2 id="inicio-condicionales">Condionales</h2>
+
+<h2 id="condicional-if">Condicional if</h2>
+
+<p>Es un bloque de código que se ejecuta sólo si se cumple una condición. usamos la palabra reservada if para crear un bloque condicional</p>
+
+<pre><code>let edad = 25
+
+if (edad &gt; 17) {
+    console.log('Usuario mayor de edad')
+}
+</code></pre>
+
+<h2 id="condicional-else-if">Condicional else if</h2>
+
+<p>podemos utilizar la palabra clave else if para comprobar más de una condición</p>
+
+<pre><code>let edad = 25
+
+if (edad &gt; 17) {
+    console.log('Usuario mayor de edad')
+} else if (edad &gt; 13) {
+    console.log('Usuario necesita estar acompañado de sus padres')
+} else {
+    console.log('Usuario menor de edad')
+}
+</code></pre>
+
+<h2 id="condicional-else">Condicional else</h2>
+
+<p>Es posible utilizar la palabra clave else para ejecutar un bloque de código diferente si la condición es falsa</p>
+
+<pre><code>let edad = 25
+
+if (edad &gt; 17) {
+    console.log('Usuario mayor de edad')
+} else {
+    console.log('Usuario menor de edad')
+}
+</code></pre>
+
+<p>Una tecnica muy interesante es guardar el resultado de la condición en una variable, para que tus condiciones sean mucho más legibles.</p>
+
+<pre><code>const edad = 17
+const tieneCarnet = true
+const puedeConducir = edad &gt;= 18 &amp;&amp; tieneCarnet
+
+if (puedeConducir) {
+  console.log('Puedes conducir')
+} else {
+  console.log('No puedes conducir')
+}
+</code></pre>
+
+<h4 id="la-importancia-de-las-llaves">La importancia de las llaves</h4>
+
+<p>las llaves {} no siempre son obligatorios. Si el bloque de código sólo tiene una línea, puedes omitir las llaves</p>
+
+<pre><code>const edad = 17
+
+if (edad &gt;= 18) console.log('Eres mayor de edad')
+else console.log('Eres menor de edad')
+</code></pre>
+
+<p>También lo puedes escribir en la misma línea separando las sentencias con punto y coma ;</p>
+
+<pre><code>const edad = 18
+if (edad &gt;= 18) console.log('Eres mayor de edad'); else console.log('Eres menor de edad')
+</code></pre>
+
+<h2 id="operador-condicional-ternario">Operador condicional (ternario)</h2>
+
+<pre><code>// si es verdadera entonces devuelve true , de lo contrario false.
+let accessAllowed = (age &gt; 18) ? true : false;
+
+//Tambien puede actuar como if else y else
+let age = prompt('¿edad?', 18);
+
+let message = (age &lt; 3) ? '¡Hola, bebé!' :
+  (age &lt; 18) ? '¡Hola!' :
+  (age &lt; 100) ? '¡Felicidades!' :
+  '¡Qué edad tan inusual!';
+
+alert( message );
+</code></pre>
+
+<h4 id="default-si-lo-anterior-no-se-cumple-y-si-el-valor-no-es-igual-a-nada-de-lo-anterior">**default** si lo anterior no se cumple y si el valor no es igual a nada de lo anterior</h4>
+
+<pre><code>default:
+    alert("no es ninguna")
+</code></pre>
+
+</div>
+
+</body>
+</html>

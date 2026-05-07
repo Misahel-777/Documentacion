@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Transformar Arrays - Documentación JavaScript</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<div class="sidebar">
+  <h3>Índice</h3>
+  <ul>
+    <li><a href="#inicio-transformar-arrays">Inicio Transformar Arrays</a></li>
+    <li><a href="#filter-un-nuevo-array-con-los-elementos-que-cumplan-una-condición">filter: Un nuevo Array con los elementos que cumplan una condición</a></li>
+    <li><a href="#map-un-nuevo-array-con-los-elementos-transformados">map: Un nuevo Array con los elementos transformados</a></li>
+    <li><a href="#reduce-un-único-valor-a-partir-de-un-array">reduce: Un único valor a partir de un array</a></li>
+  </ul>
+</div>
+
+<div class="content">
+
+  <h2 id="inicio-transformar-arrays">Transformar Arrays</h2>
+
+<h4>Ya hemos visto cómo podemos crear arrays, modificarlos y buscar en ellos. Ahora vamos a ver cómo podemos transformarlos. Esto es, cómo podemos crear nuevos arrays a partir de los que ya tenemos.</h4>
+
+<h2 id="filter-un-nuevo-array-con-los-elementos-que-cumplan-una-condición">filter: Un nuevo Array con los elementos que cumplan una condición</h2>
+
+<p>Devuelve un nuevo array con los elementos que cumplan una condición o que se han modificado.</p>
+
+<pre><code>const numbers = [1, 2, 3, 4, 5, 6, 7]
+
+const evenNumbers = numbers.filter(function (number) {
+  return number % 2 === 0
+})
+
+console.log(evenNumbers) // [2, 4, 6]
+</code></pre>
+
+<p>O quedarnos con todas las cadenas de texto que tengan la letra a:</p>
+
+<pre><code>const strings = ['hola', 'adiós', 'casa', 'coche', 'perro', 'gato']
+
+// en las cadenas de texto podemos usar el método `includes`
+// para saber si una cadena contiene otra:
+const stringsWithA = strings.filter(string =&gt; string.includes('a'))
+
+console.log(stringsWithA) // ['hola', 'adiós', 'casa', 'gato']
+</code></pre>
+
+<h2 id="map-un-nuevo-array-con-los-elementos-transformados">map: Un nuevo Array con los elementos transformados</h2>
+
+<p>crea un nuevo array de la misma longitud que el original, pero con los elementos transformados por una función que le pasamos como parámetro. Así que la función recibirá cada elemento del array y tendremos que devolver el elemento transformado.</p>
+
+<pre><code>const numbers = [1, 2, 3]
+
+const doubleNumbers = numbers.map((number) =&gt; {
+  return number * 2
+})
+
+console.log(doubleNumbers) // [2, 4, 6]
+
+// Crea un nuevo array aplicando una función a cada elemento. Devuelve ese nuevo array, sin modificar el original.
+</code></pre>
+
+<p>O podríamos crear un array con la longitud de cada cadena de texto de un array de cadenas:</p>
+
+<pre><code>const strings = ['hola', 'javascript', 'midu', 'programación']
+
+const stringsLength = strings.map((string) =&gt; string.length)
+
+console.log(stringsLength) // [4, 10, 4, 12]
+</code></pre>
+
+<h2 id="reduce-un-único-valor-a-partir-de-un-array">reduce: Un único valor a partir de un array</h2>
+
+<p>Recibe dos parámetros: una función que se ejecutará por cada elemento y un valor inicial, opcional, que será donde podremos acumular los valores.</p>
+
+<p>El primer parámetro de reduce, que es la función que se ejecutará por cada elemento, recibe tres parámetros:</p>
+
+<ul class="ul">
+<li>El acumulador: el valor que se va a ir acumulando en cada iteración</li>
+<li>El elemento actual: el elemento del Array que estamos iterando en ese momento.</li>
+<li>El índice: la posición del elemento actual en el Array.</li>
+</ul>
+
+<p>Y debe devolver el valor que se va a acumular en cada iteración.</p>
+
+<p>Un caso de uso muy típico de reduce es sumar todos los elementos de un Array</p>
+
+<pre><code>const numeros = [2, 4, 6, 8];
+
+const suma = numeros.reduce((acum, num) =&gt; acum + num, 0); //num hace referencia a cada uno de los objetos que va recorriendo y Acum va hacer el valor inicial, que a hacer 0 cualquier numero que le pongamos
+
+console.log(suma); // 20
+
+Iteraciones:
+
+0 + 2 = 2
+
+2 + 4 = 6
+
+6 + 6 = 12
+
+12 + 8 = 20
+
+const palabras = ["Hola", "cómo", "estás?"];
+
+const frase = palabras.reduce((acum, palabra) =&gt; acum + " " + palabra);
+
+console.log(frase); // "Hola cómo estás?"
+</code></pre>
+
+</div>
+
+</body>
+</html>

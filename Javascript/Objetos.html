@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Objetos - Documentación JavaScript</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<div class="sidebar">
+  <h3>Índice</h3>
+  <ul>
+    <li><a href="#inicio-objetos">Inicio Objetos</a></li>
+    <li><a href="#declaración-y-asignación-de-objetos">Declaración y asignación de objetos</a></li>
+    <li><a href="#acceder-a-propiedades-y-métodos-de-un-objeto">Acceder a propiedades y métodos de un objeto</a></li>
+    <li><a href="#añadir-y-modificar-propiedades-de-un-objeto">Añadir y modificar propiedades de un objeto</a></li>
+    <li><a href="#eliminar-propiedades-de-un-objeto">Eliminar propiedades de un objeto</a></li>
+    <li><a href="#atajo-al-crear-un-objeto">Atajo al crear un objeto</a></li>
+    <li><a href="#destructuración-el-atajo-al-recuperar-propiedades">Destructuración: el atajo al recuperar propiedades</a></li>
+    <li><a href="#renombrar-variables-y-valores-por-defecto">Renombrar variables y valores por defecto</a></li>
+    <li><a href="#objetos-anidados-y-atajo">Objetos anidados y atajo</a></li>
+  </ul>
+</div>
+
+<div class="content">
+
+  <h2 id="inicio-objetos">Objetos</h2>
+
+<h4>Los objetos en JavaScript son una colección de propiedades y métodos que definen un elemento a través de una clave y un valor.</h4>
+
+<h2 id="declaración-y-asignación-de-objetos">Declaración y asignación de objetos</h2>
+
+<p>Para declarar un objeto usamos las llaves {} y dentro las propiedades y métodos separados por comas ,. Cada propiedad o método se define con una clave y un valor separados por dos puntos :</p>
+
+<pre><code>let personaje = {
+    nombre: "tanjiro",
+    anime: "demon slayer",
+    edad: "16",
+}
+
+console.log(personaje);
+console.log(personaje.nombre); //adcedenos a una propiedad
+console.log(personaje ['anime']); //adcedemos a las propiedades de un objeto
+
+CAMBIANDO UNA PROPIEDAD
+personaje.edad = 13;
+
+let llave = 'edad';
+personaje[llave] = 16;
+
+ELIMINANDO UNA PROPIEDAD
+delete personaje.anime; //nombramos el objeto y su propiedad
+
+console.log(personaje)
+</code></pre>
+
+<h2 id="acceder-a-propiedades-y-métodos-de-un-objeto">Acceder a propiedades y métodos de un objeto</h2>
+
+<p>Para acceder a las propiedades y métodos de un objeto usamos el punto . y el nombre de la propiedad o método.</p>
+
+<pre><code>const persona = { name: 'Dani' }
+console.log(persona.name) // Dani
+</code></pre>
+
+<p>Puedes usar variables para acceder a las propiedades y métodos de un objeto. Para ello, tienes que usar la notificación por corchetes [].</p>
+
+<pre><code>const persona = { name: 'Dani' }
+let property = 'name'
+
+console.log(persona[property]) // -&gt; Dani
+</code></pre>
+
+<p>También necesitas usar los corchetes si la clave de la propiedad o método tiene espacios o caracteres especiales.</p>
+
+<pre><code>const persona = { 'full name': 'Dani' }
+
+console.log(persona['full name']) // -&gt; Dani
+
+// ❌ no puedes hacer esto
+// persona.full name
+</code></pre>
+
+<p>Igual que las propiedades, puedes acceder a los métodos de un objeto usando cualquiera de las dos formas anteriormente comentadas:</p>
+
+<pre><code>const persona = {
+  name: 'Dani',
+  walk: function () {
+    console.log('Estoy caminando')
+  }
+}
+
+persona.walk() // -&gt; Estoy caminando
+
+let method = 'walk'
+persona[method]() // -&gt; Estoy caminando
+
+// persona[method]() parece un poco raro, pero si lo separas parte por parte, verás que tiene sentido. persona es el objeto. Accedemos a la propiedad method del objeto persona con persona[method]. Y, finalmente, ejecutamos la función con persona[method](). Es decir, estamos ejecutando persona.walk().
+</code></pre>
+
+<h2 id="añadir-y-modificar-propiedades-de-un-objeto">Añadir y modificar propiedades de un objeto</h2>
+
+<p>Igual que podemos acceder a las propiedades de un objeto, podemos añadir nuevas propiedades o modificar las existentes.</p>
+
+<pre><code>const persona = { name: 'Dani' }
+
+persona.age = 30
+
+console.log(persona) // -&gt; { name: 'Dani', age: 30 }
+</code></pre>
+
+<p>En el código estamos modificando el objeto persona añadiendo la propiedad age con el valor 30.</p>
+
+<h2 id="eliminar-propiedades-de-un-objeto">Eliminar propiedades de un objeto</h2>
+
+<p>Para eliminar una propiedad de un objeto usamos la palabra reservada delete.</p>
+
+<pre><code>const persona = { name: 'Dani', age: 18 }
+
+delete persona.age
+
+console.log(persona) // -&gt; { name: 'Dani' }
+</code></pre>
+
+<h2 id="atajo-al-crear-un-objeto">Atajo al crear un objeto</h2>
+
+<p>En este caso, podemos usar un atajo para crear el objeto. Si la propiedad y la variable tienen el mismo nombre, podemos omitir el valor y dejar solo el nombre de la propiedad.</p>
+
+<pre><code>const name = 'Spidey'
+const universe = 42
+
+const spiderman = {
+  name, // &lt;- automáticamente asigna el valor de la variable name
+  universe, // &lt;- automáticamente asigna el valor de la variable universe
+  powers: ['web', 'invisibility', 'spider-sense']
+}
+</code></pre>
+
+<p>Fíjate que si tuvieramos powers fuera del objeto, podríamos crear el objeto en la misma línea:</p>
+
+<pre><code>const name = 'Spidey'
+const universe = 42
+const powers = ['web', 'invisibility', 'spider-sense']
+
+const spiderman = { name, universe, powers }
+</code></pre>
+
+<h2 id="destructuración-el-atajo-al-recuperar-propiedades">Destructuración: el atajo al recuperar propiedades</h2>
+
+<p>En la anterior clase hemos visto que para recuperar una propiedad de un objeto podemos usar la notación de corchetes o la notación de punto:</p>
+
+<pre><code>const spiderman = {
+  name: 'Spidey',
+  universe: 42,
+  powers: ['web', 'invisibility', 'spider-sense']
+}
+
+console.log(spiderman['name']) // Spidey
+console.log(spiderman.name) // Spidey
+</code></pre>
+
+<p>A veces queremos recuperar el valor de la propiedad y guardarlo en una variable, para usarlo más adelante. Haríamos algo así:</p>
+
+<pre><code>const universe = spiderman.universe
+console.log(universe) // 42
+
+const powers = spiderman['powers'][1]
+console.log(powers) // 'invisibility'
+
+// spiderman['powers'][1] de nuevo puede parecer un poco confuso, pero hay que separarlo en partes. spiderman es el objeto. Accedemos a la propiedad powers y como es un array, podemos acceder a su segundo elemento con [1]. Y ahí está el valor que queremos: invisibility.
+</code></pre>
+
+<p>A la hora de acceder a las propiedades existe un atajo llamado desestructuración.</p>
+
+<p>Lo importante es que tengamos en cuenta que la variable que se creará tendrá el mismo nombre que la propiedad que estamos recuperando.</p>
+
+<pre><code>const { universe } = spiderman
+console.log(universe) // 42
+</code></pre>
+
+<p>Además, puedes recuperar tantas propiedades como quieras, separándolas por comas.</p>
+
+<pre><code>const { universe, name, powers } = spiderman
+console.log(universe) // 42
+console.log(name) // 'Spidey'
+console.log(powers) // ['web', 'invisibility', 'spider-sense']
+</code></pre>
+
+<h2 id="renombrar-variables-y-valores-por-defecto">Renombrar variables y valores por defecto</h2>
+
+<p>Si quieres que la variable que se crea tenga un nombre diferente al de la propiedad, puedes hacerlo así:</p>
+
+<pre><code>const { universe: universeNumber } = spiderman
+console.log(universeNumber) // 42
+</code></pre>
+
+<p>Lo que estamos haciendo es recuperar la propiedad universe pero crear la constante con el nombre universeNumber.</p>
+
+<p>Si la propiedad no existe, podemos asignarle un valor por defecto:</p>
+
+<pre><code>const { name, isAvenger = false } = spiderman
+console.log(name) // 'Spidey'
+console.log(isAvenger) // false
+</code></pre>
+
+<p>El objeto que hemos creado antes no tenía la propiedad isAvenger, pero al recuperarla le hemos asignado un valor por defecto de false. Si no le hubiéramos asignado un valor por defecto, la variable isAvenger sería undefined.</p>
+
+<p>Así que si recuperamos una propiedad que no existe, la variable que se creará tendrá el valor por defecto que le hayamos asignado. Y lo hacemos usando el operador =.</p>
+
+<h2 id="objetos-anidados-y-atajo">Objetos anidados y atajo</h2>
+
+<p>Ya sabemos que podemos tener un objeto dentro de un objeto:</p>
+
+<pre><code>const spiderman = {
+  name: 'Spidey',
+  universe: 42,
+  powers: ['web', 'invisibility', 'spider-sense'],
+  partner: {
+    name: 'Mary Jane',
+    universe: 42,
+    powers: ['red hair', 'blue eyes']
+  }
+}
+</code></pre>
+
+<p>Para acceder a las propiedades de un objeto anidado, podemos usar la notación de corchetes o la notación de punto:</p>
+
+<pre><code>console.log(spiderman.partner.name) // 'Mary Jane'
+console.log(spiderman['partner']['name']) // 'Mary Jane'
+</code></pre>
+
+<p>Si queremos recuperar la propiedad name del objeto partner y guardarla en una variable, podemos hacerlo así:</p>
+
+<pre><code>const { partner } = spiderman
+const { name } = partner
+console.log(name) // 'Mary Jane'
+</code></pre>
+
+<p>Pero también podemos hacerlo en una sola línea:</p>
+
+<pre><code>const {
+  partner: { name }
+} = spiderman
+console.log(name) // 'Mary Jane'
+</code></pre>
+
+<p>Lo que estamos haciendo es: del objeto spiderman extrae la propiedad partner, y de esta, extrae la propiedad name. Como resultado sólo crearemos la variable name con el valor 'Mary Jane'.</p>
+
+</div>
+
+</body>
+</html>

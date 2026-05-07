@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Métodos de arrays - Documentación JavaScript</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<div class="sidebar">
+  <h3>Índice</h3>
+  <ul>
+    <li><a href="#inicio-métodos-de-arrays">Inicio Métodos de arrays</a></li>
+    <li><a href="#length">.length</a></li>
+    <li><a href="#push">push()</a></li>
+    <li><a href="#pop">.pop()</a></li>
+    <li><a href="#shift">.shift()</a></li>
+    <li><a href="#unshift">.unshift()</a></li>
+    <li><a href="#concatenar-arrays">Concatenar arrays</a></li>
+  </ul>
+</div>
+
+<div class="content">
+
+  <h2 id="inicio-métodos-de-arrays">Métodos de arrays</h2>
+
+<h4>Cuando trabajamos con colecciones de elementos, vamos a querer hacer cosas con ellos. Por ejemplo: añadir un elemento, eliminarlo, buscarlo, etc. Para ello, los arrays tienen una serie de métodos que nos permiten hacer estas operaciones:</h4>
+
+<h3 id="length">.length</h3>
+
+<p>Puedes conocer la longitud de una colección de elementos usando la propiedad:</p>
+
+<pre><code>const frutas = ["manzana", "pera", "plátano", "fresa"]
+console.log(frutas.length) // 4
+</code></pre>
+
+<p>También puedes cortar su longitud asignando un nuevo valor a la propiedad .length:</p>
+
+<pre><code>const frutas = ["manzana", "pera", "plátano", "fresa"]
+frutas.length = 2
+
+console.log(frutas) // ["manzana", "pera"]
+console.log(frutas.length) // 2
+</code></pre>
+
+<h3 id="push">push()</h3>
+
+<p>El método .push() nos permite añadir elemento al final de un array:</p>
+
+<pre><code>const frutas = ["plátano", "fresa"]
+frutas.push("naranja")
+console.log(frutas) // ["plátano", "fresa", "naranja"]
+</code></pre>
+
+<p>Además, el método .push() devuelve la nueva longitud del array:</p>
+
+<pre><code>const frutas = ["plátano", "fresa"]
+console.log(frutas.length) // 2
+
+const newLength = frutas.push("naranja")
+console.log(newLength) // 3
+console.log(frutas) // ["plátano", "fresa", "naranja"]
+</code></pre>
+
+<h3 id="pop">.pop()</h3>
+
+<p>El método .pop() elimina y devuelve el último elemento de un array:</p>
+
+<pre><code>const frutas = ["plátano", "fresa", "naranja"]
+const ultimaFruta = frutas.pop()
+
+console.log(frutas) // ["plátano", "fresa"]
+console.log(ultimaFruta) // "naranja"
+</code></pre>
+
+<h3 id="shift">.shift()</h3>
+
+<p>El método .shift() elimina y devuelve el primer elemento de un array. Es lo mismo que .pop(), pero con el primer elemento en lugar del último:</p>
+
+<pre><code>const frutas = ["plátano", "fresa", "naranja"]
+const primeraFruta = frutas.shift()
+
+console.log(frutas) // ["fresa", "naranja"]
+console.log(primeraFruta) // "plátano"
+</code></pre>
+
+<h3 id="unshift">.unshift()</h3>
+
+<p>El método .unshift() añade un elemento al principio de un array. Es lo mismo que .push(), pero con el primer elemento en lugar del último:</p>
+
+<pre><code>const frutas = ["plátano", "fresa", "naranja"]
+frutas.unshift("manzana")
+
+console.log(frutas) // ["manzana", "plátano", "fresa", "naranja"]
+</code></pre>
+
+<h2 id="concatenar-arrays">Concatenar arrays</h2>
+
+<p>Podemos concatenar dos arrays usando el método concat().</p>
+
+<pre><code>const numbers = [1, 2, 3]
+const numbers2 = [4, 5]
+
+const allNumbers = numbers.concat(numbers2)
+
+console.log(allNumbers) // [1, 2, 3, 4, 5]
+</code></pre>
+
+<p>Otra forma de concatenar arrays es usando el operador ... (spread operator). Este operador propaga los elementos de un array. Así que podríamos hacer lo siguiente:</p>
+
+<pre><code>const numbers = [1, 2, 3]
+const numbers2 = [4, 5]
+
+//                    1, 2, 3        4, 5                     
+const allNumbers = [...numbers, ...numbers2]
+
+console.log(allNumbers) // [1, 2, 3, 4, 5]
+</code></pre>
+
+</div>
+
+</body>
+</html>

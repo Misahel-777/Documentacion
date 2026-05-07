@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Funciones - Documentación JavaScript</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<div class="sidebar">
+  <h3>Índice</h3>
+  <ul>
+    <li><a href="#inicio-funciones">Inicio Funciones</a></li>
+    <li><a href="#devolviendo-un-resultado-return">Devolviendo un resultado (return)</a></li>
+    <li><a href="#function-expression">Function Expression</a></li>
+    <li><a href="#hoisting">Hoisting</a></li>
+    <li><a href="#el-método-arrayforeach">El método array.forEach()</a></li>
+    <li><a href="#funciones-flecha">Funciones flecha</a></li>
+    <li><a href="#return-implícito">Return implícito</a></li>
+    <li><a href="#funciones-constructoras-e-instancias">Funciones constructoras e instancias</a></li>
+    <li><a href="#qué-hace-la-palabra-new">¿Qué hace la palabra new?</a></li>
+    <li><a href="#la-propiedad-prototype">La propiedad prototype</a></li>
+    <li><a href="#clases">Clases</a></li>
+    <li><a href="#el-constructor">El constructor</a></li>
+    <li><a href="#herencia">Herencia</a></li>
+    <li><a href="#ejemplo-práctico-de-herencia">Ejemplo práctico de herencia</a></li>
+    <li><a href="#seter">Seter</a></li>
+    <li><a href="#geter">Geter</a></li>
+  </ul>
+</div>
+
+<div class="content">
+
+<h2 id="inicio-funciones">Funciones</h2>
+
+<p>Una función es un bloque de código que realiza una tarea específica cuando se llama.
+las funciones se pueden definir de varias maneras, pero la forma más común y básica es mediante la palabra clave function. Esta es tu primera función</p>
+
+<pre><code>function saludar() {
+  console.log('Hola Miguel')
+}
+</code></pre>
+
+<h3 id="devolviendo-un-resultado-return">Devolviendo un resultado (return)</h3>
+
+<p>Las funciones pueden devolver un resultado. Para ello, utilizamos la palabra reservada return y después el valor que queremos devolver</p>
+
+<pre><code>function suma(){
+    return 2 + 2;
+} 
+
+let resultado = suma ();
+console.log(resultado)
+                            //podemos llamarlo de las dos formas
+console.log(suma())
+</code></pre>
+
+<h2 id="function-expression">Function Expression</h2>
+
+<p>Una function expression es una función que se asigna a una variable</p>
+
+<pre><code>// esto es una function expression
+const sum = function (a, b) {
+  return a + b
+}
+
+// esto es una declaración de función
+function sum(a, b) {
+  return a + b
+}
+
+sum(1, 2) // 3
+
+//Con la function expression, a la función se asigna a la variable sum. Esto significa que podemos llamar a la función usando el nombre de la variable
+</code></pre>
+
+<h2 id="hoisting">Hoisting</h2>
+
+<p>Es un término que se usa para describir cómo JavaScript parece que mueve las declaraciones funciones al principio del código</p>
+
+<pre><code>sum(1, 2) // usamos la función y la declaramos luego
+
+// esto es una declaración de función
+function sum(a, b) {
+  return a + b
+}
+
+// En las function expression no se aplica el hoisting
+</code></pre>
+
+<p>Veremos como los propios arrays tienen un método .forEach que nos permite ejecutar una función para cada uno de los elementos del array.</p>
+
+<h2 id="el-método-arrayforeach">El método array.forEach()</h2>
+
+<p>Uno de esos métodos es array.forEach(), que nos permite ejecutar una function para cada uno de los elementos del array. Esta función recibe como parámetros el elemento que se está iterando en ese momento, el índice del elemento y el propio array</p>
+
+<pre><code>const numeros = [1, 2, 3, 4];
+
+numeros.forEach((num) =&gt; {
+  console.log(num * 2); // Imprime: 2, 4, 6, 8
+});
+
+console.log(numeros); // [1, 2, 3, 4] (el array original no cambia)
+
+// Algo importante es que array.forEach() no devuelve nada, por lo que no podemos asignar el resultado a una variable.
+</code></pre>
+
+<p>ForEach es una forma muy eficiente y legible de iterar sobre un array si no necesitas break y si no necesitas controlar manualmente el índice.</p>
+
+<h2 id="funciones-flecha">Funciones flecha</h2>
+
+<p>Las funciones flecha son una forma más concisa de crear funciones en JavaScript, y se han vuelto muy populares en los últimos años debido a su sintaxis simplificada.</p>
+
+<pre><code>const miFuncionFlecha = () =&gt; {
+  // código a ejecutar
+}
+</code></pre>
+
+<p>En lugar de la palabra clave function, utilizamos una flecha => para definir la función. También podemos omitir los paréntesis alrededor de los parámetros si solo tenemos uno.</p>
+
+<pre><code>const saludar = (nombre) =&gt; {
+  console.log('Hola ' + nombre)
+}
+</code></pre>
+
+<h3 id="return-implícito">Return implícito</h3>
+
+<p>podemos omitir las llaves {} y la palabra clave return para hacerla aún más corta. Esto se conoce como return implícito</p>
+
+<pre><code>// Declaración de función regular
+function sumar(a, b) {
+  return a + b
+}
+
+// Función flecha
+const sumarFlecha = (a, b) =&gt; {
+  return a + b
+}
+
+// Función flecha con return implícito
+const sumarFlecha = (a, b) =&gt; a + b
+</code></pre>
+
+<h2 id="funciones-constructoras-e-instancias">Funciones constructoras e instancias</h2>
+
+<p>Las funciones constructoras son funciones especiales que se usan para crear múltiples objetos con la misma estructura</p>
+
+<pre><code>// Función constructora (se escribe con mayúscula por convención)
+function Persona(nombre, edad) {
+  this.nombre = nombre
+  this.edad = edad
+}
+
+// Creamos instancias
+const ana = new Persona('Ana', 25)
+const carlos = new Persona('Carlos', 30)
+
+console.log(ana.nombre) // "Ana"
+console.log(carlos.nombre) // "Carlos"
+console.log(ana.edad) // 25
+console.log(carlos.edad) // 30
+
+// ¿Qué es el this? Es una referencia al objeto que se está creando. En este caso, this se refiere a la instancia de la persona que se está creando. hace referencia al nombre
+</code></pre>
+
+<h3 id="qué-hace-la-palabra-new">¿Qué hace la palabra new?</h3>
+
+<p>Cuando usas new con una función constructora, JavaScript hace 4 cosas automáticamente:</p>
+
+<pre><code>function Persona(nombre) {
+  // 1. Crea un objeto vacío: this = {}
+  // 2. Establece el prototipo: this.__proto__ = Persona.prototype
+  this.nombre = nombre
+  // 3. Ejecuta el código de la función
+  // 4. Retorna this automáticamente
+}
+
+const ana = new Persona('Ana')
+</code></pre>
+
+<h2 id="la-propiedad-prototype">La propiedad prototype</h2>
+
+<p>Todas las funciones constructoras tienen una propiedad especial llamada prototype. Aquí es donde ponemos los métodos que queremos que compartan todas las instancias.</p>
+
+<pre><code>function Coche(marca, modelo) {
+  this.marca = marca
+  this.modelo = modelo
+}
+
+// Añadimos métodos al prototype
+Coche.prototype.acelerar = function () {
+  console.log(`${this.marca} ${this.modelo} está acelerando`)
+}
+
+Coche.prototype.frenar = function () {
+  console.log(`${this.marca} ${this.modelo} está frenando`)
+}
+
+// Creamos instancias
+const coche1 = new Coche('Toyota', 'Corolla')
+const coche2 = new Coche('Honda', 'Civic')
+
+// Ambos pueden usar los métodos del prototype
+coche1.acelerar() // "Toyota Corolla está acelerando"
+coche2.frenar() // "Honda Civic está frenando"
+</code></pre>
+
+<h2 id="clases">Clases</h2>
+
+<p>No añaden nueva funcionalidad, solo hacen que el código sea más limpio y fácil de leer.</p>
+
+<pre><code>class Persona {
+  constructor(nombre, edad) {
+    this.nombre = nombre
+    this.edad = edad
+  }
+
+  saludar() {
+    console.log(`Hola, soy ${this.nombre}`)
+  }
+}
+</code></pre>
+
+<h3 id="el-constructor">El constructor</h3>
+
+<p>es un método especial que se ejecuta automáticamente cada vez que se crea una nueva instancia de la clase. Recibe los parámetros que se pasan al crear la instancia y se encarga de inicializar el objeto.</p>
+
+<pre><code>class Persona {
+  constructor(nombre, edad) {
+    this.nombre = nombre
+    this.edad = edad
+    console.log(`-&gt; Nueva persona: ${nombre} de ${edad} años`)
+  }
+}
+
+const ana = new Persona('Ana', 25)
+// -&gt; Nueva persona: Ana de 25 años
+
+const carlos = new Persona('Carlos', 30)
+// -&gt; Nueva persona: Carlos de 30 años
+</code></pre>
+
+<pre><code>class Animal {
+    // le pasamos los parametros que va a tener la clase
+    constructor(especie, edad, color) {
+        this.especie = especie //This es el objeto que vamos a crear, es ponerle nombre a los constructores
+        this.edad = edad
+        this.color = color
+        this.info = `Soy ${this.especie}, tengo ${this.edad} años y soy de color ${this.color}`
+    }
+    verInfo() { //creamos un metodo que nos imprimira this.info
+        document.write(this.info + "&lt;br&gt;")
+    }
+}
+
+// El new conecta con la clase animal
+let perro = new animal("perro", 5, "marron")
+
+perro.verInfo()
+</code></pre>
+
+<h2 id="herencia">Herencia</h2>
+
+<p>Agarra todo lo de la anterior clase y le agrega cosas nuevas.</p>
+
+<p>Heredamos <strong>constructor</strong> y le agregamos una nueva caracteristica, el <strong>super</strong> herederia el this</p>
+
+<pre><code>class Animal {
+  constructor(nombre) {
+    this.nombre = nombre
+  }
+
+  dormir() {
+    console.log(`${this.nombre} está durmiendo`)
+  }
+}
+
+class Perro extends Animal {
+  constructor(nombre, raza) {
+    super(nombre) // Llama al constructor del padre
+    this.raza = raza
+  }
+
+  ladrar() {
+    console.log(`${this.nombre} dice: ¡Guau!`)
+  }
+}
+
+const rex = new Perro('Rex', 'Labrador')
+rex.dormir() // "Rex está durmiendo" (heredado)
+rex.ladrar() // "Rex dice: ¡Guau!" (propio)
+// "super" se usa para llamar al constructor de la clase padre y también nos permite acceder a los métodos y propiedades de la clase padre
+</code></pre>
+
+<h2 id="ejemplo-práctico-de-herencia">Ejemplo práctico de herencia</h2>
+
+<pre><code>class Empleado {
+  constructor(nombre, salario) {
+    this.nombre = nombre
+    this.salario = salario
+  }
+
+  trabajar() {
+    console.log(`${this.nombre} está trabajando`)
+  }
+
+  cobrar() {
+    console.log(`${this.nombre} cobra ${this.salario}€`)
+  }
+}
+
+class Programador extends Empleado {
+  constructor(nombre, salario, lenguaje) {
+    super(nombre, salario) // Llama al constructor padre
+    this.lenguaje = lenguaje
+  }
+
+  // Sobrescribe el método del padre
+  trabajar() {
+    super.trabajar() // Llama al método padre
+    console.log(`Programando en ${this.lenguaje}`)
+  }
+
+  // Método propio
+  programar() {
+    console.log(`${this.nombre} está programando en ${this.lenguaje}`)
+  }
+}
+
+class Manager extends Empleado {
+  constructor(nombre, salario, equipo) {
+    super(nombre, salario)
+    this.equipo = equipo
+  }
+
+  trabajar() {
+    super.trabajar()
+    console.log(`Gestionando un equipo de ${this.equipo.length} personas`)
+  }
+
+  dirigir() {
+    console.log(`${this.nombre} está dirigiendo el equipo`)
+  }
+}
+
+const dev = new Programador('Ana', 45000, 'JavaScript')
+const jefe = new Manager('Carlos', 60000, ['Ana', 'Luis', 'María'])
+
+dev.trabajar()
+// "Ana está trabajando"
+// "Programando en JavaScript"
+
+jefe.trabajar()
+// "Carlos está trabajando"
+// "Gestionando un equipo de 3 personas"
+
+dev.cobrar() // "Ana cobra 45000€" (heredado)
+jefe.dirigir() // "Carlos está dirigiendo el equipo" (propio)
+</code></pre>
+
+<h2 id="seter">Seter</h2>
+
+<p>Estamos modificando el valor de una propiedad de una clase, el metodo se convierte en una propiedad en <strong>setRaza</strong> le decimos que nuevo nombre va a tener, en el objeto <strong>raza</strong>. Agrega nuevos valores</p>
+
+<pre><code>class Perro extends Animal {
+    constructor(especie, edad, color, raza){
+        super(especie,edad,color);
+        this.raza = null;
+    }
+    set setRaza(newName){ // SET, que vamos a modificar, en este caso vamos a cambiar el nombre
+        this.raza = newName
+    }
+}
+const perro = new Perro("perro", 5, "marron", "doberman")
+
+perro.setRaza = "Pedro"; //le decimos que nuevo nombre va a tener en el metodo setRaza, en vez de que tenga el nombre "doberman" ahora va a tener el nuevo nombre "Pedro"
+
+document.write(perro.raza) // estariamos llamando a this.raza = newName
+</code></pre>
+
+<h2 id="geter">Geter</h2>
+
+<p>Obtenemos el valor el resultado</p>
+
+<pre><code>class Perro extends Animal {
+    constructor(especie, edad, color, raza){
+        super(especie,edad,color);
+        this.raza = null;
+    }
+    set setRaza(newName){ // SET, que vamos a modificar
+        this.raza = newName
+    }
+
+    get getRaza(){
+        return this.raza //estariamos llamando a this.raza = newName
+    }
+}
+const perro = new Perro("perro", 5, "marron", "doberman")
+
+perro.setRaza = "Pedro";
+
+document.write(perro.getRaza) //solo estamos llamando a la nueva propiedad "Pedro"
+</code></pre>
+
+</div>
+
+</body>
+</html>

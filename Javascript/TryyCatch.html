@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>TryyCatch - Documentación JavaScript</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<div class="sidebar">
+  <h3>Índice</h3>
+  <ul>
+    <li><a href="#inicio-tryycatch">Inicio TryyCatch</a></li>
+    <li><a href="#cómo-funciona">¿Cómo funciona?</a></li>
+    <li><a href="#catch-sin-parámetro">catch sin parámetro</a></li>
+    <li><a href="#a-veces-no-hay-más-remedio-que-usar-trycatch">A veces no hay más remedio que usar try/catch</a></li>
+    <li><a href="#el-objeto-error">El objeto Error</a></li>
+    <li><a href="#propiedades-principales-del-objeto-error">Propiedades principales del objeto Error:</a></li>
+    <li><a href="#tipos-comunes-de-errores">Tipos comunes de errores</a></li>
+    <li><a href="#referenceerror">ReferenceError</a></li>
+    <li><a href="#typeerror">TypeError</a></li>
+    <li><a href="#syntaxerror">SyntaxError</a></li>
+  </ul>
+</div>
+
+<div class="content">
+
+  <h2 id="inicio-tryycatch">TryyCatch</h2>
+
+<h4>La estructura try/catch nos permite "intentar" ejecutar código que podría fallar y "capturar" cualquier error que ocurra:</h4>
+
+<pre><code>try {
+  // Código que podría generar un error
+  console.log("Intentando ejecutar código...")
+  console.log(variableQueNoExiste) // ❌ ReferenceError: variableQueNoExiste is not defined
+} catch (error) {
+  // Código que se ejecuta si hay un error
+  console.log("¡Ocurrió un error!", error.message)
+}
+
+console.log("El programa continúa ejecutándose") // ✅ Esta línea sí se ejecuta
+</code></pre>
+
+<h2 id="cómo-funciona">¿Cómo funciona?</h2>
+
+<ul class="ul">
+<li>try: JavaScript intenta ejecutar el código dentro del bloque try</li>
+<li>Si no hay errores, el bloque catch se omite</li>
+<li>Si hay un error, JavaScript inmediatamente salta al bloque catch</li>
+<li>El programa continúa después del bloque catch</li>
+</ul>
+
+<h2 id="catch-sin-parámetro">catch sin parámetro</h2>
+
+<p>Desde las últimas versiones de JavaScript, puedes omitir el parámetro error en el bloque catch:</p>
+
+<pre><code>try {
+  console.log(variableQueNoExiste) // ❌ ReferenceError: variableQueNoExiste is not defined
+} catch {
+  console.log("¡Ocurrió un error!")
+}
+// Esto es útil cuando no necesitas el error o cuando quieres manejar todos los errores de la misma manera. Pero ten en cuenta que si no usas el parámetro error, no podrás acceder a las propiedades del error, como error.name, error.message, error.stack, etc.
+</code></pre>
+
+<p>hay una alternativa mejor que puede ayudarte a controlar mejor el flujo de tu programa. Por ejemplo, imagina que quieres controlar si un programa divide por cero, puedes usar try/catch para ello...</p>
+
+<pre><code>function getLongitud(texto) {
+  try {
+    return texto.length
+  } catch (error) {
+    console.log("No es una cadena de texto")
+    return 0
+  }
+}
+</code></pre>
+
+<p><strong>es mejor evitar usar try/catch y usar if para comprobar posibles problemas antes de ejecutar el código.</strong></p>
+
+<h3 id="a-veces-no-hay-más-remedio-que-usar-trycatch">A veces no hay más remedio que usar try/catch</h3>
+
+<p>el trabajo de validación puede ser extenso y complicado de entender. Por lo que es posible que en estos casos sea mejor usar try/catch. Un ejemplo es cuando quieres transformar un objeto JSON a un objeto JavaScript:</p>
+
+<pre><code>const jsonString = '{"nombre": "Juan", "edad": 30}'
+const jsonInvalido = '{"nombre": "Juan", "edad":}'
+
+try {
+  const objeto = JSON.parse(jsonString)
+  console.log("JSON válido:", objeto)
+} catch (error) {
+  console.log("Error al parsear JSON:", error.message)
+}
+
+try {
+  const objeto2 = JSON.parse(jsonInvalido)
+  console.log("Este mensaje no se mostrará")
+} catch (error) {
+  console.log("JSON inválido detectado:", error.message)
+}
+</code></pre>
+
+<h2 id="el-objeto-error">El objeto Error</h2>
+
+<p>Cuando ocurre un error, JavaScript crea un objeto Error que contiene información útil.</p>
+
+<h3 id="propiedades-principales-del-objeto-error">Propiedades principales del objeto Error:</h3>
+
+<ul class="ul">
+<li>error.name: Tipo de error (ReferenceError, TypeError, etc.)</li>
+<li>error.message: Descripción del error</li>
+<li>error.stack: Rastro de la pila de llamadas (útil para debugging)</li>
+</ul>
+
+<h2 id="tipos-comunes-de-errores">Tipos comunes de errores</h2>
+
+<h3 id="referenceerror">ReferenceError</h3>
+
+<p>Estos errores se producen cuando se intenta acceder a una variable que no existe.</p>
+
+<pre><code>console.log(variableQueNoExiste) // ❌ ReferenceError: variableQueNoExiste is not defined
+</code></pre>
+
+<h3 id="typeerror">TypeError</h3>
+
+<p>Ocurre cuando intentas hacer una operación no permitida sobre un tipo de dato. cuando el valor existe pero lo usas de forma incorrecta. Normalmente se produce cuando intentas acceder a una propiedad de un valor que no es un objeto.</p>
+
+<pre><code>const nope = null
+nope.propiedad // ❌ TypeError: Cannot read properties of null (reading 'propiedad')
+</code></pre>
+
+<h3 id="syntaxerror">SyntaxError</h3>
+
+<p>Cuando la sintaxis de tu código es incorrecto o no lo comprende el motor de JavaScript, te lanzará un error de tipo SyntaxError.</p>
+
+<pre><code>// Falta una comilla
+const nombre = 'midu;
+
+// ❌ SyntaxError: Unterminated string constant.
+</code></pre>
+
+<p>Usa try/catch cuando:</p>
+
+<ul class="ul">
+<li>Trabajas con APIs externas</li>
+<li>Parseas JSON</li>
+<li>Accedes a propiedades que podrían no existir</li>
+<li>Realizas operaciones que pueden fallar por factores externos</li>
+</ul>
+
+</div>
+
+</body>
+</html>

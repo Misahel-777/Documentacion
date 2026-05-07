@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../style.css">
+  <title>async/await - Documentación JavaScript</title>
+</head>
+<body>
+
+<div class="sidebar">
+  <h3>Índice</h3>
+  <ul>
+    <li><a href="#inicio-async-await">Inicio async/await</a></li>
+    <li><a href="#qué-son-async-await">¿Qué son async/await?</a></li>
+    <li><a href="#características-importantes">Características Importantes</a></li>
+    <li><a href="#cuidado-con-las-operaciones-en-paralelo">Cuidado con las operaciones en paralelo</a></li>
+  </ul>
+</div>
+
+<div class="content">
+
+<h2 id="inicio-async-await">¿Qué son async/await?</h2>
+
+<ul class="ul">
+<li>async - declara que una función es asíncrona</li>
+<li>await - pausa la ejecución hasta que una Promise se resuelva</li>
+</ul>
+
+<p>Cuando decimos que await 'pausa la ejecución', es una simplificación muy útil. Lo que realmente sucede es más fascinante y es la clave del rendimiento de JavaScript. En lugar de bloquear todo el programa, await le dice al motor de JavaScript: "Ok, esta tarea va a tardar. Mientras espero, puedes salir de esta función y seguir ejecutando otro código". Una vez que la promesa se resuelve, el motor de JavaScript vuelve exactamente a este punto y continúa con el resto de la función.</p>
+
+<p>La estrategia para convertir una función con Promises a async/await es muy sencilla:</p>
+
+<ul class="ul">
+<li>async declara la función como asíncrona</li>
+<li>await pausa la ejecución hasta que la Promise se resuelva</li>
+<li>try/catch maneja los errores</li>
+</ul>
+
+<pre><code>// ✅ Con async/await (mucho más limpio)
+async function obtenerDatos() {
+  try {
+    const response = await fetch('/api/datos')
+    const datos = await response.json()
+    console.log(datos)
+    return datos
+  } catch (error) {
+    console.log('Error:', error)
+  }
+}
+</code></pre>
+
+<h3 id="características-importantes">Características Importantes</h3>
+
+<p>Una función async siempre devuelve una Promise</p>
+
+<pre><code>async function miFuncion() {
+  return 42;
+}
+
+console.log(miFuncion()) // Promise { &lt;pending&gt; }
+
+miFuncion().then(resultado =&gt; {
+  console.log(resultado)
+}) // 42
+
+// o con await
+const resultado = await miFuncion()
+console.log(resultado) // 42
+</code></pre>
+
+<p>Solo puedes usar await dentro de funciones async</p>
+
+<pre><code>function miFuncion() {
+  await new Promise(resolve =&gt; setTimeout(resolve, 1000))
+  return 42
+}
+
+miFuncion() // SyntaxError: await is only valid in async functions
+</code></pre>
+
+<h2 id="cuidado-con-las-operaciones-en-paralelo">Cuidado con las operaciones en paralelo</h2>
+
+<p>Un error muy común cuando empiezas con async/await es hacer que todo sea secuencial cuando podría ser paralelo.</p>
+
+<p>podemos usar Promise.all, que nos permite ejecutar varias Promises al mismo tiempo y esperar a que todas terminen. Esto hace que las llamadas se hagan al mismo tiempo, y el tiempo total es el tiempo de la llamada más larga.</p>
+
+<pre><code>async function cargarPerfilParalelo(userId) {
+  console.time('Perfil más rápido')
+  
+  // Iniciamos todas las operaciones al mismo tiempo
+  // y esperamos a que todas terminen
+  const [usuario, amigos, publicaciones] = await Promise.all([
+    obtenerInfoBasica(userId), // tarda 1 segundo
+    obtenerAmigos(userId),  // tarda 1 segundo
+    obtenerPublicaciones(userId) // tarda 2 segundos
+  ])
+  
+  console.timeEnd('Perfil más rápido')
+  // Tiempo total: 2 segundos
+  
+  return {
+    usuario,
+    amigos,
+    publicaciones
+  }
+}
+
+cargarPerfilParalelo(123).then(perfil =&gt; {
+  console.log('✅ Perfil cargado:', perfil.usuario.nombre)
+  console.log('👥 Amigos:', perfil.amigos.length)
+  console.log('📝 Publicaciones:', perfil.publicaciones.length)
+})
+</code></pre>
+
+</div>
+
+</body>
+</html>

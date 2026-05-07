@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Errores Personalizados - Documentación JavaScript</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<div class="sidebar">
+  <h3>Índice</h3>
+  <ul>
+    <li><a href="#inicio-errores-personalizados">Inicio Errores Personalizados</a></li>
+    <li><a href="#la-palabra-clave-throw">La palabra clave throw</a></li>
+    <li><a href="#tipos-de-errores-personalizados">Tipos de errores personalizados</a></li>
+    <li><a href="#para-terminar-con-los-errores-personalizados">Para terminar con los errores personalizados</a></li>
+  </ul>
+</div>
+
+<div class="content">
+
+<h2 id="inicio-errores-personalizados">Errores Personalizados</h2>
+
+<p>Los errores personalizados son errores que nosotros creamos y lanzamos intencionalmente cuando detectamos que algo no está bien en nuestro código. En lugar de dejar que JavaScript lance un error genérico, podemos crear errores más descriptivos.</p>
+
+<p>podemos crear y lanzar nuestros propios errores usando throw y new Error().</p>
+
+<pre><code>// En lugar de dejar que esto cause un error genérico:
+function dividir(a, b) {
+  return a / b // Si b es 0, devuelve Infinity (no es útil)
+}
+
+// Podemos lanzar un error personalizado:
+function dividir(a, b) {
+  if (b === 0) {
+    throw new Error("No se puede dividir por cero")
+  }
+  return a / b
+}
+</code></pre>
+
+<h2 id="la-palabra-clave-throw">La palabra clave throw</h2>
+
+<p>Es la palabra clave que usamos para lanzar (o "arrojar") un error. Cuando JavaScript encuentra throw, inmediatamente detiene la ejecución y busca el bloque catch más cercano.</p>
+
+<pre><code>function validarEdad(edad) {
+  if (edad &lt; 0) {
+    throw new Error("La edad no puede ser negativa")
+  }
+  
+  if (edad &gt; 150) {
+    throw new Error("La edad parece incorrecta")
+  }
+  
+  return edad
+}
+
+try {
+  console.log(validarEdad(25))  // 25
+  console.log(validarEdad(-5))  // ❌ Error: La edad no puede ser negativa
+  console.log(validarEdad(200)) // Esta línea nunca se ejecuta
+} catch (error) {
+  console.log("Error:", error.message)
+}
+</code></pre>
+
+<h2 id="tipos-de-errores-personalizados">Tipos de errores personalizados</h2>
+
+<p>Aunque new Error() es lo más común, también puedes crear diferentes tipos de errores:</p>
+
+<pre><code>// Error genérico
+throw new Error("Error general")
+
+// TypeError para errores de tipos
+throw new TypeError("Se esperaba un string, se recibió un number")
+
+// RangeError para valores fuera de rango
+throw new RangeError("El valor debe estar entre 1 y 100")
+
+// ReferenceError para referencias inválidas
+throw new ReferenceError("La variable no está definida")
+</code></pre>
+
+<h2 id="para-terminar-con-los-errores-personalizados">Para terminar con los errores personalizados</h2>
+
+<ul class="ul">
+<li>throw permite lanzar errores personalizados</li>
+<li>new Error() crea objetos de error con mensajes descriptivos</li>
+<li>Los errores personalizados hacen el código más robusto y fácil de debuggear</li>
+<li>Usa mensajes específicos que incluyan contexto y sugerencias</li>
+<li>Lanza errores para validaciones y estados inconsistentes, no para flujo normal</li>
+<li>Puedes crear clases de error personalizadas para casos complejos</li>
+</ul>
+
+</div>
+
+</body>
+</html>

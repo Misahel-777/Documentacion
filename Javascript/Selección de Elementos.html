@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Selección de Elementos - Documentación JavaScript</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<div class="sidebar">
+  <h3>Índice</h3>
+  <ul>
+    <li><a href="#inicio-selección-de-elementos">Inicio Selección de Elementos</a></li>
+    <li><a href="#el-objeto-document">El objeto document</a></li>
+    <li><a href="#métodos-de-selección">Métodos de Selección</a></li>
+    <li><a href="#1-queryselector---el-más-versátil">1. querySelector() - El más versátil</a></li>
+    <li><a href="#2-queryselectorall---seleccionar-múltiples-elementos">2. querySelectorAll() - Seleccionar múltiples elementos</a></li>
+    <li><a href="#3-getelementbyid---selección-por-id">3. getElementById() - Selección por ID</a></li>
+    <li><a href="#4-getelementsbyclassname---selección-por-clase">4. getElementsByClassName() - Selección por clase</a></li>
+    <li><a href="#5-getelementsbytagname---selección-por-etiqueta">5. getElementsByTagName() - Selección por etiqueta</a></li>
+  </ul>
+</div>
+
+<div class="content">
+
+  <h2 id="inicio-selección-de-elementos">Selección de Elementos</h2>
+
+<h4>son todos los elementos que nos permitiran obtener los elementos o grupo de elementos que querramos seleccionar</h4>
+
+<h2 id="el-objeto-document">El objeto document</h2>
+
+<p>document es el objeto principal que JavaScript nos da para interactuar con la página web. Es tu punto de entrada al DOM.</p>
+
+<h1 id="métodos-de-selección">Métodos de Selección</h1>
+
+<h2 id="1-queryselector---el-más-versátil">1. querySelector() - El más versátil</h2>
+
+<p>querySelector() es el método más moderno y flexible. Usa selectores CSS para encontrar elementos.</p>
+
+<pre><code>// Seleccionar por ID, igual que un CSS
+const titulo = document.querySelector('#titulo')
+
+// Seleccionar por clase
+const descripcion = document.querySelector('.descripcion')
+
+// Seleccionar por etiqueta
+const primerParrafo = document.querySelector('p')
+
+// Selectores más específicos
+const botonEnHeader = document.querySelector('header button')
+const primerLink = document.querySelector('a[href]')
+</code></pre>
+
+<h2 id="2-queryselectorall---seleccionar-múltiples-elementos">2. querySelectorAll() - Seleccionar múltiples elementos</h2>
+
+<p>Cuando necesites todos los elementos que coincidan con un selector:</p>
+
+<pre><code>// Seleccionar TODOS los párrafos
+const todosLosParrafos = document.querySelectorAll('p')
+
+// Seleccionar TODOS los elementos con una clase
+const todosLosCards = document.querySelectorAll('.card')
+
+// Seleccionar TODOS los links
+const todosLosLinks = document.querySelectorAll('a')
+</code></pre>
+
+<h2 id="3-getelementbyid---selección-por-id">3. getElementById() - Selección por ID</h2>
+
+<p>Método clásico y rápido para seleccionar por ID:</p>
+
+<pre><code>// Sin el símbolo #
+const titulo = document.getElementById('titulo')
+const menu = document.getElementById('menu-principal')
+</code></pre>
+
+<h2 id="4-getelementsbyclassname---selección-por-clase">4. getElementsByClassName() - Selección por clase</h2>
+
+<pre><code>// Sin el punto
+const cards = document.getElementsByClassName('card')
+const botonesPrimarios = document.getElementsByClassName('btn-primary')
+
+// Devuelve una HTMLCollection (similar a NodeList)
+console.log(cards.length)
+</code></pre>
+
+<h2 id="5-getelementsbytagname---selección-por-etiqueta">5. getElementsByTagName() - Selección por etiqueta</h2>
+
+<pre><code>const parrafos = document.getElementsByTagName('p')
+const imagenes = document.getElementsByTagName('img')
+const divs = document.getElementsByTagName('div')
+</code></pre>
+
+</div>
+
+</body>
+</html>
